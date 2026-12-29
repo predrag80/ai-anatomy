@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Osnova from '../layouts/Osnova.astro';
+import MapaSlojeva from '../components/MapaSlojeva';
+
+const slojevi = (await getCollection('slojevi')).filter((s) => s.data.broj > 0)
+  .map(({ id, data: { broj, naziv, boja, uTelu } }) => ({ id, broj, naziv, boja, uTelu }));
+---
+<Osnova naslov="Anatomija AI" opis="Interaktivna referenca za učenje osnova veštačke inteligencije kroz osam slojeva.">
+  <div class="okvir grid gap-x-10 gap-y-8 pt-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:pt-12">
+    <div class="lg:sticky lg:top-12 lg:self-start">
+      <h1 class="text-5xl md:text-6xl">Od čega se sastoji AI</h1>
+      <p class="mt-5 text-xl">Osam slojeva, složenih kao providne folije u anatomskom atlasu. Najdublje su osnove, a na površini bezbednost koja obuhvata celinu.</p>
+      <p class="mt-4">Uči odozdo: svaki sloj koristi pojmove iz prethodnog.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/sloj/osnove" class="dugme">Počni od sloja 1</a>
+        <a href="/recnik" class="dugme tiho">Otvori rečnik</a>
+      </div>
+      <p class="mt-6 text-base text-sivo">Ne programiraš još? Kreni od <a href="/sloj/priprema">pripreme</a>. Poređenja sa telom su samo pomoć za pamćenje.</p>
+    </div>
+    <MapaSlojeva client:load slojevi={slojevi} />
+  </div>
+</Osnova>
