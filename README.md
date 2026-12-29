@@ -1,2 +1,2 @@
 # ai-anatomy
-Anatomija AI: interaktivna referenca za učenje osnova veštačke inteligencije kroz 8 slojeva, od matematike i podataka do agenata, produkcije i bezbednosti.
+AI Anatomy: an interactive reference for learning AI fundamentals across 8 layers, from math and data to agents, production and security.
