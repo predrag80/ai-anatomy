@@ -1,0 +1,8 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# Fajlovi koji ne pripadaju sajtu
+<FilesMatch "^(php\.ini|\.user\.ini|\.ftp-deploy-sync-state\.json|error_log)$">
+  Require all denied
+</FilesMatch>

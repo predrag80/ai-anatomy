@@ -48,4 +48,10 @@ Uputstvo za novu lekciju i redosled rada: [docs/plan.md](docs/plan.md).
 
 ## Tehnologije
 
-Astro, TypeScript, MDX, React i Tailwind CSS. Objava je predviđena na Cloudflare Workers (`wrangler.jsonc`).
+Astro, TypeScript, MDX, React i Tailwind CSS.
+
+## Objava
+
+Svaki `push` na granu `main` pokreće `.github/workflows/objava.yml`: provera, izrada i slanje foldera `dist` preko FTPS-a na https://ai-anatomy.prowebsystems.rs.
+
+U podešavanjima repozitorijuma (Settings > Secrets and variables > Actions) moraju da postoje `FTP_SERVER`, `FTP_USERNAME` i `FTP_PASSWORD`. FTP nalog treba da vidi samo folder ovog sajta.

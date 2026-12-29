@@ -1,0 +1,4 @@
+# Imena fajlova sadrže otisak sadržaja, pa smeju dugo da se čuvaju.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
