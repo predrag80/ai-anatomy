@@ -1,10 +1,10 @@
 ---
-import Osnova from '../layouts/Osnova.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<Osnova naslov="Stranica ne postoji | Anatomija AI" opis="Stranica ne postoji.">
-  <div class="okvir pt-12">
+<BaseLayout title="Stranica ne postoji | Anatomija AI" description="Stranica ne postoji.">
+  <div class="page-width pt-12">
     <h1 class="text-5xl">Ova stranica ne postoji</h1>
     <p class="mt-4 mb-6 text-xl">Adresa je možda promenjena. Sve lekcije su dostupne sa mape.</p>
-    <a href="/" class="dugme">Otvori mapu</a>
+    <a href="/" class="btn">Otvori mapu</a>
   </div>
-</Osnova>
+</BaseLayout>

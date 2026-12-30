@@ -1,0 +1,62 @@
+reviewed: 2026-12-30
+topics:
+  - explanation: Model ne može da bude bolji od podataka iz kojih uči. Prvo pitanje je odakle dolaze i da li smeš da ih koristiš.
+    technical: Proveravaju se potpunost, tačnost, ažurnost, zastupljenost grupa i pravni osnov. Za svaki skup se beleže izvor, datum i verzija.
+    pitfall: Prikupljanje svega „za svaki slučaj“. Nepotrebni lični podaci su trošak i rizik.
+  - explanation: Čišćenje uklanja duplikate, greške i prazna polja. Curenje podataka nastaje kada model tokom učenja vidi nešto što u stvarnosti još ne bi znao.
+    technical: Podaci se prvo dele, pa se tek onda prosek, skaliranje i popunjavanje računaju samo na trening skupu. Isti kupac ne sme da bude i u treningu i u testu ako to menja rezultat.
+    pitfall: Kolona „datum zatvaranja naloga“ u modelu koji predviđa odlazak kupca. Ona već sadrži odgovor.
+  - explanation: Jezički model ne čita reči, već tokene. Token može da bude cela reč, njen deo ili znak.
+    technical: Tokenizator, često zasnovan na postupku BPE, spaja česte nizove znakova. Srpski tekst obično troši više tokena od engleskog iste dužine, pa više košta.
+    pitfall: Računanje troška po broju reči. Uvek izmeri tokene tokenizatorom modela koji koristiš.
+  - explanation: Embedding pretvara tekst u niz brojeva tako da slična značenja budu blizu. Zato pretraga nalazi „povraćaj robe“ i kada pitaš „kako da vratim patike“.
+    technical: Model daje vektor stalne dužine, a sličnost se najčešće meri kosinusom ugla između vektora. Pitanje i dokumenti moraju da prođu kroz isti model.
+    pitfall: Promena embedding modela bez ponovne obrade svih dokumenata. Vektori dva modela nisu uporedivi.
+  - explanation: Tok podataka je niz koraka koji se sam ponavlja. Preuzima podatke, čisti ih, proverava i upisuje.
+    technical: ETL menja podatke pre upisa, a ELT posle njega. Dobar tok može bezbedno da se ponovi, a da ne napravi duple redove.
+    pitfall: Tok koji tiho nastavi kada izvor pošalje prazan fajl. Provera mora da ga zaustavi i javi grešku.
+  - explanation: Isti podaci mogu da budu u obliku koji je lak za čitanje ili u obliku koji je brz za računanje.
+    technical: CSV i JSON su čitljivi, a Parquet čuva podatke po kolonama, pa je manji i brži za analizu. Za vektore se koristi vektorska baza ili dodatak kao što je pgvector.
+    pitfall: Uvođenje nove vrste baze pre nego što se proveri da li postojeća može da obavi posao.
+example:
+  problem: Firma ima 4.000 PDF dokumenata. Zaposleni ne mogu da pronađu važeću verziju pravilnika.
+  solution: Tok izdvaja tekst, prepoznaje skenirane strane OCR-om i uklanja duplikate. Tekst deli po naslovima i svakom delu dodaje izvor, datum, verziju i prava pristupa.
+  rationale: Pretraga je dobra samo koliko i tekst u njoj. Podaci o verziji i pravima omogućavaju da se stari i poverljivi delovi izostave.
+  risk: OCR pogrešno pročita broj ili tabela izgubi redosled kolona. Zato se uzorak strana proverava ručno, a sumnjive strane se označavaju.
+interview:
+  question: Šta je curenje podataka i kako ga sprečavate?
+  short: To je kada model u treningu koristi informaciju koju u stvarnoj upotrebi ne bi imao. Rezultat na testu tada izgleda odlično, a u radu pada. Sprečavam ga pravilnom podelom i proverom svakog obeležja.
+  long: |
+    Curenje ima dva česta oblika. Prvi je obeležje koje sadrži odgovor, npr. datum zatvaranja naloga kada predviđam odlazak kupca. Drugi je loša podela, npr. isti pacijent u treningu i u testu.
+
+    Za svako obeležje pitam da li je poznato u trenutku predviđanja. Podatke koji zavise od vremena delim po vremenu, a zapise istog korisnika držim u istoj grupi.
+
+    Obradu, kao što su skaliranje i popunjavanje praznina, računam samo na trening skupu i zatim primenjujem na ostale. Najlakše je kada je sve u jednom toku, koji se izvršava u okviru unakrsne provere.
+
+    Sumnjivo dobar rezultat smatram razlogom za proveru, a ne za slavlje. Prvo gledam koja obeležja najviše utiču na odluku.
+  weak: To je kada podaci procure na internet, pa koristimo šifrovanje.
+  whyWeak: Opisuje bezbednosni incident. U mašinskom učenju pojam označava grešku u pripremi podataka koja lažno podiže rezultat.
+  followUps:
+    - question: Zašto se skaliranje ne računa na svim podacima?
+      answer: Prosek i raspon bi tada sadržali informaciju iz test skupa, pa procena ne bi bila poštena.
+    - question: Kako biste podelili dokument za pretragu?
+      answer: Prvo po prirodnoj strukturi, kao što su naslovi i članovi, pa tek onda po dužini. Svakom delu dodajem naslov i izvor, a veličinu biram merenjem na stvarnim pitanjima.
+quiz:
+  - question: Predviđaš da li će korisnik otkazati pretplatu. Koja kolona je znak curenja?
+    options: [Broj prijava u prošlom mesecu, Razlog otkazivanja, Datum registracije]
+    correct: 1
+    explanation: Razlog otkazivanja postoji tek kada je korisnik već otkazao.
+  - question: Menjaš embedding model. Šta moraš da uradiš?
+    options: [Ponovo da izračunaš vektore svih dokumenata, Samo da povećaš bazu, Ništa ako je dužina vektora ista]
+    correct: 0
+    explanation: Svaki model ima svoj prostor značenja. Ista dužina ne znači da su vektori uporedivi.
+  - question: Zašto je Parquet često bolji od CSV-a za analizu?
+    options: [Lakše se čita u uređivaču teksta, Čuva podatke po kolonama i sa tipovima, Jedini podržava velike fajlove]
+    correct: 1
+    explanation: Upit čita samo potrebne kolone, a sličan sadržaj se bolje sabija.
+project:
+  - Uzmi 20 do 50 javnih PDF dokumenata.
+  - Izdvoji tekst i zabeleži strane koje nisu uspele.
+  - Podeli tekst po naslovima i sačuvaj izvor, stranu i datum.
+  - Izračunaj embedding vektore i sačuvaj ih u bazi.
+  - Napiši 20 pitanja sa tačnim izvorom i izmeri koliko puta je on među prvih pet rezultata.

@@ -1,4 +1,4 @@
-# Imena fajlova sadrže otisak sadržaja, pa smeju dugo da se čuvaju.
+# File names contain a content hash, so they can be cached for a long time.
 <IfModule mod_headers.c>
   Header set Cache-Control "private, max-age=31536000, immutable"
 </IfModule>

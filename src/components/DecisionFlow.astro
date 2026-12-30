@@ -1,0 +1,16 @@
+---
+/** Decision flow: a column of questions, each with an exit to the side. */
+interface Props { steps: { question: string; when: string; choice: string }[]; end: string }
+const { steps, end } = Astro.props;
+---
+<ol class="wide my-6 max-w-3xl! list-none! pl-0!">
+  {steps.map((k) => (
+    <li class="mb-0! grid md:grid-cols-[minmax(0,1fr)_3rem_minmax(0,1fr)]">
+      <div class="border-2 border-ink bg-paper p-3 font-bold">{k.question}</div>
+      <div aria-hidden="true" class="hidden self-center border-t-2 border-ink md:block"></div>
+      <div class="bg-ink p-3 text-white"><strong>{k.when}:</strong> {k.choice}</div>
+      <div class="ml-6 h-7 border-l-2 border-ink pl-3 text-base leading-7 text-muted">u suprotnom</div>
+    </li>
+  ))}
+  <li class="border-2 border-ink bg-paper p-3 font-bold md:w-[calc(50%-1.5rem)]">{end}</li>
+</ol>

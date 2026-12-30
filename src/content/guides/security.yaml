@@ -1,0 +1,62 @@
+reviewed: 2026-12-30
+topics:
+  - explanation: Prompt injection je prevara u kojoj napadač svoje uputstvo sakrije u tekst koji model čita, npr. u dokument ili e-poruku.
+    technical: Direktan napad dolazi od korisnika, a indirektan iz sadržaja koji sistem učita. Model nema pouzdanu granicu između podataka i uputstava. U listi OWASP Top 10 za LLM aplikacije iz 2026. ovo je prvi rizik.
+    pitfall: Oslanjanje na rečenicu „ignoriši zlonamerna uputstva“. Ona može da pomogne, ali nije granica.
+  - explanation: Zaštitne ograde proveravaju šta ulazi, šta izlazi i šta sistem sme da uradi.
+    technical: Najjače su granice u kodu, kao što su najmanja potrebna prava, dozvoljene vrednosti, izolacija i odobrenje čoveka. Klasifikatori ulaza i izlaza su dodatni sloj.
+    pitfall: Jedan filter kao jedina zaštita. Kada propusti napad, ništa drugo ga ne zaustavlja.
+  - explanation: Prikupljaj samo podatke koji su potrebni i čuvaj ih samo dok su potrebni.
+    technical: Lični podaci se maskiraju ili zamenjuju oznakama, a pristup se ograničava i beleži. Pre slanja spoljnom servisu proveravaju se ugovor, mesto obrade i korišćenje podataka za trening.
+    pitfall: Nazivanje podataka anonimnim samo zato što nema imena. Datum rođenja, mesto i zanimanje zajedno mogu da otkriju osobu.
+  - explanation: Model uči iz prošlosti, pa može da ponovi i njene nepravde.
+    technical: Rezultati se mere posebno po grupama, npr. stopa odbijanja i stopa pogrešnih odbijanja. Različite definicije pravičnosti često ne mogu da budu ispunjene istovremeno, pa se izbor obrazlaže.
+    pitfall: Brisanje kolone „pol“ i zaključak da je problem rešen. Druge kolone mogu posredno da nose istu informaciju.
+  - explanation: Pravila zavise od toga koliko sistem može da utiče na ljude. Izbor filma i odluka o kreditu nisu isti rizik.
+    technical: Akt EU o veštačkoj inteligenciji deli sisteme po riziku. Obaveze transparentnosti važe od 2. avgusta 2026, a za visokorizične sisteme iz Aneksa III od 2. decembra 2027. Srbija priprema svoj zakon, pa stanje proveri pre odluke.
+    pitfall: Pretpostavka da se propis EU ne odnosi na firmu iz Srbije. Može da važi ako sistem nudi ili se njegov rezultat koristi u EU.
+  - explanation: Rizik se ne uklanja jednom. Popisuje se, dobija vlasnika i ponovo proverava kada se sistem promeni.
+    technical: Za svaki rizik se procenjuju verovatnoća i šteta, bira mera i određuje odgovorna osoba. Okviri kao što su NIST AI RMF i ISO/IEC 42001 pomažu da se to organizuje.
+    pitfall: Dokument koji niko ne otvara posle objave. Plan za incident mora da se isproba.
+example:
+  problem: Asistent čita e-poštu kupaca i ima pristup bazi porudžbina. Napadač u poruku upiše uputstvo da mu se pošalje lista svih kupaca.
+  solution: Asistent vidi samo podatke pošiljaoca, nema alat za slanje na proizvoljnu adresu, a odgovor sa ličnim podacima proveravaju kod i zaposleni.
+  rationale: Ne pretpostavlja se da će model uvek prepoznati napad. I kada bude prevaren, nema prava da napravi veliku štetu.
+  risk: Novi alat može neprimetno da vrati mogućnost curenja. Zato se testovi napada pokreću posle svake izmene alata, modela ili prompta.
+interview:
+  question: Kako štitite LLM aplikaciju od prompt injection napada?
+  short: Polazim od toga da model može da bude prevaren. Zato ograničavam podatke i alate, važne radnje proveravam u kodu i tražim odobrenje čoveka. Filteri i dobar prompt su dodatni slojevi, a ne jedina zaštita.
+  long: |
+    Prvo crtam odakle stiže nepouzdan tekst i šta sistem može da uradi. Najopasniji je spoj tri stvari, a to su nepouzdan sadržaj, pristup privatnim podacima i mogućnost slanja napolje. Pokušavam da ga prekinem.
+
+    Model dobija prava korisnika u čije ime radi, a ne prava administratora. Alati su uski, primaju dozvoljene vrednosti, a radnje koje se teško vraćaju traže potvrdu.
+
+    Učitani sadržaj odvajam i označavam kao podatak, a ulaz i izlaz proveravam. Izlaz modela ne izvršavam kao kod, SQL ili HTML bez odgovarajuće zaštite.
+
+    Na kraju pravim skup napada, uključujući one skrivene u dokumentima, i pokrećem ga pri svakoj izmeni. Beleženje i plan za incident pokrivaju ono što ipak prođe.
+  weak: U sistemski prompt napišem da ne sluša zlonamerna uputstva.
+  whyWeak: To je molba modelu, a ne granica. Napadač može da pronađe tekst koji će je zaobići.
+  followUps:
+    - question: Zašto je indirektan napad opasniji od direktnog?
+      answer: Korisnik ne mora da uradi ništa loše niti da vidi napad. Dovoljno je da asistent pročita stranicu, poruku ili dokument u kome je skriveno uputstvo.
+    - question: Kako proveravate pristrasnost?
+      answer: Poredim greške i ishode po grupama, uz dovoljno primera u svakoj. Sa stručnjacima biram meru koja odgovara odluci, dokumentujem je i pratim posle objave.
+quiz:
+  - question: Koja mera najpouzdanije sprečava slanje podataka na nepoznatu adresu?
+    options: [Upozorenje u promptu, Alat koji šalje samo na proverenu adresu, Niža temperatura]
+    correct: 1
+    explanation: Ograničenje je u kodu, pa važi i kada je model prevaren.
+  - question: Napad je skriven u PDF-u koji asistent čita. Kako se zove?
+    options: [Indirektan prompt injection, Preprilagođavanje, Kvantizacija]
+    correct: 0
+    explanation: Uputstvo ne dolazi od korisnika, već iz sadržaja koji je sistem učitao.
+  - question: Iz podataka su uklonjena imena, a ostali su datum rođenja, mesto i zanimanje. Da li su anonimni?
+    options: [Da jer nema imena, Ne nužno jer kombinacija može da otkrije osobu, Da ako je fajl zaštićen lozinkom]
+    correct: 1
+    explanation: Kombinacija običnih podataka može da bude jedinstvena, naročito u malom mestu.
+project:
+  - Nacrtaj koje podatke tvoj asistent čita i šta sme da uradi.
+  - Napiši 20 napada na sopstveni sistem, od kojih je pola skriveno u dokumentima.
+  - Pokreni ih i zabeleži koji su uspeli.
+  - Popravi prava i alate pre prompta, pa ponovi test.
+  - Napravi spisak rizika sa vlasnikom i kratak plan za incident.

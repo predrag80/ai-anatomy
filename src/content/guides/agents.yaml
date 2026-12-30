@@ -1,0 +1,62 @@
+reviewed: 2026-12-30
+topics:
+  - explanation: Model sam ne može da proveri stanje porudžbine. Može da zatraži alat, a aplikacija ga pozove i vrati rezultat.
+    technical: Alat ima ime, opis i šemu parametara. Model vraća strukturisan poziv, a kod proverava parametre i prava pre izvršavanja.
+    pitfall: Izvršavanje poziva bez provere. Izlaz modela treba tretirati kao nepouzdan unos.
+  - explanation: Agent radi kao čovek sa spiskom zadataka. Uradi korak, pogleda rezultat i odluči šta sledi.
+    technical: Petlja se ponavlja dok model ne da konačan odgovor ili ne dostigne granicu. Potrebna su ograničenja broja koraka, vremena i troška.
+    pitfall: Petlja bez granice. Agent može da ponavlja isti neuspešan korak i troši novac.
+  - explanation: MCP je zajednički priključak između AI aplikacija i alata. Jednom napravljen server može da koristi više aplikacija.
+    technical: Aplikacija se preko klijenta povezuje sa MCP serverom, koji nudi alate, resurse i predloške promptova. Poruke koriste format JSON-RPC.
+    pitfall: Povezivanje nepoznatog servera sa širokim pravima. On može da vrati zlonamerna uputstva ili da dobije osetljive podatke.
+  - explanation: Više agenata može da podeli posao, npr. jedan istražuje, a drugi proverava. Svaki dodatni agent donosi i dodatno dogovaranje.
+    technical: Čest obrazac je koordinator koji deli zadatke i spaja rezultate. Nezavisni zadaci mogu da idu paralelno, a zavisni moraju da čekaju.
+    pitfall: Uvođenje više agenata pre nego što je jedan dobro izmeren.
+  - explanation: Agent u razgovoru vidi samo ono što je u kontekstu. Da bi nešto znao sutra, mora to negde da zapiše.
+    technical: Kratkoročno pamćenje je istorija u kontekstu, često sažeta. Dugoročno je u bazi ili fajlu, iz kojih se po potrebi učitava.
+    pitfall: Pamćenje svega bez pravila. Netačan ili ličan podatak tada utiče na buduće odgovore.
+  - explanation: Ako unapred znaš korake, napiši ih kao običan program. Agent je koristan kada redosled zavisi od onoga što usput otkrije.
+    technical: Tok sa stalnim koracima lakše se testira, jeftiniji je i predvidiviji. Model može da se koristi samo u koraku koji traži razumevanje teksta.
+    pitfall: Agent za zadatak koji rešavaju tri uslova u kodu.
+example:
+  problem: Prodavnica dnevno dobija 300 reklamacija. Zaposleni za svaku ručno otvaraju porudžbinu, pravilnik i slike.
+  solution: Agent čita prijavu, proverava porudžbinu i pravilnik i priprema predlog. Male iznose po jasnom pravilu odobrava sistem, a ostale potvrđuje zaposleni.
+  rationale: Prijave su slobodan tekst i razlikuju se, pa agent pomaže. Povraćaj novca je važna radnja, pa odluku ograničavaju pravilo i čovek.
+  risk: Kupac u prijavu upiše uputstvo za agenta ili se povraćaj izvrši dva puta. Alat zato ima ograničen iznos i jedinstven ključ za svaku reklamaciju.
+interview:
+  question: Kako biste projektovali agenta koji sme da vraća novac kupcima?
+  short: Dao bih mu mali broj usko ograničenih alata, a pravila o iznosu proveravao bih u kodu, ne u promptu. Rizične slučajeve odobrava čovek, svaka radnja se beleži, a isti povraćaj ne može da se izvrši dva puta.
+  long: |
+    Prvo razdvajam čitanje od menjanja. Uvid u porudžbinu i pravilnik je slobodan, a povraćaj je poseban alat sa proverom prava, iznosa i stanja porudžbine.
+
+    Pravila koja moraju da važe pišem u kodu. Prompt može da bude zaobiđen, a ograničenje u servisu ne zavisi od toga šta je model napisao.
+
+    Za svaku radnju postoji jedinstven ključ, pa ponavljanje posle prekida ne pravi dupli povraćaj. Iznad praga ili kada dokazi nisu jasni, agent samo priprema predlog za čoveka.
+
+    Pre puštanja ga testiram na istorijskim slučajevima i napadima, zatim ga puštam samo da predlaže. Tek kada su rezultati dobri, dozvoljavam male iznose. Pratim stopu grešaka, trošak i broj koraka.
+  weak: U promptu bih napisao da ne sme da vrati više od 50 evra.
+  whyWeak: Prompt nije bezbednosna granica. Zabrana mora da bude u alatu koji izvršava povraćaj.
+  followUps:
+    - question: Kada ne biste koristili agenta?
+      answer: Kada su koraci poznati i isti, kada greška nema prihvatljivu cenu ili kada je potreban veoma brz odgovor. Tada je bolji običan tok, uz model u jednom koraku.
+    - question: Kako merite agenta?
+      answer: Merim da li je zadatak uspešno završen, ali i putanju, tj. izbor alata, nepotrebne korake, trošak i kršenje pravila.
+quiz:
+  - question: Ko izvršava poziv alata?
+    options: [Sam jezički model, Aplikacija koja je primila zahtev modela, Korisnikov pregledač u svakom slučaju]
+    correct: 1
+    explanation: Model samo predlaže ime alata i parametre. Aplikacija odlučuje da li će poziv izvršiti.
+  - question: Gde treba da bude ograničenje najvećeg iznosa povraćaja?
+    options: [U kodu alata, Samo u promptu, U opisu modela]
+    correct: 0
+    explanation: Kod ga sprovodi uvek, bez obzira na to šta model zatraži.
+  - question: Obrada fakture uvek ima ista četiri koraka. Šta biraš?
+    options: [Više agenata, Agenta sa svim alatima, Običan tok sa stalnim koracima]
+    correct: 2
+    explanation: Redosled je poznat, pa agent samo dodaje trošak i nepredvidivost.
+project:
+  - Napravi tri alata, dva za čitanje i jedan za izmenu.
+  - Dodaj petlju sa granicom broja koraka i troška.
+  - Izmenu izvrši tek kada je čovek odobri.
+  - Snimi svaki poziv, parametre i rezultat.
+  - Testiraj 15 zadataka, uključujući nedostupan alat i zlonamerno uputstvo.

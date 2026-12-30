@@ -1,0 +1,54 @@
+reviewed: 2026-12-30
+topics:
+  - explanation: Python je jezik na kome je napisana većina AI alata. Dovoljno je da čitaš tuđ kod i pišeš kratke funkcije.
+    technical: Nauči tipove podataka, petlje, funkcije, rad sa fajlovima i virtuelna okruženja. Okruženje čuva verzije biblioteka odvojeno za svaki projekat.
+    pitfall: Instaliranje svih biblioteka globalno. Posle nekog vremena dva projekta traže različite verzije iste biblioteke.
+  - explanation: Podaci firme su najčešće u bazi, a SQL je način da ih pitaš.
+    technical: SELECT bira kolone, WHERE filtrira redove, JOIN spaja tabele, a GROUP BY računa zbir ili prosek po grupi.
+    pitfall: JOIN po koloni koja nije jedinstvena. Redovi se umnože, pa zbir ispadne veći od stvarnog.
+  - explanation: Git pamti istoriju projekta i omogućava da više ljudi radi na istom kodu.
+    technical: Commit je snimak izmena, grana je odvojen tok rada, a pull request traži pregled pre spajanja.
+    pitfall: Čuvanje lozinki i API ključeva u repozitorijumu. Ostaju u istoriji i kada ih obrišeš iz fajla.
+  - explanation: Serveri obično nemaju ekran i miša, pa se njima upravlja komandama.
+    technical: Za početak su dovoljne komande ls, cd, cat, grep i curl, uz preusmeravanje izlaza iz jedne komande u drugu.
+    pitfall: Pokretanje kopirane komande bez čitanja, posebno ako sadrži sudo ili rm.
+  - explanation: Aplikacije razgovaraju preko HTTP-a, a podatke najčešće šalju u formatu JSON.
+    technical: Zahtev ima metodu, adresu, zaglavlja i telo. Odgovor ima status, npr. 200 za uspeh, 401 za neispravnu prijavu i 429 za previše zahteva.
+    pitfall: Provera samo uspešnog odgovora. Program mora da zna šta radi kada servis kasni ili vrati grešku.
+example:
+  problem: Tim svakog jutra ručno prepisuje kurs evra u tabelu.
+  solution: Python skripta poziva API, proverava status odgovora i upisuje datum i kurs u bazu. Pokreće se automatski svakog jutra.
+  rationale: Zadatak je jasan i ponavlja se, pa ne traži AI. Skripta je jeftinija i predvidiva.
+  risk: API promeni format ili ne odgovori. Zato skripta javlja grešku umesto da upiše praznu vrednost.
+interview:
+  question: API vraća status 429. Šta to znači i šta radite?
+  short: To znači da šaljem previše zahteva u kratkom vremenu. Usporavam slanje i ponavljam zahtev posle pauze, koja se svaki put produžava.
+  long: |
+    Prvo gledam da li odgovor sadrži zaglavlje Retry-After, jer ono kaže koliko da čekam. Ako ga nema, pauzu produžavam posle svakog neuspeha i dodajem malo slučajnosti, da svi klijenti ne pokušaju u istom trenutku.
+
+    Broj pokušaja ograničavam i na kraju prijavljujem grešku. Ako se 429 ponavlja, uzrok je u dizajnu, pa grupišem zahteve, keširam odgovore ili tražim veće ograničenje.
+  weak: Pozovem API ponovo dok ne prođe.
+  whyWeak: Ponavljanje bez pauze pravi još više zahteva i produžava blokadu.
+  followUps:
+    - question: Koji zahtevi ne smeju slepo da se ponavljaju?
+      answer: Oni koji nešto menjaju, npr. naplata. Za njih se šalje jedinstven ključ zahteva, da server prepozna ponavljanje i ne naplati dva puta.
+    - question: Gde čuvate API ključ?
+      answer: Van koda, u promenljivoj okruženja ili servisu za tajne. Fajl sa ključem se ne šalje u Git.
+quiz:
+  - question: API ključ je greškom poslat na GitHub. Šta je prvi korak?
+    options: [Obrisati fajl u novom commitu, Povući ključ i napraviti novi, Preimenovati repozitorijum]
+    correct: 1
+    explanation: Ključ ostaje u istoriji i neko ga je možda već preuzeo. Zato prvo mora da prestane da važi.
+  - question: Čemu služi virtuelno okruženje u Python-u?
+    options: [Ubrzava izvršavanje koda, Odvaja biblioteke jednog projekta od drugih, Pokreće kod na serveru]
+    correct: 1
+    explanation: Svaki projekat dobija svoje verzije biblioteka, pa ne smetaju jedan drugom.
+  - question: Koji deo SQL upita računa ukupnu prodaju po gradu?
+    options: [ORDER BY grad, WHERE grad, GROUP BY grad uz SUM]
+    correct: 2
+    explanation: GROUP BY pravi grupe, a SUM sabira vrednosti u svakoj grupi.
+project:
+  - Izaberi javni API, npr. za vremensku prognozu ili kurs.
+  - Napiši skriptu koja preuzima podatke i obrađuje greške.
+  - Upiši rezultat u SQLite bazu, bez duplih redova.
+  - Objavi kod na GitHub-u, sa uputstvom i bez API ključa.

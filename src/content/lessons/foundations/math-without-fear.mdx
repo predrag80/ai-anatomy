@@ -1,0 +1,136 @@
+---
+title: Matematika bez straha
+layer: foundations
+order: 4
+definition: Za razumevanje AI na početku su dovoljne četiri ideje. Vektor opisuje stvar, matrica ga pretvara u novi, izvod pokazuje smer promene, a verovatnoća izražava nesigurnost.
+reviewed: 2026-12-30
+terms: [vector, matrix, cosine-similarity, probability, softmax, gradient]
+interview:
+  question: Šta je kosinusna sličnost i zašto se koristi za poređenje tekstova?
+  short: >-
+    To je kosinus ugla između dva vektora. Vrednost 1 znači isti smer, 0 pravi ugao, a -1 suprotan smer.
+    Kod embedding vektora smer uglavnom nosi značenje, pa ova mera poredi tekstove bez uticaja dužine samih vektora.
+  long: |
+    Računam skalarni proizvod dva vektora i delim ga proizvodom njihovih dužina. Tako uklanjam uticaj dužine i ostaje samo ugao.
+
+    Embedding model je treniran da slične tekstove postavi u sličan smer. Zato pitanje „kako da vratim patike“ i odeljak o povraćaju robe dobijaju visoku vrednost, iako nemaju mnogo istih reči.
+
+    Ako su vektori već normalizovani na dužinu 1, skalarni proizvod i kosinus daju isti broj. Tada koristim skalarni proizvod, jer je brži. Uvek proveravam koju meru preporučuje proizvođač embedding modela.
+
+    Vrednost nije procenat tačnosti. Kod jednog modela 0,8 može da bude jaka sličnost, a kod drugog obična. Prag zato biram na svojim primerima.
+  weak: Kosinusna sličnost pokazuje koliko procenata su dva teksta ista.
+  whyWeak: Ne meri poklapanje reči niti procenat. Meri smer vektora, a značenje konkretne vrednosti zavisi od modela.
+  followUps:
+    - question: Kada su skalarni proizvod i kosinusna sličnost jednaki?
+      answer: Kada oba vektora imaju dužinu 1. Tada je proizvod dužina 1, pa deljenje ništa ne menja.
+    - question: Zašto su matrice toliko važne za neuronske mreže?
+      answer: Jedan sloj mreže je množenje matrice težina i vektora ulaza, uz pomeraj i nelinearnu funkciju. Grafičke kartice takvo množenje rade veoma brzo, jer se dobro deli na paralelne delove.
+quiz:
+  - question: Dva vektora imaju kosinusnu sličnost 0. Šta to znači?
+    options:
+      - Potpuno su isti
+      - Stoje pod pravim uglom
+      - Gledaju u suprotnim smerovima
+    correct: 1
+    explanation: Kosinus pravog ugla je 0. Suprotan smer daje -1, a isti smer 1.
+  - question: Vektor produžiš dva puta, a smer ostane isti. Šta se dešava sa kosinusnom sličnošću prema drugom vektoru?
+    options:
+      - Ostaje ista
+      - Udvostruči se
+      - Prepolovi se
+    correct: 0
+    explanation: Kosinus zavisi samo od ugla. Skalarni proizvod bi se udvostručio.
+  - question: Matrica ima 2 reda i 3 kolone. Koliko brojeva mora da ima vektor kojim je množiš?
+    options:
+      - Dva
+      - Šest
+      - Tri
+    correct: 2
+    explanation: Svaki red matrice ima 3 broja, pa mu trebaju 3 broja iz vektora. Rezultat ima 2 broja.
+---
+import { TwoVectors } from '../../../components/FoundationsExercises';
+
+## Osnovno
+
+Ne moraš da budeš matematičar da bi razumeo AI. Za početak su dovoljne četiri ideje:
+
+- **Vektor je spisak brojeva.** Transakciju možeš da opišeš kao `[iznos, sat, inostranstvo]`, npr. `[780, 23, 1]`.
+- **Matrica je tabela brojeva.** Hiljadu transakcija je tabela sa hiljadu redova.
+- **Izvod govori šta se menja.** Ako malo pomerim ovaj broj, da li greška raste ili pada?
+- **Verovatnoća izražava nesigurnost.** Model ne kaže „ovo je prevara“, već „verovatnoća prevare je 0,87“.
+
+### Sličnost kao ugao
+
+Kada stvari opišeš vektorima, možeš da meriš koliko su slične. Zamisli dve strelice iz iste tačke. Što im je smer bliži, to su sličnije.
+
+<div><TwoVectors client:visible /></div>
+
+Na ovome radi pretraga po značenju. Tekst postane vektor, a sistem traži vektore koji gledaju u sličnom smeru.
+
+## Tehnički
+
+### Skalarni proizvod
+
+Množiš parove brojeva i sabereš rezultate. Za `[3, 4]` i `[4, 3]` to je 3·4 + 4·3 = 24.
+
+**Kosinusna sličnost** deli taj broj dužinama oba vektora. Dužina svakog je 5, pa je 24 / 25 = 0,96.
+
+```python
+import numpy as np
+
+a = np.array([3, 4])
+b = np.array([4, 3])
+
+skalarni = a @ b                                            # 24
+kosinus = skalarni / (np.linalg.norm(a) * np.linalg.norm(b))  # 0.96
+```
+
+### Matrica pretvara vektor u novi vektor
+
+Jedan sloj neuronske mreže ima upravo ovaj oblik. Tri ulaza ulaze, dva broja izlaze:
+
+```python
+W = np.array([[0.2, 0.5, -1.0],
+              [1.0, 0.0,  0.5]])   # 2 neurona, 3 ulaza
+x = np.array([1.0, 2.0, 0.5])
+
+print(W @ x)   # [0.7  1.25]
+```
+
+Prvi izlaz je 0,2·1 + 0,5·2 − 1·0,5 = 0,7. Svaki red matrice je jedan neuron, a svaki broj u redu govori koliko mu je određeni ulaz važan.
+
+**Pravilo koje najčešće spasava:** broj kolona matrice mora da bude jednak dužini vektora. Većina grešaka u kodu za neuronske mreže su pogrešni oblici, pa prvo ispiši `W.shape` i `x.shape`.
+
+### Izvod i gradijent
+
+Izvod kaže koliko se izlaz promeni kada malo promeniš ulaz. Ako je izvod greške po nekom parametru 5, povećanje parametra za 0,01 poveća grešku za oko 0,05. Zato parametar treba **smanjiti**.
+
+Model ima mnogo parametara, pa i mnogo izvoda. Njihov spisak je **gradijent**. Njega koristimo u sledećoj lekciji.
+
+### Od ocena do verovatnoća
+
+Model prvo daje obične ocene, npr. 2,0 i 1,0. Funkcija **softmax** ih pretvara u brojeve od 0 do 1 čiji je zbir 1, u ovom slučaju oko 0,73 i 0,27.
+
+## Arhitektonski
+
+Matematika utiče na odluke koje izgledaju samo tehnički:
+
+<div class="table-scroll">
+
+| Odluka | Šta stoji iza nje |
+|---|---|
+| Koliko memorije traži baza vektora | Broj vektora × dužina × bajtovi po broju |
+| Koliko posla ima sloj mreže | Broj redova × broj kolona matrice |
+| Koju meru sličnosti izabrati | Da li dužina vektora nosi informaciju |
+
+</div>
+
+**Primer:** milion vektora od po 1.024 broja, sa 4 bajta po broju, zauzima oko 4,1 GB, bez indeksa. Ako dužinu vektora prepoloviš, prepolovio si i memoriju, ali proveri koliko je pretraga oslabila.
+
+Kod prevara sa karticama vektor `[780, 23, 1]` ima zamku. Iznos je mnogo veći broj od ostalih, pa u merama udaljenosti preovlada. Zato se obeležja često **skaliraju**, tj. svode na uporediv raspon.
+
+### Česte greške
+
+- **Tumačenje sličnosti kao procenta.** Vrednost 0,8 ne znači da su tekstovi 80% isti.
+- **Poređenje vektora iz dva modela.** Brojevi izgledaju isto, ali prostori nemaju isto značenje.
+- **Verovanje svakoj verovatnoći.** Model može da kaže 0,9, a da u takvim slučajevima bude u pravu samo 70% puta. Koliko se te dve vrednosti poklapaju zove se **kalibracija** i proverava se na podacima.

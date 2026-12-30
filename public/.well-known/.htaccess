@@ -1,9 +1,9 @@
-# Automatsko obnavljanje SSL sertifikata mora da radi bez lozinke.
+# Automatic SSL certificate renewal must work without a password.
 AuthType None
 Satisfy Any
 Order allow,deny
 Allow from all
 Require all granted
 
-# Zajednička stranica 404 je iza lozinke, pa ovde ide običan tekst.
-ErrorDocument 404 "Nije pronadjeno"
+# The shared 404 page is behind the password, so plain text is used here.
+ErrorDocument 404 "Not found"

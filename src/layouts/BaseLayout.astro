@@ -1,0 +1,43 @@
+---
+import '@fontsource/alegreya-sans/400.css';
+import '@fontsource/alegreya-sans/700.css';
+import '@fontsource/alegreya-sans/800.css';
+import '@fontsource/alegreya/400-italic.css';
+import '../styles/global.css';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const pathname = Astro.url.pathname;
+const menu = [
+  { href: '/', text: 'Mapa' },
+  { href: '/layers/foundations', text: 'Sloj 1' },
+  { href: '/glossary', text: 'Rečnik' },
+];
+const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+---
+<!doctype html>
+<html lang="sr-Latn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="flex min-h-screen flex-col overflow-x-hidden">
+    <a href="#content" class="sr-only focus:not-sr-only">Pređi na sadržaj</a>
+    <header class="page-width flex flex-wrap items-baseline justify-between gap-x-6 py-4">
+      <a href="/" class="text-xl font-extrabold text-ink no-underline">Anatomija AI</a>
+      <nav aria-label="Glavni meni" class="flex gap-5">
+        {menu.map((m) => (
+          <a href={m.href} aria-current={isCurrent(m.href) ? 'page' : undefined}
+            class="py-2 text-ink no-underline hover:underline aria-[current=page]:font-bold aria-[current=page]:underline">{m.text}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="content" class="grow"><slot /></main>
+    <footer class="page-width mt-20 border-t border-rule py-6 text-base text-muted">
+      Učiš sloj po sloj. Tvoj napredak se čuva samo u ovom pregledaču.
+    </footer>
+  </body>
+</html>

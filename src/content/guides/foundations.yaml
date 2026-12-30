@@ -1,0 +1,65 @@
+reviewed: 2026-12-30
+topics:
+  - explanation: AI je najširi pojam. Mašinsko učenje je njegov deo u kome se pravilo uči iz primera, a duboko učenje koristi mreže sa mnogo slojeva.
+    technical: Razlika je u tome ko određuje pravilo. U klasičnom programu ga piše čovek, a u mašinskom učenju se dobija podešavanjem parametara na podacima.
+    pitfall: Korišćenje složenog modela tamo gde je dovoljno jedno jasno pravilo.
+  - explanation: Model dobije primer, da odgovor, uporedi ga sa tačnim i malo se popravi. To se ponavlja mnogo puta.
+    technical: Trening menja parametre tako da funkcija greške bude manja. Inferencija koristi gotove parametre na novom ulazu i ne menja ih.
+    pitfall: Uverenje da model uči iz svakog razgovora. U toku korišćenja parametri ostaju isti, osim ako se ponovo trenira.
+  - explanation: Vrsta učenja zavisi od toga šta imaš. To mogu da budu tačni odgovori, samo podaci ili nagrada za dobar potez.
+    technical: Nadgledano učenje koristi oznake, nenadgledano traži strukturu, a podsticajno uči iz nagrade. Samonadgledano pravi zadatak iz samih podataka, npr. pogađa sledeći token.
+    pitfall: Izbor nadgledanog učenja pre nego što se proveri ko će i kako označiti podatke.
+  - explanation: Računar ne vidi reč ni sliku, već brojeve. Vektor je niz brojeva, a matrica je tabela brojeva.
+    technical: Skalarni proizvod množi parove brojeva i sabira rezultate. Kosinusna sličnost njime meri koliko dva vektora gledaju u istom smeru, od -1 do 1.
+    pitfall: Preskakanje matematike u celini. Za početak su dovoljni vektori, matrice, izvod i verovatnoća.
+  - explanation: Zamisli da po magli silaziš niz brdo. Osetiš u kom smeru je najstrmije i napraviš mali korak nadole.
+    technical: Gradijent pokazuje smer najbržeg rasta greške. Parametar se menja za -stopa učenja × gradijent, a kod mreža se gradijenti računaju postupkom backpropagation.
+    pitfall: Prevelika stopa učenja. Greška tada skače umesto da pada.
+  - explanation: Učenik koji je napamet naučio stara pitanja pada kada dobije nova. Isto se dešava i modelu.
+    technical: Podaci se dele na trening, validacioni i test skup. Mala greška na treningu uz veliku na validaciji znači preprilagođavanje.
+    pitfall: Podešavanje modela prema test skupu. Tada test više ne govori kako će model raditi na novim podacima.
+  - explanation: „Koliko puta je pogodio“ nije dovoljno pitanje. Važno je i kakve greške pravi i koliko koja košta.
+    technical: Preciznost je TP / (TP + FP), a odziv TP / (TP + FN). Prag odluke pomera ravnotežu između njih.
+    pitfall: Hvaljenje visokom tačnošću kada je jedna klasa veoma retka.
+example:
+  problem: Banka među 10.000 transakcija ima oko 20 prevara. Svaka propuštena prevara košta, ali i svaki blokiran pošten kupac.
+  solution: Pravila odbijaju očigledne slučajeve, a klasičan model ostalima daje ocenu rizika. Iznad jednog praga transakcija se blokira, a između dva praga traži se dodatna potvrda kupca.
+  rationale: Podaci su u tabeli, odluka mora da stigne za deo sekunde i da može da se objasni. Zato klasičan model ima prednost nad jezičkim.
+  risk: Prevaranti menjaju ponašanje, pa model zastareva. Odziv i preciznost se prate redovno, a model se ponovo trenira na novim slučajevima.
+interview:
+  question: Model za otkrivanje prevara ima tačnost 99,8%. Da li je dobar?
+  short: Ne mogu da zaključim samo iz tačnosti. Ako je na 10.000 transakcija 20 prevara, model koji sve proglasi ispravnim ima 99,8%, a ne otkrije nijednu. Zato gledam odziv i preciznost.
+  long: |
+    Prvo pitam koliko su prevare česte. Kod retkih klasa tačnost je visoka i kada model ništa ne radi, pa mi treba matrica konfuzije.
+
+    Odziv govori koliko prevara hvatamo, a preciznost koliko su alarmi opravdani. Prag biram prema ceni. Ako propuštena prevara košta više od provere, spuštam ga i prihvatam više lažnih alarma.
+
+    Zatim proveravam kako je model testiran. Kod transakcija podatke delim po vremenu, tako da model uči na starijim, a testira se na novijim. Slučajna podela bi mu pokazala budućnost.
+
+    Na kraju poredim sa jednostavnom polaznom tačkom i sa sadašnjim pravilima, jer je pitanje da li model donosi korist, a ne da li je broj visok.
+  weak: Da, skoro da ne greši.
+  whyWeak: Ne uzima u obzir da su prevare retke. Isti rezultat postiže i program koji nikada ne prijavi prevaru.
+  followUps:
+    - question: Šta se dešava kada spustite prag?
+      answer: Odziv raste ili ostaje isti, jer se više transakcija označava. Preciznost obično pada, pa ima više lažnih alarma.
+    - question: Kako prepoznajete preprilagođavanje i šta radite?
+      answer: Greška na treningu je mala, a na validaciji velika. Pomažu više podataka, jednostavniji model, regularizacija i ranije zaustavljanje treninga.
+quiz:
+  - question: Greška na treningu je 1%, a na validaciji 25%. Šta je najverovatnije?
+    options: [Preprilagođavanje, Potprilagođavanje, Premala stopa učenja]
+    correct: 0
+    explanation: Model je dobro naučio poznate primere, ali znanje ne prenosi na nove.
+  - question: Bolnica ne sme da propusti obolelog pacijenta. Koja mera joj je najvažnija?
+    options: [Preciznost, Odziv, Tačnost]
+    correct: 1
+    explanation: Odziv meri koliko je stvarno obolelih pronađeno. Preciznost se i dalje prati, da ne bude previše nepotrebnih pregleda.
+  - question: Greška tokom treninga naglo skače gore i dole. Šta prvo proveravaš?
+    options: [Da li je test skup dovoljno velik, Da li je stopa učenja prevelika, Da li su klase uravnotežene]
+    correct: 1
+    explanation: Prevelik korak preskače dno, pa se greška ne smiruje.
+project:
+  - Preuzmi javni skup transakcija sa oznakama prevara.
+  - Podeli podatke po vremenu i napravi polaznu tačku od dva jednostavna pravila.
+  - Treniraj logističku regresiju, pa model sa stablima, i uporedi ih na validacionom skupu.
+  - Izaberi prag prema ceni greške i napiši zašto baš taj.
+  - Test skup iskoristi jednom, na kraju, i objavi matricu konfuzije.

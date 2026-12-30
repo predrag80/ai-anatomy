@@ -1,0 +1,72 @@
+---
+import { getCollection, getEntries, getEntry, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Interview from '../../../components/Interview.astro';
+import Quiz from '../../../components/Quiz';
+import LearnedToggle from '../../../components/LearnedToggle';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((l) => {
+    const [layer, lesson] = l.id.split('/');
+    if (layer !== l.data.layer.id) throw new Error(`Lesson ${l.id} is in the wrong folder (layer: ${l.data.layer.id}).`);
+    return { params: { layer, lesson }, props: { l } };
+  });
+}
+const { l } = Astro.props;
+const d = l.data;
+const layer = (await getEntry(d.layer))!;
+const terms = await getEntries(d.terms);
+const nextLesson = (await getCollection('lessons', (x) => x.data.layer.id === layer.id && x.data.order === d.order + 1))[0];
+const nextTopic = layer.data.topics[d.order];
+const { Content, headings } = await render(l);
+const contents = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ id: h.slug, text: h.text })),
+  { id: 'interview', text: 'Za intervju' },
+  { id: 'quiz', text: 'Proveri znanje' },
+];
+---
+<BaseLayout title={`${d.title} | Anatomija AI`} description={d.definition}>
+  <article class="page-width pt-6 lg:pt-10">
+    <p><a href={`/layers/${layer.id}`}>Sloj {layer.data.number}: {layer.data.name}</a></p>
+    <h1 class="mt-2 text-5xl md:text-6xl">{d.title}</h1>
+    <p class="mt-5 max-w-3xl border-l-8 pl-5 text-2xl leading-snug" style={`border-color: ${layer.data.color}`}>{d.definition}</p>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <div class="min-w-0">
+        <div class="lesson"><Content /></div>
+
+        <section class="max-w-2xl">
+          <h2 id="interview" class="mt-16 scroll-mt-6 text-3xl">Za intervju</h2>
+          <Interview {...d.interview} />
+        </section>
+
+        <section class="max-w-2xl">
+          <h2 id="quiz" class="mt-16 mb-6 scroll-mt-6 text-3xl">Proveri znanje</h2>
+          <Quiz client:visible questions={d.quiz} />
+        </section>
+
+        <div class="mt-12 flex flex-wrap items-center gap-4">
+          <LearnedToggle client:load id={l.id} />
+          {nextLesson ? <a href={`/layers/${nextLesson.id}`}>Sledeća lekcija: {nextLesson.data.title}</a>
+            : nextTopic ? <span class="text-muted">Sledeća lekcija, „{nextTopic}“, je u pripremi.</span>
+            : <a href={`/layers/${layer.id}`}>Nazad na sloj</a>}
+        </div>
+      </div>
+
+      <aside class="order-first lg:order-none">
+        <div class="lg:sticky lg:top-6">
+          <nav aria-label="Sadržaj lekcije">
+            <h2 class="text-lg">U ovoj lekciji</h2>
+            <ul class="mt-1">{contents.map((s) => <li class="py-1 lg:py-0.5"><a href={`#${s.id}`}>{s.text}</a></li>)}</ul>
+          </nav>
+          <div class="mt-6 hidden lg:block">
+            <h2 class="text-lg">Pojmovi</h2>
+            <ul class="mt-1">{terms.map((p) => <li class="py-0.5"><a href={`/glossary#${p.id}`}>{p.data.sr}</a></li>)}</ul>
+          </div>
+          <p class="mt-6 hidden text-base text-muted lg:block">Sadržaj proveren {d.reviewed.toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' })}</p>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

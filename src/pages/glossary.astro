@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Glossary from '../components/Glossary';
+
+const layers = (await getCollection('layers')).filter((s) => s.data.number > 0).sort((a, b) => a.data.number - b.data.number)
+  .map(({ id, data: { number, name, color } }) => ({ id, number, name, color }));
+const terms = (await getCollection('terms'))
+  .map(({ id, data }) => ({ ...data, id, layer: data.layer.id, dependsOn: data.dependsOn.map((o) => o.id) }))
+  .sort((a, b) => a.sr.localeCompare(b.sr, 'sr-Latn'));
+---
+<BaseLayout title="Rečnik | Anatomija AI" description="Pojmovi iz oblasti veštačke inteligencije na srpskom i engleskom, sa vezama između njih.">
+  <div class="page-width pt-6 lg:pt-12">
+    <h1 class="text-5xl">Rečnik</h1>
+    <p class="mt-4 mb-8 max-w-2xl text-xl">Srpski naziv, <span class="nomen">engleski termin</span> i pojmovi koje treba znati pre njega.</p>
+    <Glossary client:load terms={terms} layers={layers} />
+  </div>
+</BaseLayout>

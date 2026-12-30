@@ -2,62 +2,62 @@
 
 AI Anatomy: an interactive reference for learning AI fundamentals across 8 layers, from math and data to agents, production and security.
 
-Sadržaj je na srpskom, uz engleske termine.
+The site content is in Serbian, with English terms alongside. Code, file names and documentation are in English.
 
-## Šta sadrži
+## What it contains
 
-- **Mapa** osam slojeva i put jednog upita kroz sistem
-- **Lekcije** sa tri dubine: osnovno, tehnički, arhitektonski
-- **Rečnik** sa vezama između pojmova
-- **Vodič kroz svaki sloj:** sve teme, primer iz realnog sveta, intervju, kviz i projekat
-- **Interaktivna vežba** u slojevima 1–8
+- **Layer map** with the path of one user query through the whole system
+- **Layer guides:** every topic in brief, a real-world example, interview prep, a quiz and a project
+- **Lessons** at three depths: basic, technical and architectural
+- **Interactive exercises** in layers 1–8 and in the lessons
+- **Glossary** with links between terms
 
-| Sloj | Naziv | Stanje |
+| Layer | Name | Status |
 |---|---|---|
-| 0 | Priprema | vodič gotov |
-| 1 | Osnove | vodič i svih 7 lekcija gotovi |
-| 2 | Podaci | vodič gotov |
-| 3 | Infrastruktura | vodič gotov |
-| 4 | Modeli | vodič gotov |
-| 5 | Kontekst i znanje | vodič gotov |
-| 6 | Agenti i integracije | vodič gotov |
-| 7 | Aplikacija i produkcija | vodič gotov |
-| 8 | Bezbednost i upravljanje | vodič gotov |
+| 0 | Preparation | Guide |
+| 1 | Foundations | Guide and all 7 lessons |
+| 2 | Data | Guide |
+| 3 | Infrastructure | Guide |
+| 4 | Models | Guide |
+| 5 | Context and knowledge | Guide |
+| 6 | Agents and integrations | Guide |
+| 7 | Application and production | Guide |
+| 8 | Security and governance | Guide |
 
-## Pokretanje
+## Getting started
 
-Potreban je Node.js 22.23.4 ili noviji.
+Requires Node.js 22.23.4 or later.
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # provera tipova i sadržaja, pa izrada u dist/
+npm run build    # checks types and content, then builds into dist/
 ```
 
-## Gde se šta menja
+## Where things live
 
-| Šta | Gde |
+| What | Where |
 |---|---|
-| Vodič kroz sloj | `src/content/vodici/<sloj>.yaml` |
-| Vežbe | `src/components/Vezba.tsx`, `VezbeOsnove.tsx` |
-| Lekcije | `src/content/lekcije/<sloj>/<lekcija>.mdx` |
-| Pojmovi u rečniku | `src/data/pojmovi.json` |
-| Slojevi i njihove teme | `src/data/slojevi.json` |
-| Put jednog upita | `src/data/upit.ts` |
-| Obavezni delovi lekcije | `src/content.config.ts` |
+| Layer guides | `src/content/guides/<layer>.yaml` |
+| Lessons | `src/content/lessons/<layer>/<lesson>.mdx` |
+| Exercises | `src/components/LayerExercise.tsx`, `FoundationsExercises.tsx` |
+| Glossary terms | `src/data/glossary.json` |
+| Layers and their topics | `src/data/layers.json` |
+| Path of one query | `src/data/query.ts` |
+| Required fields for content | `src/content.config.ts` |
 
-Uputstvo za novu lekciju i redosled rada: [docs/plan.md](docs/plan.md).
+See [docs/plan.md](docs/plan.md) for how to add a lesson and for the roadmap.
 
-## Tehnologije
+## Tech stack
 
-Astro, TypeScript, MDX, React i Tailwind CSS.
+Astro, TypeScript, MDX, React and Tailwind CSS.
 
-## Objava
+## Deployment
 
-Svaki `push` na granu `main` pokreće `.github/workflows/objava.yml`: provera, izrada i slanje foldera `dist` preko FTPS-a na https://ai-anatomy.prowebsystems.rs.
+Every push to `main` runs `.github/workflows/deploy.yml`, which checks and builds the site, then uploads `dist` over FTPS to https://ai-anatomy.prowebsystems.rs.
 
-U podešavanjima repozitorijuma (Settings > Secrets and variables > Actions) moraju da postoje `FTP_SERVER`, `FTP_USERNAME` i `FTP_PASSWORD`. FTP nalog treba da vidi samo folder ovog sajta.
+The repository needs three Actions secrets (Settings > Secrets and variables > Actions): `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. The FTP account should only have access to this site's folder.
 
-## Pristup
+## Access
 
-Sajt je zaštićen korisničkim imenom i lozinkom (HTTP auth). Korisnici se dodaju i menjaju u cPanelu: Privatnost direktorijuma > `ai-anatomy.prowebsystems.rs`. Za uklanjanje zaštite treba je isključiti u cPanelu i obrisati blok `cp:ppd` iz `public/.htaccess`.
+The site is protected with HTTP basic authentication. Users are managed in cPanel under Directory Privacy > `ai-anatomy.prowebsystems.rs`. To remove the protection, turn it off in cPanel and delete the `cp:ppd` block from `public/.htaccess`.

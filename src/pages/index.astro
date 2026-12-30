@@ -1,23 +1,23 @@
 ---
 import { getCollection } from 'astro:content';
-import Osnova from '../layouts/Osnova.astro';
-import MapaSlojeva from '../components/MapaSlojeva';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LayerMap from '../components/LayerMap';
 
-const slojevi = (await getCollection('slojevi')).filter((s) => s.data.broj > 0)
-  .map(({ id, data: { broj, naziv, boja, uTelu } }) => ({ id, broj, naziv, boja, uTelu }));
+const layers = (await getCollection('layers')).filter((s) => s.data.number > 0)
+  .map(({ id, data: { number, name, color, bodyPart } }) => ({ id, number, name, color, bodyPart }));
 ---
-<Osnova naslov="Anatomija AI" opis="Interaktivna referenca za učenje osnova veštačke inteligencije kroz osam slojeva.">
-  <div class="okvir grid gap-x-10 gap-y-8 pt-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:pt-12">
+<BaseLayout title="Anatomija AI" description="Interaktivna referenca za učenje osnova veštačke inteligencije kroz osam slojeva.">
+  <div class="page-width grid gap-x-10 gap-y-8 pt-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:pt-12">
     <div class="lg:sticky lg:top-12 lg:self-start">
       <h1 class="text-5xl md:text-6xl">Od čega se sastoji AI</h1>
       <p class="mt-5 text-xl">Osam slojeva, složenih kao providne folije u anatomskom atlasu. Najdublje su osnove, a na površini bezbednost koja obuhvata celinu.</p>
       <p class="mt-4">Uči odozdo: svaki sloj koristi pojmove iz prethodnog.</p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/sloj/osnove" class="dugme">Počni od sloja 1</a>
-        <a href="/recnik" class="dugme tiho">Otvori rečnik</a>
+        <a href="/layers/foundations" class="btn">Počni od sloja 1</a>
+        <a href="/glossary" class="btn quiet">Otvori rečnik</a>
       </div>
-      <p class="mt-6 text-base text-sivo">Ne programiraš još? Kreni od <a href="/sloj/priprema">pripreme</a>. Poređenja sa telom su samo pomoć za pamćenje.</p>
+      <p class="mt-6 text-base text-muted">Ne programiraš još? Kreni od <a href="/layers/preparation">pripreme</a>. Poređenja sa telom su samo pomoć za pamćenje.</p>
     </div>
-    <MapaSlojeva client:load slojevi={slojevi} />
+    <LayerMap client:load layers={layers} />
   </div>
-</Osnova>
+</BaseLayout>

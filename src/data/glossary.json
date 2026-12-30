@@ -1,0 +1,853 @@
+[
+  {
+    "id": "ai",
+    "sr": "Veštačka inteligencija",
+    "en": "artificial intelligence (AI)",
+    "layer": "foundations",
+    "definition": "Oblast koja pravi sisteme sposobne za zadatke za koje inače treba ljudsko rasuđivanje: prepoznavanje, zaključivanje, odlučivanje, jezik.",
+    "dependsOn": []
+  },
+  {
+    "id": "algorithm",
+    "sr": "Algoritam",
+    "en": "algorithm",
+    "layer": "foundations",
+    "definition": "Tačno određen niz koraka koji od ulaza daje izlaz. Sam po sebi ne mora da uči.",
+    "dependsOn": []
+  },
+  {
+    "id": "machine-learning",
+    "sr": "Mašinsko učenje",
+    "en": "machine learning (ML)",
+    "layer": "foundations",
+    "definition": "Deo AI u kome sistem pravilo izvodi iz podataka, umesto da ga čovek napiše.",
+    "dependsOn": [
+      "ai",
+      "algorithm"
+    ]
+  },
+  {
+    "id": "deep-learning",
+    "sr": "Duboko učenje",
+    "en": "deep learning (DL)",
+    "layer": "foundations",
+    "definition": "Mašinsko učenje sa neuronskim mrežama od mnogo slojeva. Obeležja uči samo iz sirovih podataka, kao što su slika, zvuk ili tekst.",
+    "dependsOn": [
+      "machine-learning",
+      "neural-network"
+    ]
+  },
+  {
+    "id": "generative-ai",
+    "sr": "Generativni AI",
+    "en": "generative AI",
+    "layer": "foundations",
+    "definition": "Modeli koji prave nov sadržaj: tekst, sliku, zvuk ili kod. Današnji su uglavnom zasnovani na dubokom učenju.",
+    "dependsOn": [
+      "deep-learning"
+    ]
+  },
+  {
+    "id": "model",
+    "sr": "Model",
+    "en": "model",
+    "layer": "foundations",
+    "definition": "Funkcija sa naučenim parametrima koja od ulaza daje predviđanje. Rezultat treninga.",
+    "dependsOn": [
+      "machine-learning"
+    ]
+  },
+  {
+    "id": "parameter",
+    "sr": "Parametar",
+    "en": "parameter",
+    "layer": "foundations",
+    "definition": "Broj unutar modela koji se podešava tokom treninga. Veliki jezički modeli ih imaju na milijarde.",
+    "dependsOn": [
+      "model"
+    ]
+  },
+  {
+    "id": "hyperparameter",
+    "sr": "Hiperparametar",
+    "en": "hyperparameter",
+    "layer": "foundations",
+    "definition": "Podešavanje koje se bira pre treninga, a model ga ne uči sam. Na primer, stopa učenja ili broj slojeva.",
+    "dependsOn": [
+      "parameter"
+    ]
+  },
+  {
+    "id": "training",
+    "sr": "Trening",
+    "en": "training",
+    "layer": "foundations",
+    "definition": "Postupak u kome se parametri menjaju tako da greška na primerima bude sve manja.",
+    "dependsOn": [
+      "parameter",
+      "loss-function"
+    ]
+  },
+  {
+    "id": "inference",
+    "sr": "Inferencija",
+    "en": "inference",
+    "layer": "foundations",
+    "definition": "Korišćenje već naučenog modela na novom ulazu. Parametri se pritom ne menjaju.",
+    "dependsOn": [
+      "model",
+      "training"
+    ]
+  },
+  {
+    "id": "feature",
+    "sr": "Obeležje",
+    "en": "feature",
+    "layer": "foundations",
+    "definition": "Merljiva osobina primera koju model dobija na ulazu, npr. iznos transakcije.",
+    "dependsOn": []
+  },
+  {
+    "id": "label",
+    "sr": "Oznaka",
+    "en": "label",
+    "layer": "foundations",
+    "definition": "Tačan odgovor uz primer za učenje, npr. „prevara“ ili „ispravno“.",
+    "dependsOn": [
+      "feature"
+    ]
+  },
+  {
+    "id": "supervised-learning",
+    "sr": "Nadgledano učenje",
+    "en": "supervised learning",
+    "layer": "foundations",
+    "definition": "Učenje iz primera koji imaju tačan odgovor.",
+    "dependsOn": [
+      "machine-learning",
+      "label"
+    ]
+  },
+  {
+    "id": "unsupervised-learning",
+    "sr": "Nenadgledano učenje",
+    "en": "unsupervised learning",
+    "layer": "foundations",
+    "definition": "Traženje strukture u podacima bez oznaka, npr. grupisanje sličnih kupaca.",
+    "dependsOn": [
+      "machine-learning"
+    ]
+  },
+  {
+    "id": "self-supervised-learning",
+    "sr": "Samonadgledano učenje",
+    "en": "self-supervised learning",
+    "layer": "foundations",
+    "definition": "Model sam pravi zadatak iz podataka, npr. pogađa sledeći token u tekstu. Tako se predtreniraju jezički modeli.",
+    "dependsOn": [
+      "supervised-learning"
+    ]
+  },
+  {
+    "id": "reinforcement-learning",
+    "sr": "Podsticajno učenje",
+    "en": "reinforcement learning (RL)",
+    "layer": "foundations",
+    "definition": "Učenje kroz pokušaje: potezi donose nagradu ili kaznu, a cilj je što veća ukupna nagrada.",
+    "dependsOn": [
+      "machine-learning"
+    ]
+  },
+  {
+    "id": "classification",
+    "sr": "Klasifikacija",
+    "en": "classification",
+    "layer": "foundations",
+    "definition": "Predviđanje kategorije, npr. prevara ili ispravna transakcija.",
+    "dependsOn": [
+      "supervised-learning"
+    ]
+  },
+  {
+    "id": "regression",
+    "sr": "Regresija",
+    "en": "regression",
+    "layer": "foundations",
+    "definition": "Predviđanje broja, npr. cene stana.",
+    "dependsOn": [
+      "supervised-learning"
+    ]
+  },
+  {
+    "id": "vector",
+    "sr": "Vektor",
+    "en": "vector",
+    "layer": "foundations",
+    "definition": "Uređen niz brojeva. U AI skoro sve na kraju postaje vektor: reč, slika, korisnik.",
+    "dependsOn": []
+  },
+  {
+    "id": "matrix",
+    "sr": "Matrica",
+    "en": "matrix",
+    "layer": "foundations",
+    "definition": "Tabela brojeva. Množenje matrica je osnovna operacija neuronskih mreža.",
+    "dependsOn": [
+      "vector"
+    ]
+  },
+  {
+    "id": "probability",
+    "sr": "Verovatnoća",
+    "en": "probability",
+    "layer": "foundations",
+    "definition": "Broj od 0 do 1 koji govori koliko je nešto moguće. Klasifikatori je često daju na izlazu.",
+    "dependsOn": []
+  },
+  {
+    "id": "loss-function",
+    "sr": "Funkcija greške",
+    "en": "loss function",
+    "layer": "foundations",
+    "definition": "Meri koliko je predviđanje udaljeno od tačnog odgovora. Trening pokušava da je smanji.",
+    "dependsOn": [
+      "model",
+      "label"
+    ]
+  },
+  {
+    "id": "gradient",
+    "sr": "Gradijent",
+    "en": "gradient",
+    "layer": "foundations",
+    "definition": "Pokazuje kako promena svakog parametra menja grešku, tj. u kom smeru greška najbrže raste.",
+    "dependsOn": [
+      "loss-function",
+      "vector"
+    ]
+  },
+  {
+    "id": "gradient-descent",
+    "sr": "Gradijentni spust",
+    "en": "gradient descent",
+    "layer": "foundations",
+    "definition": "Parametri se u malim koracima pomeraju suprotno od gradijenta, pa greška pada.",
+    "dependsOn": [
+      "gradient",
+      "parameter"
+    ]
+  },
+  {
+    "id": "learning-rate",
+    "sr": "Stopa učenja",
+    "en": "learning rate",
+    "layer": "foundations",
+    "definition": "Veličina koraka u gradijentnom spustu. Prevelika preskače rešenje, premala uči presporo.",
+    "dependsOn": [
+      "gradient-descent",
+      "hyperparameter"
+    ]
+  },
+  {
+    "id": "data-split",
+    "sr": "Podela podataka",
+    "en": "train / validation / test split",
+    "layer": "foundations",
+    "definition": "Trening skup služi za učenje, validacioni za izbor podešavanja, a test skup samo za završnu proveru.",
+    "dependsOn": [
+      "training",
+      "hyperparameter"
+    ]
+  },
+  {
+    "id": "overfitting",
+    "sr": "Preprilagođavanje",
+    "en": "overfitting",
+    "layer": "foundations",
+    "definition": "Model je zapamtio primere za trening, pa na novim podacima greši.",
+    "dependsOn": [
+      "data-split"
+    ]
+  },
+  {
+    "id": "underfitting",
+    "sr": "Potprilagođavanje",
+    "en": "underfitting",
+    "layer": "foundations",
+    "definition": "Model je previše jednostavan ili premalo treniran, pa greši i na poznatim primerima.",
+    "dependsOn": [
+      "training"
+    ]
+  },
+  {
+    "id": "confusion-matrix",
+    "sr": "Matrica konfuzije",
+    "en": "confusion matrix",
+    "layer": "foundations",
+    "definition": "Tabela koja broji tačna i pogrešna predviđanja po klasama.",
+    "dependsOn": [
+      "classification"
+    ]
+  },
+  {
+    "id": "accuracy",
+    "sr": "Tačnost",
+    "en": "accuracy",
+    "layer": "foundations",
+    "definition": "Udeo svih tačnih predviđanja. Vara kada je jedna klasa mnogo ređa od druge.",
+    "dependsOn": [
+      "confusion-matrix"
+    ]
+  },
+  {
+    "id": "precision",
+    "sr": "Preciznost",
+    "en": "precision",
+    "layer": "foundations",
+    "definition": "Od svega što je model označio kao pozitivno, koliko zaista jeste.",
+    "dependsOn": [
+      "confusion-matrix"
+    ]
+  },
+  {
+    "id": "recall",
+    "sr": "Odziv",
+    "en": "recall",
+    "layer": "foundations",
+    "definition": "Od svega što zaista jeste pozitivno, koliko je model pronašao.",
+    "dependsOn": [
+      "confusion-matrix"
+    ]
+  },
+  {
+    "id": "f1-score",
+    "sr": "F1 mera",
+    "en": "F1 score",
+    "layer": "foundations",
+    "definition": "Harmonijska sredina preciznosti i odziva. Visoka je samo kada su obe visoke.",
+    "dependsOn": [
+      "precision",
+      "recall"
+    ]
+  },
+  {
+    "id": "decision-threshold",
+    "sr": "Prag odluke",
+    "en": "decision threshold",
+    "layer": "foundations",
+    "definition": "Granica iznad koje se verovatnoća tumači kao „da“. Bira se prema ceni greške.",
+    "dependsOn": [
+      "probability",
+      "precision",
+      "recall"
+    ]
+  },
+  {
+    "id": "scikit-learn",
+    "sr": "scikit-learn",
+    "en": "scikit-learn",
+    "layer": "foundations",
+    "definition": "Biblioteka za klasično mašinsko učenje na tabelarnim podacima.",
+    "dependsOn": [
+      "machine-learning"
+    ],
+    "language": "Python, Cython"
+  },
+  {
+    "id": "numpy",
+    "sr": "NumPy",
+    "en": "NumPy",
+    "layer": "foundations",
+    "definition": "Biblioteka za brz rad sa vektorima i matricama. Osnova Python alata za AI.",
+    "dependsOn": [
+      "vector",
+      "matrix"
+    ],
+    "language": "Python, C"
+  },
+  {
+    "id": "token",
+    "sr": "Token",
+    "en": "token",
+    "layer": "data",
+    "definition": "Najmanji deo teksta koji jezički model vidi: reč, deo reči ili znak. Cena i dužina konteksta mere se u tokenima.",
+    "dependsOn": []
+  },
+  {
+    "id": "embedding",
+    "sr": "Embedding",
+    "en": "embedding",
+    "layer": "data",
+    "definition": "Vektor koji predstavlja značenje teksta, slike ili drugog sadržaja. Slična značenja daju bliske vektore.",
+    "dependsOn": [
+      "vector",
+      "token"
+    ]
+  },
+  {
+    "id": "polars",
+    "sr": "Polars",
+    "en": "Polars",
+    "layer": "data",
+    "definition": "Biblioteka za brzu obradu tabela, alternativa biblioteci pandas.",
+    "dependsOn": [],
+    "language": "Rust, Python"
+  },
+  {
+    "id": "gpu",
+    "sr": "Grafički procesor",
+    "en": "GPU",
+    "layer": "infrastructure",
+    "definition": "Procesor sa mnogo jednostavnih jezgara koja rade istovremeno. Zato brzo množi velike matrice.",
+    "dependsOn": [
+      "matrix"
+    ]
+  },
+  {
+    "id": "quantization",
+    "sr": "Kvantizacija",
+    "en": "quantization",
+    "layer": "infrastructure",
+    "definition": "Čuvanje parametara sa manje bitova. Model troši manje memorije, uz mogući mali pad kvaliteta.",
+    "dependsOn": [
+      "parameter",
+      "gpu"
+    ]
+  },
+  {
+    "id": "neural-network",
+    "sr": "Neuronska mreža",
+    "en": "neural network",
+    "layer": "models",
+    "definition": "Model od povezanih slojeva. Svaki sloj množi ulaz težinama i primenjuje nelinearnu funkciju.",
+    "dependsOn": [
+      "model",
+      "parameter",
+      "matrix"
+    ]
+  },
+  {
+    "id": "attention",
+    "sr": "Mehanizam pažnje",
+    "en": "attention",
+    "layer": "models",
+    "definition": "Za svaki token računa koliko su mu važni ostali tokeni u kontekstu.",
+    "dependsOn": [
+      "token",
+      "embedding",
+      "neural-network"
+    ]
+  },
+  {
+    "id": "transformer",
+    "sr": "Transformer",
+    "en": "transformer",
+    "layer": "models",
+    "definition": "Arhitektura zasnovana na mehanizmu pažnje, predstavljena 2017. Na njoj počiva većina današnjih jezičkih modela.",
+    "dependsOn": [
+      "attention"
+    ]
+  },
+  {
+    "id": "large-language-model",
+    "sr": "Veliki jezički model",
+    "en": "large language model (LLM)",
+    "layer": "models",
+    "definition": "Model treniran na ogromnoj količini teksta da predviđa sledeći token, a zatim prilagođen da prati uputstva.",
+    "dependsOn": [
+      "transformer",
+      "token",
+      "self-supervised-learning"
+    ]
+  },
+  {
+    "id": "pytorch",
+    "sr": "PyTorch",
+    "en": "PyTorch",
+    "layer": "models",
+    "definition": "Biblioteka za pravljenje i treniranje neuronskih mreža.",
+    "dependsOn": [
+      "neural-network"
+    ],
+    "language": "Python, C++, CUDA"
+  },
+  {
+    "id": "prompt",
+    "sr": "Prompt",
+    "en": "prompt",
+    "layer": "context",
+    "definition": "Ulaz koji se šalje modelu: uputstvo, pitanje, primeri i dodatni podaci.",
+    "dependsOn": [
+      "large-language-model"
+    ]
+  },
+  {
+    "id": "vector-database",
+    "sr": "Vektorska baza",
+    "en": "vector database",
+    "layer": "context",
+    "definition": "Baza koja brzo pronalazi vektore najbliže zadatom vektoru.",
+    "dependsOn": [
+      "embedding"
+    ]
+  },
+  {
+    "id": "rag",
+    "sr": "RAG",
+    "en": "retrieval-augmented generation",
+    "layer": "context",
+    "definition": "Sistem prvo pronađe relevantne delove dokumenata, pa ih doda u prompt da bi model odgovorio na osnovu njih.",
+    "dependsOn": [
+      "prompt",
+      "vector-database",
+      "large-language-model"
+    ]
+  },
+  {
+    "id": "hallucination",
+    "sr": "Halucinacija",
+    "en": "hallucination",
+    "layer": "context",
+    "definition": "Odgovor koji zvuči uverljivo, a netačan je ili nema oslonac u izvorima.",
+    "dependsOn": [
+      "large-language-model"
+    ]
+  },
+  {
+    "id": "agent",
+    "sr": "Agent",
+    "en": "AI agent",
+    "layer": "agents",
+    "definition": "Sistem u kome model u petlji bira sledeći korak, poziva alate i proverava rezultat dok ne završi zadatak.",
+    "dependsOn": [
+      "large-language-model",
+      "prompt"
+    ]
+  },
+  {
+    "id": "mcp",
+    "sr": "MCP",
+    "en": "Model Context Protocol",
+    "layer": "agents",
+    "definition": "Otvoreni protokol za povezivanje AI aplikacija sa alatima i izvorima podataka.",
+    "dependsOn": [
+      "agent"
+    ]
+  },
+  {
+    "id": "evaluation",
+    "sr": "Evaluacija",
+    "en": "evaluation (evals)",
+    "layer": "production",
+    "definition": "Ponovljivo merenje kvaliteta sistema na unapred pripremljenim primerima.",
+    "dependsOn": [
+      "data-split"
+    ]
+  },
+  {
+    "id": "latency",
+    "sr": "Latencija",
+    "en": "latency",
+    "layer": "production",
+    "definition": "Vreme od upita do odgovora. Kod jezičkih modela se posebno meri vreme do prvog tokena.",
+    "dependsOn": [
+      "inference"
+    ]
+  },
+  {
+    "id": "prompt-injection",
+    "sr": "Prompt injection",
+    "en": "prompt injection",
+    "layer": "security",
+    "definition": "Napad u kome tekst iz ulaza ili dokumenta navodi model da prekrši prvobitna uputstva.",
+    "dependsOn": [
+      "prompt"
+    ]
+  },
+  {
+    "id": "guardrails",
+    "sr": "Zaštitne ograde",
+    "en": "guardrails",
+    "layer": "security",
+    "definition": "Provere ulaza, izlaza i dozvola koje ograničavaju šta sistem sme da primi, kaže ili uradi.",
+    "dependsOn": [
+      "prompt-injection"
+    ]
+  },
+  {
+    "id": "softmax",
+    "sr": "Softmax",
+    "en": "softmax",
+    "layer": "foundations",
+    "definition": "Funkcija koja ocene pretvara u verovatnoće čiji je zbir 1.",
+    "dependsOn": [
+      "probability"
+    ]
+  },
+  {
+    "id": "data-leakage",
+    "sr": "Curenje podataka",
+    "en": "data leakage",
+    "layer": "data",
+    "definition": "Model u treningu vidi informaciju koju u stvarnoj upotrebi ne bi imao, pa je rezultat na testu lažno dobar.",
+    "dependsOn": [
+      "data-split",
+      "feature"
+    ]
+  },
+  {
+    "id": "data-pipeline",
+    "sr": "Tok podataka",
+    "en": "data pipeline",
+    "layer": "data",
+    "definition": "Niz koraka koji redovno preuzima, čisti, proverava i upisuje podatke.",
+    "dependsOn": []
+  },
+  {
+    "id": "chunk",
+    "sr": "Deo teksta",
+    "en": "chunk",
+    "layer": "data",
+    "definition": "Odlomak dokumenta koji se posebno pretvara u vektor i pretražuje.",
+    "dependsOn": [
+      "embedding"
+    ]
+  },
+  {
+    "id": "cosine-similarity",
+    "sr": "Kosinusna sličnost",
+    "en": "cosine similarity",
+    "layer": "foundations",
+    "definition": "Mera koliko dva vektora gledaju u istom smeru, od -1 do 1.",
+    "dependsOn": [
+      "vector"
+    ]
+  },
+  {
+    "id": "model-serving",
+    "sr": "Serviranje modela",
+    "en": "model serving",
+    "layer": "infrastructure",
+    "definition": "Stalno pokrenut model koji preko API-ja odgovara mnogim korisnicima.",
+    "dependsOn": [
+      "inference",
+      "gpu"
+    ]
+  },
+  {
+    "id": "batching",
+    "sr": "Grupisanje zahteva",
+    "en": "batching",
+    "layer": "infrastructure",
+    "definition": "Obrada više zahteva zajedno, da bi grafička kartica bila bolje iskorišćena.",
+    "dependsOn": [
+      "model-serving"
+    ]
+  },
+  {
+    "id": "kv-cache",
+    "sr": "KV keš",
+    "en": "KV cache",
+    "layer": "infrastructure",
+    "definition": "Sačuvani ključevi i vrednosti prethodnih tokena, pa se za nov token ne računaju ponovo. Troši dodatnu memoriju.",
+    "dependsOn": [
+      "attention",
+      "inference"
+    ]
+  },
+  {
+    "id": "cuda",
+    "sr": "CUDA",
+    "en": "CUDA",
+    "layer": "infrastructure",
+    "definition": "Platforma kompanije NVIDIA za opšte računanje na njenim grafičkim karticama.",
+    "dependsOn": [
+      "gpu"
+    ],
+    "language": "C++, Fortran"
+  },
+  {
+    "id": "fine-tuning",
+    "sr": "Dodatno treniranje",
+    "en": "fine-tuning",
+    "layer": "models",
+    "definition": "Obuka gotovog modela na sopstvenim primerima, najčešće radi stila, formata ili ponašanja.",
+    "dependsOn": [
+      "large-language-model",
+      "training"
+    ]
+  },
+  {
+    "id": "lora",
+    "sr": "LoRA",
+    "en": "low-rank adaptation",
+    "layer": "models",
+    "definition": "Dodatno treniranje u kome se uče samo male dodatne matrice, a osnovne težine ostaju iste.",
+    "dependsOn": [
+      "fine-tuning",
+      "matrix"
+    ]
+  },
+  {
+    "id": "rlhf",
+    "sr": "Učenje iz ocena ljudi",
+    "en": "RLHF",
+    "layer": "models",
+    "definition": "Prilagođavanje modela prema tome koje odgovore ljudi ocenjuju kao bolje.",
+    "dependsOn": [
+      "reinforcement-learning",
+      "large-language-model"
+    ]
+  },
+  {
+    "id": "temperature",
+    "sr": "Temperatura",
+    "en": "temperature",
+    "layer": "models",
+    "definition": "Podešavanje koje raspodelu za sledeći token čini oštrijom ili ravnijom.",
+    "dependsOn": [
+      "softmax",
+      "token"
+    ]
+  },
+  {
+    "id": "context-window",
+    "sr": "Kontekstni prozor",
+    "en": "context window",
+    "layer": "context",
+    "definition": "Najveća količina teksta, u tokenima, koju model može da obuhvati odjednom.",
+    "dependsOn": [
+      "token",
+      "large-language-model"
+    ]
+  },
+  {
+    "id": "system-prompt",
+    "sr": "Sistemski prompt",
+    "en": "system prompt",
+    "layer": "context",
+    "definition": "Stalna uputstva aplikacije koja važe za ceo razgovor.",
+    "dependsOn": [
+      "prompt"
+    ]
+  },
+  {
+    "id": "hybrid-search",
+    "sr": "Hibridna pretraga",
+    "en": "hybrid search",
+    "layer": "context",
+    "definition": "Spajanje pretrage po rečima i pretrage po značenju.",
+    "dependsOn": [
+      "vector-database"
+    ]
+  },
+  {
+    "id": "reranking",
+    "sr": "Ponovno rangiranje",
+    "en": "reranking",
+    "layer": "context",
+    "definition": "Precizniji model preuređuje pronađene delove, tako da najkorisniji budu prvi.",
+    "dependsOn": [
+      "hybrid-search"
+    ]
+  },
+  {
+    "id": "tool-calling",
+    "sr": "Pozivanje alata",
+    "en": "tool calling",
+    "layer": "agents",
+    "definition": "Model vraća ime alata i parametre, a aplikacija izvršava poziv i vraća rezultat.",
+    "dependsOn": [
+      "large-language-model"
+    ]
+  },
+  {
+    "id": "orchestration",
+    "sr": "Orkestracija",
+    "en": "orchestration",
+    "layer": "agents",
+    "definition": "Upravljanje redosledom koraka, alata i agenata u jednom sistemu.",
+    "dependsOn": [
+      "agent",
+      "tool-calling"
+    ]
+  },
+  {
+    "id": "observability",
+    "sr": "Praćenje rada",
+    "en": "observability",
+    "layer": "production",
+    "definition": "Beleženje tragova, metrika i grešaka, da može da se objasni šta se dogodilo sa svakim zahtevom.",
+    "dependsOn": [
+      "latency"
+    ]
+  },
+  {
+    "id": "prompt-caching",
+    "sr": "Keš prompta",
+    "en": "prompt caching",
+    "layer": "production",
+    "definition": "Ponovna upotreba već obrađenog početka prompta, radi manje cene i kraćeg čekanja.",
+    "dependsOn": [
+      "prompt",
+      "kv-cache"
+    ]
+  },
+  {
+    "id": "streaming",
+    "sr": "Strimovanje",
+    "en": "streaming",
+    "layer": "production",
+    "definition": "Slanje odgovora deo po deo dok nastaje, pa korisnik kraće čeka na prvi tekst.",
+    "dependsOn": [
+      "latency",
+      "token"
+    ]
+  },
+  {
+    "id": "canary-release",
+    "sr": "Postepena objava",
+    "en": "canary release",
+    "layer": "production",
+    "definition": "Nova verzija se prvo pušta malom delu korisnika.",
+    "dependsOn": [
+      "evaluation"
+    ]
+  },
+  {
+    "id": "bias",
+    "sr": "Pristrasnost",
+    "en": "bias",
+    "layer": "security",
+    "definition": "Sistematska razlika u greškama ili ishodima koja nepravedno pogađa neku grupu.",
+    "dependsOn": [
+      "evaluation"
+    ]
+  },
+  {
+    "id": "personal-data",
+    "sr": "Lični podaci",
+    "en": "personal data (PII)",
+    "layer": "security",
+    "definition": "Podaci koji se odnose na određenu osobu ili zajedno mogu da je otkriju.",
+    "dependsOn": []
+  },
+  {
+    "id": "least-privilege",
+    "sr": "Najmanja potrebna prava",
+    "en": "least privilege",
+    "layer": "security",
+    "definition": "Sistem dobija samo onaj pristup bez kojeg ne može da obavi zadatak.",
+    "dependsOn": []
+  },
+  {
+    "id": "red-teaming",
+    "sr": "Testiranje napadima",
+    "en": "red teaming",
+    "layer": "security",
+    "definition": "Namerno pokušavanje da se sistem prevari, da bi se slabosti popravile pre objave.",
+    "dependsOn": [
+      "prompt-injection"
+    ]
+  }
+]

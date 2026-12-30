@@ -1,34 +1,35 @@
 # Plan
 
-## Tok svakog sloja
+## Structure of a layer
 
-Lekcije → primer iz realnog sveta → intervju → kviz → projekat na GitHub-u
+Lessons → real-world example → interview prep → quiz → project on GitHub
 
-Primer iz realnog sveta ima istu strukturu: problem, rešenje, zašto baš tako, šta može da pođe naopako.
+Every real-world example has the same parts: problem, solution, why this approach, and what can go wrong.
 
-## Nova lekcija
+## Adding a lesson
 
-1. Kopiraj `src/content/lekcije/osnove/sta-je-ai.mdx` u folder svog sloja.
-2. Popuni zaglavlje. `redosled` je redni broj teme iz `slojevi.json`.
-3. Nove pojmove prvo dodaj u `pojmovi.json`, sa poljem `oslanja` za ono što treba znati pre njih.
-4. Napiši delove **Osnovno**, **Tehnički** i **Arhitektonski**.
-5. Dodaj bar jedan interaktivni prikaz i odeljak „Česte greške“.
-6. Pokreni sav kod iz lekcije i upiši datum u `provereno`.
-7. `npm run build` prijavljuje grešku ako nedostaju intervju, tri pitanja u kvizu ili tri pojma.
+1. Copy `src/content/lessons/foundations/what-is-ai.mdx` into the folder of its layer.
+2. Fill in the front matter. `order` is the position of the topic in `layers.json`.
+3. Add new terms to `glossary.json` first. Use `dependsOn` for the terms a reader should know before them.
+4. Write the three sections: basic (`Osnovno`), technical (`Tehnički`) and architectural (`Arhitektonski`).
+5. Add at least one interactive exercise and a "common mistakes" section (`Česte greške`).
+6. Run all code from the lesson and set the date in `reviewed`.
+7. `npm run build` fails if interview prep, three quiz questions or three terms are missing.
 
-## Održavanje
+Text shown on the site is written in Serbian. File names, code, comments and documentation are in English.
 
-Propisi i rang-liste se menjaju. U vodiču `bezbednost.yaml` proveri datume iz Akta EU, status zakona u Srbiji i izdanje liste OWASP, pa osveži `provereno`.
+## Maintenance
 
-## Redosled
+Regulations and rankings change. In `src/content/guides/security.yaml`, check the EU AI Act dates, the status of the Serbian AI law and the edition of the OWASP list, then update `reviewed`.
 
-- [x] Kostur sajta, mapa, put upita, rečnik
-- [x] Lekcija 1: Šta je AI
-- [x] Vodiči kroz svih devet slojeva: teme, primer, intervju, kviz, projekat
-- [x] Interaktivna vežba u slojevima 1–8
-- [x] Lekcije 2–7 sloja Osnove
-- [ ] Python vežbe u pregledaču (Pyodide)
-- [ ] Detaljne lekcije za slojeve 2–8, redom
-- [ ] Pretraga celog sajta (Pagefind), kada bude više lekcija
-- [ ] Matrica veština: znam da objasnim, umem da napravim, umem da projektujem
-- [ ] Završni projekat kroz svih osam slojeva
+## Roadmap
+
+- [x] Site skeleton, layer map, query path and glossary
+- [x] Guides for all nine layers: topics, example, interview prep, quiz and project
+- [x] An interactive exercise in layers 1–8
+- [x] All 7 lessons of the Foundations layer
+- [ ] Python exercises in the browser (Pyodide)
+- [ ] Detailed lessons for layers 2–8, in order
+- [ ] Site-wide search (Pagefind) once there are more lessons
+- [ ] Skills matrix: can explain, can build, can design
+- [ ] Final project across all eight layers

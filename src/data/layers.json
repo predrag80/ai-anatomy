@@ -1,0 +1,172 @@
+[
+  {
+    "id": "preparation",
+    "number": 0,
+    "name": "Priprema",
+    "color": "#7d8a91",
+    "bodyPart": "",
+    "question": "Šta treba da znam pre nego što počnem?",
+    "description": "Alati bez kojih je teško pratiti vežbe. Ako ih već koristiš, preskoči ovaj sloj.",
+    "topics": [
+      "Python: funkcije, liste, rečnici, okruženja",
+      "SQL: SELECT, JOIN, GROUP BY",
+      "Git: commit, grana, pull request",
+      "Bash: osnovne komande",
+      "HTTP i JSON: kako se poziva API"
+    ],
+    "example": "Mali program koji preuzme podatke preko API-ja i upiše ih u bazu",
+    "project": "Python skripta na GitHub-u, sa uputstvom za pokretanje"
+  },
+  {
+    "id": "foundations",
+    "number": 1,
+    "name": "Osnove",
+    "color": "#b9a36c",
+    "bodyPart": "kostur: sve ostalo se oslanja na njega",
+    "question": "Kako mašina uopšte nešto nauči?",
+    "description": "Pojmovi na kojima počiva svaki AI sistem: učenje iz primera, greška, i merenje da li je model dobar.",
+    "topics": [
+      "Šta je AI",
+      "Kako mašina uči",
+      "Vrste učenja",
+      "Matematika bez straha",
+      "Kako se greška smanjuje",
+      "Da li je model naučio",
+      "Koliko je model dobar"
+    ],
+    "example": "Otkrivanje prevara sa karticama",
+    "project": "Model koji označava sumnjive transakcije, sa obrazloženim pragom"
+  },
+  {
+    "id": "data",
+    "number": 2,
+    "name": "Podaci",
+    "color": "#c7353f",
+    "bodyPart": "krv: hrani sve ostale slojeve",
+    "question": "Od čega model uči i u kom obliku to vidi?",
+    "description": "Put od sirovog dokumenta ili tabele do brojeva sa kojima model računa.",
+    "topics": [
+      "Prikupljanje i kvalitet",
+      "Čišćenje i curenje podataka",
+      "Tokeni",
+      "Embeddings",
+      "Tokovi podataka",
+      "Formati i skladištenje"
+    ],
+    "example": "Priprema dokumentacije firme za pretragu",
+    "project": "Tok koji od PDF dokumenata pravi čist, pretraživ skup"
+  },
+  {
+    "id": "infrastructure",
+    "number": 3,
+    "name": "Infrastruktura",
+    "color": "#d9694a",
+    "bodyPart": "mišići: daju snagu za svaki pokret",
+    "question": "Gde se sve to računa i koliko košta?",
+    "description": "Hardver i softver koji izvršavaju računanje, od memorije grafičke kartice do servera.",
+    "topics": [
+      "CPU, GPU i memorija",
+      "Šta se desi kad pozoveš model(x)",
+      "Kvantizacija",
+      "Serviranje modela",
+      "Cloud ili sopstveni hardver"
+    ],
+    "example": "Izbor između sopstvenog GPU-a i cloud API-ja",
+    "project": "Lokalno pokrenut otvoreni model sa izmerenom brzinom"
+  },
+  {
+    "id": "models",
+    "number": 4,
+    "name": "Modeli",
+    "color": "#b85c8e",
+    "bodyPart": "mozak: iz signala pravi odgovor",
+    "question": "Šta se dešava unutar modela?",
+    "description": "Od jednog neurona do velikih jezičkih modela, i kako se gotov model prilagođava.",
+    "topics": [
+      "Neuronska mreža",
+      "Mehanizam pažnje",
+      "Transformer",
+      "Kako se trenira LLM",
+      "Fine-tuning i LoRA",
+      "Izbor modela"
+    ],
+    "example": "Prilagođavanje modela pravnom jeziku",
+    "project": "Mali transformer napisan u PyTorch-u"
+  },
+  {
+    "id": "context",
+    "number": 5,
+    "name": "Kontekst i znanje",
+    "color": "#d9a520",
+    "bodyPart": "čula i pamćenje: donose ono što je sada važno",
+    "question": "Kako model dolazi do podataka koje nije naučio?",
+    "description": "Kako se modelu u pravom trenutku daju prava uputstva i prave činjenice.",
+    "topics": [
+      "Promptovanje",
+      "Kontekstni prozor",
+      "Vektorske baze",
+      "RAG korak po korak",
+      "Hibridna pretraga i rangiranje",
+      "Halucinacije"
+    ],
+    "example": "Asistent koji odgovara iz internih pravilnika",
+    "project": "RAG asistent koji navodi izvor za svaku tvrdnju"
+  },
+  {
+    "id": "agents",
+    "number": 6,
+    "name": "Agenti i integracije",
+    "color": "#3f8f6b",
+    "bodyPart": "ruke: deluju u spoljnom svetu",
+    "question": "Kako model nešto uradi, a ne samo odgovori?",
+    "description": "Povezivanje modela sa alatima i sistemima, i kontrola nad onim što sme da uradi.",
+    "topics": [
+      "Pozivanje alata",
+      "Petlja agenta",
+      "MCP",
+      "Više agenata",
+      "Pamćenje",
+      "Kada agent nije potreban"
+    ],
+    "example": "Agent koji obrađuje reklamaciju od prijave do rešenja",
+    "project": "Agent sa tri alata i odobrenjem čoveka pre važnih koraka"
+  },
+  {
+    "id": "production",
+    "number": 7,
+    "name": "Aplikacija i produkcija",
+    "color": "#2f6db0",
+    "bodyPart": "metabolizam: radi stalno i stalno troši",
+    "question": "Kako znam da sistem dobro radi i sutra?",
+    "description": "Sve što prototip pretvara u uslugu na koju ljudi mogu da se oslone.",
+    "topics": [
+      "API i arhitektura",
+      "Evaluacija",
+      "Praćenje rada",
+      "Troškovi i latencija",
+      "Keširanje",
+      "Objavljivanje bez prekida"
+    ],
+    "example": "Chatbot čiji troškovi naglo rastu",
+    "project": "Objavljena aplikacija sa evaluacijom i praćenjem troškova"
+  },
+  {
+    "id": "security",
+    "number": 8,
+    "name": "Bezbednost i upravljanje",
+    "color": "#5f62a6",
+    "bodyPart": "koža i imunitet: obuhvataju i štite celinu",
+    "question": "Šta može da krene naopako i ko za to odgovara?",
+    "description": "Zaštita sistema, podataka i ljudi. Ovaj sloj prožima sve ostale.",
+    "topics": [
+      "Prompt injection",
+      "Zaštitne ograde",
+      "Privatnost",
+      "Pristrasnost i pravičnost",
+      "Regulativa",
+      "Upravljanje rizikom"
+    ],
+    "example": "Zaštita asistenta od curenja podataka",
+    "project": "Skup napada na sopstvenog asistenta i popravke za svaki"
+  }
+]

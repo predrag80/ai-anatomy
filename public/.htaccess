@@ -2,19 +2,19 @@ Options -Indexes
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
-# Lozinka sme da putuje samo preko HTTPS-a. Provera sertifikata (.well-known) ostaje dostupna.
+# The password may only travel over HTTPS. Certificate checks (.well-known) stay reachable.
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
-# Fajlovi koji ne pripadaju sajtu
+# Files that are not part of the site
 <FilesMatch "^(php\.ini|\.user\.ini|\.ftp-deploy-sync-state\.json|error_log)$">
   Require all denied
 </FilesMatch>
 
-# Isti blok pravi cPanel (Privatnost direktorijuma). Mora da stoji i ovde,
-# jer objava zamenjuje .htaccess na serveru. Korisnici i lozinke su samo u cPanelu.
+# cPanel (Directory Privacy) writes this same block. It must be kept here too,
+# because a deploy replaces .htaccess on the server. Users and passwords live only in cPanel.
 #----------------------------------------------------------------cp:ppd
 # Section managed by cPanel: Password Protected Directories -cp:ppd
 # - Do not edit this section of the htaccess file! -cp:ppd

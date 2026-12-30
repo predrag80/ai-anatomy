@@ -1,0 +1,137 @@
+---
+title: Vrste učenja
+layer: foundations
+order: 3
+definition: Vrsta učenja zavisi od toga kakav signal model dobija. To može da bude tačan odgovor, sama struktura podataka, zadatak napravljen iz podataka ili nagrada.
+reviewed: 2026-12-30
+terms: [supervised-learning, unsupervised-learning, self-supervised-learning, reinforcement-learning, classification, regression, label]
+interview:
+  question: Koje vrste mašinskog učenja postoje i kako birate između njih?
+  short: >-
+    Biram prema signalu koji imam. Ako postoje tačni odgovori, koristim nadgledano učenje. Ako tražim strukturu bez oznaka, koristim nenadgledano.
+    Ako sistem uči kroz posledice svojih poteza, to je podsticajno učenje. Samonadgledano pravi zadatak iz samih podataka i na njemu počiva predtrening jezičkih modela.
+  long: |
+    Prvo pitam šta tačno treba da dobijem i šta mi je poznato. Ako za ranije primere znam ishod, problem je nadgledan. Kategorija znači klasifikaciju, a broj regresiju.
+
+    Bez oznaka mogu da grupišem slične primere ili da pronađem neobične. Rezultat pritom nije „tačan odgovor“, već predlog koji neko mora da protumači.
+
+    Samonadgledano učenje sakrije deo podatka i traži od modela da ga pogodi. Kod teksta je to najčešće sledeći token. Zato može da koristi ogromne količine teksta bez ručnog označavanja.
+
+    Podsticajno učenje ima smisla kada se odluke donose u nizu, a nagrada stiže kasnije. Koristi se i u prilagođavanju jezičkih modela. Zahteva dobro definisanu nagradu i bezbedno okruženje za probu.
+
+    U praksi se kombinuju. Jezički model se predtrenira samonadgledano, zatim prilagođava na označenim primerima, pa podsticajnim učenjem ili sličnom metodom.
+  weak: Nadgledano je kada čovek gleda model dok uči, a nenadgledano kada uči sam.
+  whyWeak: Naziv se odnosi na oznake u podacima, a ne na nadzor čoveka. I u nenadgledanom učenju čovek bira podatke, metodu i tumači rezultat.
+  followUps:
+    - question: Kako su trenirani veliki jezički modeli?
+      answer: Prvo samonadgledano, predviđanjem sledećeg tokena. Zatim nadgledano na primerima dobrih odgovora, pa na osnovu ocena ili nagrada.
+    - question: Imate milion transakcija, a samo 300 označenih. Šta radite?
+      answer: Pravim polaznu tačku od pravila i modela na 300 primera. Neoznačene koristim za otkrivanje neobičnih transakcija, a stručnjaci zatim označavaju one iz kojih model može najviše da nauči.
+quiz:
+  - question: Prodavnica želi da podeli kupce u grupe, a unapred ne zna koje grupe postoje. Koja je to vrsta učenja?
+    options:
+      - Nadgledano
+      - Nenadgledano
+      - Podsticajno
+    correct: 1
+    explanation: Nema tačnog odgovora za svakog kupca. Traži se struktura u podacima.
+  - question: Predviđaš cenu stana na osnovu ranijih prodaja. Šta je to?
+    options:
+      - Klasifikacija
+      - Grupisanje
+      - Regresija
+    correct: 2
+    explanation: Izlaz je broj, a ranije cene su tačni odgovori. To je nadgledano učenje, vrsta regresija.
+  - question: Zašto predtrening jezičkog modela ne traži ručno označavanje?
+    options:
+      - Tačan odgovor je sledeći token, koji već postoji u tekstu
+      - Model ne pravi greške
+      - Korisnici ga označe tokom razgovora
+    correct: 0
+    explanation: Tekst sam sadrži rešenje zadatka. Zato se ovakvo učenje zove samonadgledano.
+---
+import SortingExercise from '../../../components/SortingExercise';
+
+## Osnovno
+
+Zamisli četiri načina da naučiš nov jezik:
+
+- **Sa rešenjima.** Radiš zadatke i odmah vidiš tačan odgovor. To je **nadgledano učenje**.
+- **Bez rešenja.** Dobiješ gomilu tekstova i sam primetiš da se neke reči javljaju zajedno. To je **nenadgledano učenje**.
+- **Sa prekrivenim rečima.** Sakriješ reč u rečenici, pogodiš je i proveriš. Zadatak si napravio iz samog teksta. To je **samonadgledano učenje**.
+- **U razgovoru.** Pokušaš nešto da kažeš i po reakciji vidiš da li je uspelo. To je **podsticajno učenje**.
+
+Razlika nije u tome koliko je model pametan, već **odakle dobija povratnu informaciju**.
+
+### Prepoznaj vrstu učenja
+
+<div><SortingExercise client:visible
+  groups={['Nadgledano', 'Nenadgledano', 'Samonadgledano', 'Podsticajno']}
+  examples={[
+    { t: 'Model uči iz e-poruka koje su ljudi označili kao spam ili ispravne.', g: 0, z: 'Svaki primer ima tačan odgovor, tj. oznaku.' },
+    { t: 'Sistem pronalazi grupe sličnih kupaca, bez unapred datih grupa.', g: 1, z: 'Nema tačnog odgovora. Traži se struktura u podacima.' },
+    { t: 'Jezički model čita tekstove i pogađa sledeći token.', g: 2, z: 'Rešenje se već nalazi u tekstu, pa niko ne mora da ga označi.' },
+    { t: 'Program igra igru, a poene dobija tek na kraju partije.', g: 3, z: 'Uči iz nagrade za niz poteza, a ne iz tačnog odgovora za svaki.' },
+    { t: 'Model procenjuje cenu stana na osnovu 5.000 ranijih prodaja.', g: 0, z: 'Ranije cene su tačni odgovori. Pošto je izlaz broj, to je regresija.' },
+    { t: 'Model popunjava sakrivene delove fotografije da bi naučio kako slike izgledaju.', g: 2, z: 'Zadatak je napravljen iz same slike. Originalni deo je tačan odgovor.' },
+  ]}
+/></div>
+
+## Tehnički
+
+<div class="table-scroll">
+
+| Vrsta | Signal | Tipičan zadatak | Primer metode |
+|---|---|---|---|
+| Nadgledano | Tačan odgovor | Klasifikacija, regresija | Logistička regresija, stabla |
+| Nenadgledano | Struktura podataka | Grupisanje, otkrivanje neobičnog | K-means, izolaciona šuma |
+| Samonadgledano | Sakriven deo podatka | Predtrening | Predviđanje sledećeg tokena |
+| Podsticajno | Nagrada | Niz odluka | Q-učenje, PPO |
+
+</div>
+
+### Grupisanje bez oznaka
+
+Imamo devet kupaca i dva podatka o svakom. Nigde ne piše ko pripada kojoj grupi:
+
+```python
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+# [kupovina mesečno, prosečan iznos u evrima], bez ikakvih oznaka
+kupci = [[1, 20], [2, 25], [1, 30], [9, 22], [10, 28], [8, 25], [2, 210], [1, 190], [2, 230]]
+
+X = StandardScaler().fit_transform(kupci)     # obe kolone na istu skalu
+grupe = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)
+print(grupe)   # [2 2 2 0 0 0 1 1 1]
+```
+
+Brojevi grupa nemaju značenje. Čovek ih tumači: povremeni kupci, stalni kupci i kupci velikih iznosa.
+
+**Probaj bez skaliranja.** Rezultat postaje `[0 0 0 0 0 0 1 2 1]`. Iznos ide do 230, a broj kupovina samo do 10, pa iznos nadglasa drugu kolonu i stalni kupci nestanu iz rezultata.
+
+### Kako nastaje jezički model
+
+Jedan sistem često prođe kroz više vrsta učenja:
+
+1. **Samonadgledano:** pročita ogromnu količinu teksta i uči da predvidi sledeći token.
+2. **Nadgledano:** uči iz primera pitanja i dobrih odgovora.
+3. **Na osnovu ocena:** uči koje odgovore ljudi ili merila smatraju boljim, često podsticajnim učenjem.
+
+## Arhitektonski
+
+Izbor vrste učenja je najčešće **pitanje oznaka**: ko ih pravi, koliko koštaju i koliko su pouzdane.
+
+Kod prevara sa karticama kombinuju se dva pristupa:
+
+- **Nadgledani model** prepoznaje prevare slične onima koje su već potvrđene.
+- **Otkrivanje neobičnog** označava ponašanje koje odstupa od navika kupca. Tako može da primeti i novu vrstu prevare, ali daje više lažnih alarma.
+
+Zato drugi pristup obično ne blokira transakciju sam, već je šalje na proveru. Potvrđeni slučajevi postaju nove oznake za prvi model.
+
+### Česte greške
+
+- **„Nenadgledano je besplatno.“** Oznake ne plaćaš, ali neko mora da protumači grupe i dokaže da su korisne.
+- **Podsticajno učenje tamo gde je dovoljna klasifikacija.** Ako svaka odluka ima poznat tačan odgovor, nagrada samo komplikuje problem.
+- **Loše postavljena nagrada.** Ako nagrađuješ dužinu razgovora, sistem može da nauči da odugovlači umesto da pomogne.
+- **Nepouzdane oznake.** Pre treninga daj isti uzorak dvoma ljudi. Ako se oni često ne slažu, ni model neće imati jasno pravilo.

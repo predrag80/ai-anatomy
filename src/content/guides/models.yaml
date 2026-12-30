@@ -1,0 +1,62 @@
+reviewed: 2026-12-30
+topics:
+  - explanation: Neuron sabere ulaze, svaki pomnožen svojom važnošću, i prosledi rezultat dalje. Mnogo takvih neurona u slojevima čini mrežu.
+    technical: Sloj računa izlaz kao f(Wx + b), gde su W težine, b pomeraj, a f nelinearna funkcija, npr. ReLU. Bez nelinearnosti bi se svi slojevi sveli na jedan.
+    pitfall: Poređenje sa ljudskim mozgom shvaćeno doslovno. Sličnost je u nazivu i osnovnoj ideji.
+  - explanation: U rečenici „Ana je dala knjigu Marku jer ju je tražio“ znaš na šta se odnosi „ju“. Pažnja omogućava modelu da poveže takve reči.
+    technical: Svaki token pravi upit (query), ključ (key) i vrednost (value). Poređenje upita sa ključevima daje težine, a izlaz je zbir vrednosti pomnoženih tim težinama.
+    pitfall: Tumačenje težina pažnje kao pouzdanog objašnjenja odluke. One su samo deo računanja.
+  - explanation: Transformer je naizmenični niz pažnje i malih mreža. Pažnja povezuje tokene, a mreža obrađuje svaki od njih.
+    technical: Blok sadrži višestruku pažnju i MLP, uz normalizaciju i rezidualne veze. Model za generisanje pritom ne sme da vidi buduće tokene, što obezbeđuje maska.
+    pitfall: Uverenje da model piše celu rečenicu odjednom. Tipičan jezički model bira token po token.
+  - explanation: Model prvo pročita ogromnu količinu teksta i uči da nastavi rečenicu. Zatim uči da prati uputstva i da bude koristan.
+    technical: Predtrening predviđa sledeći token. Sledi prilagođavanje na primerima uputstava, pa učenje iz ocena ljudi ili drugih modela, npr. RLHF ili DPO.
+    pitfall: Očekivanje da model zna novosti. Znanje iz treninga ima datum preseka, a novije činjenice mora da dobije u kontekstu.
+  - explanation: Fine-tuning je dodatna obuka gotovog modela na tvojim primerima. Najbolje menja stil, format i ponašanje.
+    technical: LoRA zamrzava postojeće težine i uči male dodatne matrice. Zato troši manje memorije, a jedan osnovni model može da ima više dodataka.
+    pitfall: Fine-tuning radi dodavanja činjenica koje se menjaju. Za njih je bolji RAG, jer se dokument zameni bez treninga.
+  - explanation: Najveći model nije uvek najbolji. Traži se najmanji koji pouzdano ispunjava zadatak.
+    technical: Porede se kvalitet na sopstvenim primerima, cena, latencija, dužina konteksta, podrška za srpski i licenca. Lakša pitanja mogu da idu manjem modelu, a teža većem.
+    pitfall: Izbor po javnoj rang-listi. Tuđi testovi ne liče nužno na tvoj zadatak.
+example:
+  problem: Advokatska kancelarija želi da model piše nacrte dopisa u njenom stilu, sa tačnim pravnim izrazima.
+  solution: Prvo se isprobaju dobar prompt i nekoliko primera. Pošto stil i dalje odstupa, LoRA se trenira na 800 odobrenih i anonimizovanih dopisa. Važeći propisi stižu preko pretrage.
+  rationale: Stil i format se dobro uče fine-tuningom, a propisi se menjaju, pa moraju da dolaze iz dokumenata.
+  risk: Model može uverljivo da navede nepostojeći član zakona. Svaki navod mora da ima izvor, a nacrt odobrava advokat.
+interview:
+  question: Kada birate prompt, kada RAG, a kada fine-tuning?
+  short: Krećem od prompta, jer je najbrži i najjeftiniji. RAG dodajem kada modelu nedostaju činjenice, posebno one koje se menjaju. Fine-tuning biram kada treba stalno ponašanje, stil ili format koji promptom ne postižem.
+  long: |
+    Prvo pravim skup primera za proveru, jer bez merenja ne znam šta popravljam. Zatim pišem jasan prompt sa nekoliko primera i gledam vrste grešaka.
+
+    Ako model greši jer ne zna činjenice, problem je u znanju i rešavam ga pretragom. RAG daje i izvor, a dokument može da se promeni bez treninga.
+
+    Ako činjenice ima, ali ne drži format, ton ili pravilo odlučivanja, problem je u ponašanju. Tada razmatram fine-tuning, najčešće LoRA, uz dovoljno kvalitetnih primera.
+
+    Pristupi se kombinuju. Fine-tuning ima i stalni trošak, jer se podaci održavaju, a posao se ponavlja kada se promeni osnovni model.
+  weak: Fine-tuning je najbolji jer model tada nauči naše podatke.
+  whyWeak: Fine-tuning nije pouzdan način za čuvanje činjenica. Ne daje izvor i mora da se ponavlja posle svake izmene podataka.
+  followUps:
+    - question: Šta radi temperatura?
+      answer: Deli ocene pre funkcije softmax. Niža temperatura jače ističe najverovatniji token, a viša raspodelu čini ravnijom. Ne povećava znanje modela.
+    - question: Zašto cena obične pažnje raste sa dužinom teksta?
+      answer: Svaki token se poredi sa ostalima, pa broj poređenja raste približno sa kvadratom dužine. Dvostruko duži tekst traži oko četiri puta više poređenja.
+quiz:
+  - question: Cenovnik se menja svake nedelje. Kako model da odgovara tačno?
+    options: [Fine-tuning svake nedelje, Pretraga važećeg cenovnika i dodavanje u prompt, Viša temperatura]
+    correct: 1
+    explanation: Promenljive činjenice pripadaju kontekstu, gde se lako zamene i mogu da navedu izvor.
+  - question: Čemu služi nelinearna funkcija u mreži?
+    options: [Smanjuje broj parametara, Omogućava učenje složenih veza, Ubrzava učitavanje podataka]
+    correct: 1
+    explanation: Bez nje bi više slojeva bilo isto što i jedan linearni sloj.
+  - question: Šta LoRA menja tokom treninga?
+    options: [Sve težine osnovnog modela, Male dodatne matrice, Samo tokenizator]
+    correct: 1
+    explanation: Osnovne težine ostaju zamrznute, pa trening traži mnogo manje memorije.
+project:
+  - Napiši mali tokenizator na nivou znakova.
+  - Napravi blok transformera u PyTorch-u, sa pažnjom i maskom.
+  - Treniraj ga na slobodno dostupnom tekstu i prati grešku na validaciji.
+  - Generiši tekst sa tri temperature i opiši razliku.
+  - Isključi masku i objasni zašto greška naglo pada, a generisanje ne radi.

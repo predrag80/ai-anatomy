@@ -1,0 +1,142 @@
+---
+title: Kako se greška smanjuje
+layer: foundations
+order: 5
+definition: Gradijentni spust smanjuje grešku tako što svaki parametar pomera malim korakom u smeru suprotnom od gradijenta. Veličinu koraka određuje stopa učenja.
+reviewed: 2026-12-30
+terms: [loss-function, gradient, gradient-descent, learning-rate, parameter, hyperparameter]
+interview:
+  question: Objasnite gradijentni spust i ulogu stope učenja.
+  short: >-
+    Gradijent pokazuje u kom smeru greška najbrže raste, pa parametre pomeram u suprotnom.
+    Stopa učenja određuje veličinu koraka. Premala usporava učenje, a prevelika preskače minimum, pa greška može i da raste.
+  long: |
+    Funkcija greške svodi kvalitet predviđanja na jedan broj. Gradijent je spisak izvoda te funkcije po svim parametrima i govori kako bi mala promena svakog uticala na grešku.
+
+    U svakom koraku od parametra oduzimam stopu učenja pomnoženu gradijentom. Kod neuronskih mreža se gradijenti računaju postupkom backpropagation, koji pomoću pravila za izvod složene funkcije ide od izlaza ka ulazu.
+
+    Gradijent se obično ne računa na celom skupu, već na maloj grupi primera. Procena je tada bučna, ali su koraci mnogo jeftiniji. U praksi se često koriste Adam ili AdamW, koji korak prilagođavaju svakom parametru.
+
+    Stopu učenja biram probom i pratim krivu greške. Ako skače ili raste, smanjujem je. Ako jedva pada, povećavam je. Čest je i raspored u kome stopa na početku raste, a zatim opada.
+  weak: Gradijentni spust isproba sve vrednosti parametara i izabere najbolju.
+  whyWeak: Isprobavanje svih vrednosti nije moguće ni za mali broj parametara. Smisao gradijenta je da pokaže kuda da se krene bez isprobavanja svega.
+  followUps:
+    - question: Šta radite ako greška tokom treninga postane NaN?
+      answer: Prvo proveravam da li ulazi sadrže prazne ili ogromne vrednosti. Zatim smanjujem stopu učenja, ograničavam veličinu gradijenta i tražim deljenje nulom ili logaritam nule.
+    - question: Da li gradijentni spust uvek nalazi najbolje rešenje?
+      answer: Ne u opštem slučaju. Kod jednostavnih konveksnih problema, uz dobar korak, stiže do najmanje greške. Kod dubokih mreža nema takvu garanciju, ali u praksi često nalazi dovoljno dobra rešenja.
+quiz:
+  - question: Gradijent za parametar je pozitivan. Šta treba uraditi sa tim parametrom?
+    options:
+      - Povećati ga
+      - Smanjiti ga
+      - Postaviti ga na nulu
+    correct: 1
+    explanation: Pozitivan gradijent znači da greška raste kada parametar raste. Zato idemo u suprotnom smeru.
+  - question: Greška pada, ali izuzetno sporo i ravnomerno. Šta prvo probaš?
+    options:
+      - Veću stopu učenja
+      - Manje podataka
+      - Viši prag odluke
+    correct: 0
+    explanation: Koraci su verovatno premali. Stopu povećavaj postepeno i prati da li greška počinje da skače.
+  - question: Zašto se gradijent obično računa na maloj grupi primera?
+    options:
+      - Tako je uvek potpuno tačan
+      - Korak je mnogo jeftiniji, a procena je dovoljno dobra
+      - Model tada ne može da se preprilagodi
+    correct: 1
+    explanation: Mnogo brzih i približnih koraka obično je korisnije od nekoliko sporih i tačnih.
+---
+import { GradientDescent } from '../../../components/FoundationsExercises';
+
+## Osnovno
+
+Stojiš na brdu u gustoj magli i hoćeš u dolinu. Ne vidiš je, ali pod nogama osećaš nagib. Napraviš korak nizbrdo, pa ponovo opipaš teren.
+
+- **Visina** je greška modela.
+- **Tvoj položaj** su trenutne vrednosti parametara.
+- **Nagib pod nogama** je gradijent.
+- **Dužina koraka** je stopa učenja.
+
+Sitni koraci su sigurni, ali spori. Ako skačeš predaleko, preletećeš dolinu i završiti na suprotnoj strani.
+
+### Isprobaj korake
+
+<div><GradientDescent client:visible /></div>
+
+Probaj redom sve četiri vrednosti. Sa 0,20 kuglica preskače dno, ali se smiruje. Sa 0,25 svaki skok je veći od prethodnog.
+
+## Tehnički
+
+Pravilo za jedan korak je kratko:
+
+```text
+novi parametar = stari parametar - stopa učenja * gradijent
+```
+
+Isti primer iz vežbe, u celini i bez biblioteka:
+
+```python
+x = [1, 2, 3]
+y = [2, 4, 6]            # tačno pravilo je y = 2x
+w = 0.0                  # početna vrednost parametra
+stopa = 0.1
+
+for korak in range(1, 6):
+    greska = sum((w * a - b) ** 2 for a, b in zip(x, y)) / 3
+    gradijent = sum(2 * (w * a - b) * a for a, b in zip(x, y)) / 3
+    w = w - stopa * gradijent
+    print(korak, round(greska, 3), round(w, 3))
+```
+
+<div class="table-scroll">
+
+| Korak | Greška pre koraka | w posle koraka |
+|---|---|---|
+| 1 | 18,667 | 1,867 |
+| 2 | 0,083 | 1,991 |
+| 3 | 0,0 | 1,999 |
+| 4 | 0,0 | 2,0 |
+
+</div>
+
+Greška u trećem koraku nije baš nula, već je zaokružena. Koraci se sami smanjuju, jer je blizu dna i nagib manji.
+
+### Koja greška se meri
+
+- **Srednja kvadratna greška** se koristi kada je izlaz broj. Veliki promašaj kažnjava mnogo jače od malog.
+- **Unakrsna entropija (cross-entropy)** se koristi kada je izlaz verovatnoća klase. Najjače kažnjava model koji je siguran, a greši. Istu meru koriste i jezički modeli za sledeći token.
+
+### Šta se menja kod velikih modela
+
+- **Mini-batch:** gradijent se računa na maloj grupi primera, a ne na svima.
+- **Backpropagation:** efikasan način da se izračunaju gradijenti svih parametara, od izlaza ka ulazu.
+- **Adam i AdamW:** pamte ranije gradijente i svakom parametru prilagođavaju korak.
+
+## Arhitektonski
+
+**Funkcija greške je poslovna odluka.** Model će raditi tačno ono što meriš, a ne ono što si mislio.
+
+Kod prevara je 99,8% transakcija ispravno. Ako svaki primer vredi isto, model lako nauči da uvek kaže „ispravno“. Zato se prevarama daje **veća težina** u funkciji greške, ili se podaci biraju tako da ih u treningu bude više. Verovatnoće posle toga često treba ponovo kalibrisati.
+
+### Šta pratiti tokom treninga
+
+<div class="table-scroll">
+
+| Kako izgleda kriva greške | Verovatan uzrok | Prvi potez |
+|---|---|---|
+| Pada pa se smiruje | Učenje je zdravo | Uporedi sa validacijom |
+| Skače ili raste | Prevelika stopa učenja | Smanji je |
+| Skoro je ravna od početka | Premala stopa ili greška u kodu | Proveri da li model može da nauči 10 primera |
+| Na treningu pada, na validaciji raste | Preprilagođavanje | Zaustavi ranije ili uprosti model |
+
+</div>
+
+Provera na 10 primera je jeftin i moćan test. Ispravan model treba da ih nauči skoro savršeno. Ako ne može, problem je u kodu ili podacima, pa duži trening neće pomoći.
+
+### Česte greške
+
+- **Čekanje sata treninga pre prvog pogleda na krivu.** Prvih nekoliko minuta često već otkriva pogrešnu stopu učenja.
+- **Menjanje više podešavanja odjednom.** Tada ne znaš šta je pomoglo.
+- **Mala greška kao jedini cilj.** Greška na treningu ne govori kako model radi na novim podacima. To je tema sledeće lekcije.

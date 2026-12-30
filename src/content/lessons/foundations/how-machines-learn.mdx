@@ -1,0 +1,132 @@
+---
+title: Kako mašina uči
+layer: foundations
+order: 2
+definition: Mašina uči tako što napravi predviđanje, izmeri koliko je pogrešila i malo promeni svoje parametre. To ponavlja dok greška ne postane dovoljno mala.
+reviewed: 2026-12-30
+terms: [model, parameter, hyperparameter, training, inference, feature, label, loss-function]
+interview:
+  question: Šta se tačno dešava tokom treninga modela i po čemu se to razlikuje od korišćenja?
+  short: >-
+    U treningu model daje predviđanje, funkcija greške ga poredi sa tačnim odgovorom, a parametri se malo promene da greška bude manja.
+    U korišćenju, tj. inferenciji, parametri su stalni. Model samo primenjuje naučeno na nov ulaz.
+  long: |
+    Model posmatram kao funkciju sa parametrima. Na početku su oni slučajni ili jednostavni, pa su i predviđanja loša.
+
+    Trening ima petlju od četiri koraka. Model predvidi, izmeri se greška, izračuna se u kom smeru treba promeniti parametre, i oni se malo pomere. Prolaz kroz sve primere zove se epoha, a obično ih ima više.
+
+    Parametre uči model, a hiperparametre, npr. stopu učenja ili veličinu mreže, biram ja uz pomoć validacionog skupa.
+
+    U inferenciji nema te petlje. Zato model ne postaje pametniji samo zato što ga ljudi koriste. Da bi naučio nešto novo, mora ponovo da se trenira ili da novu informaciju dobije na ulazu.
+
+    To utiče i na troškove. Trening je veliki i povremen posao, a inferencija mali posao koji se ponavlja za svaki zahtev, pa u popularnom proizvodu može ukupno da košta više.
+  weak: Model pamti sve podatke i kasnije pronađe najsličniji.
+  whyWeak: Opisuje pretragu sačuvanih primera. Neke metode, npr. k najbližih suseda, zaista rade tako, ali većina modela znanje sažima u parametre i ne čuva same primere.
+  followUps:
+    - question: Koja je razlika između parametra i hiperparametra?
+      answer: Parametar se uči iz podataka, npr. težina u mreži. Hiperparametar se bira pre treninga, npr. stopa učenja, i proverava na validacionom skupu.
+    - question: Da li jezički model uči iz razgovora sa korisnikom?
+      answer: Tokom razgovora ne menja parametre. Prethodne poruke vidi zato što su deo ulaza. Da li će se razgovori kasnije koristiti za nov trening zavisi od pravila dobavljača.
+quiz:
+  - question: Šta se menja tokom inferencije?
+    options:
+      - Parametri modela
+      - Samo ulaz i izlaz
+      - Funkcija greške
+    correct: 1
+    explanation: Parametri su završetkom treninga postali stalni. Nov ulaz daje nov izlaz.
+  - question: Šta je od ovoga hiperparametar?
+    options:
+      - Naučena težina obeležja „iznos“
+      - Predviđeno trajanje dostave
+      - Broj slojeva mreže
+    correct: 2
+    explanation: Broj slojeva određuješ pre treninga. Težina je parametar, a trajanje dostave je izlaz.
+  - question: Model predviđa 25 minuta, a dostava je trajala 40. Šta u treningu sledi?
+    options:
+      - Primer se briše jer ne odgovara modelu
+      - Greška se izmeri i parametri se malo pomere
+      - Predviđanje se ručno ispravi na 40
+    correct: 1
+    explanation: Razlika je upravo ono iz čega model uči. Popravlja se pravilo, a ne pojedinačan odgovor.
+---
+import { FitModel } from '../../../components/FoundationsExercises';
+
+## Osnovno
+
+Kako dete uči da baci loptu u koš? Baci, vidi da je lopta otišla predaleko i sledeći put baci malo slabije. Niko mu ne daje formulu. **Greška mu govori šta da promeni.**
+
+Mašina radi isto, samo sa brojevima:
+
+1. **Predvidi** odgovor za jedan primer.
+2. **Uporedi** ga sa tačnim odgovorom.
+3. **Promeni** parametre tako da greška bude malo manja.
+4. **Ponovi** za mnogo primera, mnogo puta.
+
+Na početku nagađa. Posle dovoljno ponavljanja pronađe pravilo koje dobro radi.
+
+### Budi model
+
+Dostava traje duže kada je adresa dalja. Model ima samo dva parametra: koliko minuta dodaje svaki kilometar i koliko minuta prođe pre polaska.
+
+<div><FitModel client:visible /></div>
+
+Ono što si radio klizačima je trening. Veliki jezički model radi isti posao, ali sa milijardama parametara umesto sa dva.
+
+## Tehnički
+
+Model iz vežbe može da se zapiše ovako:
+
+```text
+minuti = w * kilometri + b
+```
+
+**Obeležje** je broj kilometara, **oznaka** je stvarno trajanje, a `w` i `b` su **parametri**. Isti posao u Python-u:
+
+```python
+from sklearn.linear_model import LinearRegression
+
+km = [[1], [2], [3], [5], [8]]      # ulaz: udaljenost
+minuta = [14, 18, 21, 29, 40]       # tačan odgovor: trajanje dostave
+
+model = LinearRegression().fit(km, minuta)   # trening
+print(model.coef_[0], model.intercept_)      # 3.71 i 10.29
+print(model.predict([[6]]))                  # inferencija: 32.6 minuta
+```
+
+Model je naučio da svaki kilometar dodaje oko 3,7 minuta, a priprema traje oko 10,3 minuta. Adresu na 6 kilometara nije video, ali za nju daje smislen odgovor. To se zove **generalizacija** i zbog nje učimo iz primera.
+
+### Trening i inferencija
+
+<div class="table-scroll">
+
+| | Trening | Inferencija |
+|---|---|---|
+| Parametri | Menjaju se | Stalni su |
+| Tačan odgovor | Potreban je u nadgledanom učenju | Nije poznat |
+| Koliko često | Povremeno | Za svaki zahtev |
+| Šta je najvažnije | Kvalitet naučenog | Brzina i cena po zahtevu |
+
+</div>
+
+### Reči koje ćeš često sretati
+
+- **Epoha** je jedan prolaz kroz ceo skup za trening.
+- **Grupa (batch)** je deo primera posle kog se parametri jednom promene.
+- **Hiperparametar** je podešavanje koje biraš pre treninga, npr. stopa učenja.
+
+## Arhitektonski
+
+Kod prevara sa karticama ista petlja izgleda ovako: obeležja su iznos, zemlja i vreme, a oznaka je kasnije potvrđeno „prevara“ ili „ispravno“. Odatle slede tri važne odluke.
+
+1. **Odakle dolaze oznake?** Prevara se često potvrdi tek posle nekoliko nedelja, kada kupac prijavi problem. Najnoviji podaci zato još nemaju pouzdan odgovor.
+2. **Koliko često se ponovo trenira?** Prevaranti menjaju ponašanje. Raspored se bira prema tome koliko brzo kvalitet pada, a ne samo prema kalendaru.
+3. **Gde se model izvršava?** Odluka mora da stigne dok kupac čeka, pa se trening i inferencija obično odvajaju u dva sistema.
+
+Oba sistema moraju da računaju obeležja **na isti način**. Ako trening računa prosečan iznos za 30 dana, a produkcija za 7, model dobija drugačije podatke od onih na kojima je učio.
+
+### Česte greške
+
+- **Trening bez polazne tačke.** Prvo izmeri jednostavno pravilo, npr. prosečno trajanje svih dostava. Model mora da bude bolji od njega.
+- **Očekivanje da model uči dok radi.** Ako nema novog treninga, isti model za pola godine zna isto što i danas.
+- **Predviđanje daleko izvan primera.** Model je video dostave do 8 kilometara, pa njegovom odgovoru za 80 ne treba verovati.
