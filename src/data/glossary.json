@@ -849,5 +849,75 @@
     "dependsOn": [
       "prompt-injection"
     ]
+  },
+  {
+    "id": "api",
+    "sr": "API",
+    "en": "application programming interface",
+    "layer": "preparation",
+    "definition": "Način na koji jedan program traži podatke ili uslugu od drugog, po unapred dogovorenim pravilima.",
+    "dependsOn": []
+  },
+  {
+    "id": "json",
+    "sr": "JSON",
+    "en": "JSON",
+    "layer": "preparation",
+    "definition": "Tekstualni format za razmenu podataka, sastavljen od naziva i vrednosti.",
+    "dependsOn": []
+  },
+  {
+    "id": "sql",
+    "sr": "SQL",
+    "en": "structured query language (SQL)",
+    "layer": "preparation",
+    "definition": "Jezik kojim se podaci u bazi pretražuju, spajaju i sabiraju.",
+    "dependsOn": []
+  },
+  {
+    "id": "git",
+    "sr": "Git",
+    "en": "Git",
+    "layer": "preparation",
+    "definition": "Alat koji pamti istoriju izmena i omogućava da više ljudi radi na istom projektu.",
+    "dependsOn": []
+  },
+  {
+    "id": "virtual-environment",
+    "sr": "Virtuelno okruženje",
+    "en": "virtual environment",
+    "layer": "preparation",
+    "definition": "Odvojen skup Python biblioteka za jedan projekat, da se verzije ne bi mešale.",
+    "dependsOn": []
+  },
+  {
+    "id": "command-line",
+    "sr": "Komandna linija",
+    "en": "command line",
+    "layer": "preparation",
+    "definition": "Upravljanje računarom pomoću upisanih komandi, najčešće na serverima.",
+    "dependsOn": []
+  },
+  {
+    "id": "agent-memory",
+    "sr": "Pamćenje agenta",
+    "en": "agent memory",
+    "layer": "agents",
+    "definition": "Podaci koje agent zapisuje van razgovora, da bi mogao da ih koristi kasnije.",
+    "dependsOn": [
+      "agent",
+      "context-window"
+    ]
+  },
+  {
+    "id": "human-in-the-loop",
+    "sr": "Čovek u petlji",
+    "en": "human in the loop",
+    "layer": "agents",
+    "definition": "Važnu radnju agent samo predlaže, a izvršava se tek kada je čovek odobri.",
+    "dependsOn": [
+      "agent",
+      "tool-calling"
+    ]
   }
 ]

@@ -14,6 +14,7 @@ const layers = defineCollection({
     topics: z.array(z.string()).min(3),
     example: z.string(),
     project: z.string(),
+    keyTerms: z.array(reference('terms')).length(6),
   }),
 });
 
@@ -56,7 +57,8 @@ const guides = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/guides' }),
   schema: z.object({
     reviewed: z.coerce.date(),
-    topics: z.array(z.object({ explanation: z.string(), technical: z.string(), pitfall: z.string() })),
+    // caption is the short text under the visual; it is required for layers with visual scenes.
+    topics: z.array(z.object({ caption: z.string().max(220).optional(), explanation: z.string(), technical: z.string(), pitfall: z.string() })),
     example: z.object({ problem: z.string(), solution: z.string(), rationale: z.string(), risk: z.string() }),
     interview,
     quiz,

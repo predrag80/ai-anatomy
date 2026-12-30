@@ -1,9 +1,13 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection, getEntries, getEntry } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Interview from '../../../components/Interview.astro';
 import Quiz from '../../../components/Quiz';
+import KeyTerms from '../../../components/KeyTerms';
 import LearnedToggle from '../../../components/LearnedToggle';
+import InfrastructureScene from '../../../components/visual/InfrastructureScenes';
+import HospitalProject from '../../../components/visual/HospitalProject';
+import LocalModelProject from '../../../components/visual/LocalModelProject';
 import LayerExercise, { hasExercise } from '../../../components/LayerExercise';
 
 export async function getStaticPaths() {
@@ -22,15 +26,22 @@ if (v.topics.length !== d.topics.length) throw new Error(`Guide ${layer.id} has 
 
 const lessons = await getCollection('lessons', (l) => l.data.layer.id === layer.id);
 const terms = (await getCollection('terms', (p) => p.data.layer.id === layer.id)).sort((a, b) => a.data.sr.localeCompare(b.data.sr, 'sr-Latn'));
-const exercise = hasExercise(layer.id);
+// Layers move to the visual layout one by one: scenes first, short text below, theory on demand.
+const visual = layer.id === 'infrastructure';
+if (visual && v.topics.some((t) => !t.caption)) throw new Error(`Every topic in the ${layer.id} guide needs a caption.`);
+const exercise = !visual && hasExercise(layer.id);
+const keyTerms = (await getEntries(d.keyTerms)).map(({ id, data }) => ({ id, sr: data.sr, en: data.en, definition: data.definition }));
 const sections = [
-  { id: 'topics', text: 'Teme' },
+  { id: 'terms', text: 'Najvažniji termini' },
+  ...(visual ? d.topics.map((t, i) => ({ id: `topic-${i + 1}`, text: t })) : [{ id: 'topics', text: 'Teme' }]),
   ...(exercise ? [{ id: 'exercise', text: 'Vežba' }] : []),
-  { id: 'example', text: 'Primer iz realnog sveta' },
+  { id: 'example', text: visual ? 'Projekat iz realnog sveta' : 'Primer iz realnog sveta' },
   { id: 'interview', text: 'Za intervju' },
   { id: 'quiz', text: 'Proveri znanje' },
-  { id: 'project', text: 'Projekat' },
+  { id: 'project', text: visual ? 'Isprobaj na svom računaru' : 'Projekat' },
 ];
+const order = ['interview', 'quiz'];
+const sectionsInOrder = visual ? [...sections.filter((x) => !order.includes(x.id)), ...sections.filter((x) => order.includes(x.id))] : sections;
 const example = [['Problem', v.example.problem], ['Rešenje', v.example.solution], ['Zašto baš tako', v.example.rationale], ['Šta može da pođe naopako', v.example.risk]];
 const h2 = 'scroll-mt-6 text-3xl';
 ---
@@ -45,51 +56,93 @@ const h2 = 'scroll-mt-6 text-3xl';
   </div>
 
   <div class="page-width grid gap-10 pt-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
-    <div class="min-w-0 max-w-2xl space-y-16">
+    <div class:list={['min-w-0 space-y-16', !visual && 'max-w-2xl']}>
       <section>
-        <h2 id="topics" class={h2}>Teme</h2>
-        <ol class="mt-4">
+        <h2 id="terms" class={`${h2} mb-4`}>Najvažniji termini</h2>
+        <KeyTerms client:visible terms={keyTerms} color={d.color} />
+      </section>
+      {visual ? (
+        <>
           {d.topics.map((topic, i) => {
             const t = v.topics[i];
-            const l = lessons.find((x) => x.data.order === i + 1);
             return (
-              <li class="border-t border-rule py-6">
-                <h3 class="flex gap-3 text-2xl"><span class="nomen">{i + 1}</span> {topic}</h3>
-                <p class="mt-2">{t.explanation}</p>
-                <div class="mt-3 border-l-4 pl-4" style={`border-color: ${d.color}`}>
-                  <p><strong>Tehnički:</strong> {t.technical}</p>
-                </div>
-                <p class="mt-3"><strong>Česta greška:</strong> {t.pitfall}</p>
-                {l && <p class="mt-3"><a href={`/layers/${l.id}/`} class="font-bold">Otvori celu lekciju</a> <LearnedToggle client:load id={l.id} readOnly /></p>}
-              </li>
+              <section>
+                <h2 id={`topic-${i + 1}`} class={`${h2} flex gap-3`}><span class="nomen">{i + 1}</span> {topic}</h2>
+                <div class="mt-4"><InfrastructureScene client:visible topic={i} /></div>
+                <p class="mt-4 max-w-2xl text-xl">{t.caption}</p>
+                <details class="mt-3 max-w-2xl border-y border-rule py-3">
+                  <summary class="font-bold">Saznaj više</summary>
+                  <p class="mt-3">{t.technical}</p>
+                  <p class="mt-3"><strong>Česta greška:</strong> {t.pitfall}</p>
+                </details>
+              </section>
             );
           })}
-        </ol>
-      </section>
+          <section>
+            <h2 id="example" class={h2}>Projekat iz realnog sveta</h2>
+            <div class="mt-2 mb-5 max-w-2xl space-y-3">
+              <p class="text-xl">Lekari jedne bolnice napišu oko 2.000 izveštaja dnevno. Ujutru žele kratak sažetak svakog, da ne bi čitali sve ispočetka.</p>
+              <p>Podaci o pacijentima ne smeju da napuste mrežu bolnice. Tvoj zadatak je da postaviš sistem od početka do kraja: klikom na plus dodaješ deo po deo, a na kraju ga pokrećeš.</p>
+              <p class="text-base text-muted">Bolnica, pacijent, lek i vremena obrade su izmišljeni.</p>
+            </div>
+            <HospitalProject client:visible />
+          </section>
+          <section>
+            <h2 id="project" class={h2}>Isprobaj na svom računaru</h2>
+            <p class="mt-2 mb-4 max-w-2xl text-xl">Pokreni model na svom računaru i izaberi verziju na osnovu sopstvenih merenja.</p>
+            <LocalModelProject client:visible />
+          </section>
+        </>
+      ) : (
+        <>
+          <section>
+            <h2 id="topics" class={h2}>Teme</h2>
+            <ol class="mt-4">
+              {d.topics.map((topic, i) => {
+                const t = v.topics[i];
+                const l = lessons.find((x) => x.data.order === i + 1);
+                return (
+                  <li class="border-t border-rule py-6">
+                    <h3 class="flex gap-3 text-2xl"><span class="nomen">{i + 1}</span> {topic}</h3>
+                    <p class="mt-2">{t.explanation}</p>
+                    <div class="mt-3 border-l-4 pl-4" style={`border-color: ${d.color}`}>
+                      <p><strong>Tehnički:</strong> {t.technical}</p>
+                    </div>
+                    <p class="mt-3"><strong>Česta greška:</strong> {t.pitfall}</p>
+                    {l && <p class="mt-3"><a href={`/layers/${l.id}/`} class="font-bold">Otvori celu lekciju</a> <LearnedToggle client:load id={l.id} readOnly /></p>}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
 
-      {exercise && <section><h2 id="exercise" class={`${h2} mb-5`}>Vežba</h2><LayerExercise client:visible layer={layer.id} /></section>}
+          {exercise && <section><h2 id="exercise" class={`${h2} mb-5`}>Vežba</h2><LayerExercise client:visible layer={layer.id} /></section>}
 
-      <section>
-        <h2 id="example" class={h2}>Primer iz realnog sveta</h2>
-        <p class="mt-3 text-xl font-bold">{d.example}</p>
-        <dl class="mt-4 space-y-4">{example.map(([k, t]) => <div><dt class="font-bold">{k}</dt><dd>{t}</dd></div>)}</dl>
-      </section>
+          <section>
+            <h2 id="example" class={h2}>Primer iz realnog sveta</h2>
+            <p class="mt-3 text-xl font-bold">{d.example}</p>
+            <dl class="mt-4 space-y-4">{example.map(([k, t]) => <div><dt class="font-bold">{k}</dt><dd>{t}</dd></div>)}</dl>
+          </section>
+        </>
+      )}
 
-      <section>
+      <section class="max-w-2xl">
         <h2 id="interview" class={h2}>Za intervju</h2>
         <Interview {...v.interview} />
       </section>
 
-      <section>
+      <section class="max-w-2xl">
         <h2 id="quiz" class={`${h2} mb-6`}>Proveri znanje</h2>
         <Quiz client:visible questions={v.quiz} />
       </section>
 
-      <section>
-        <h2 id="project" class={h2}>Projekat</h2>
-        <p class="mt-3 text-xl font-bold">{d.project}</p>
-        <ol class="mt-3 list-decimal space-y-2 pl-6">{v.project.map((k) => <li>{k}</li>)}</ol>
-      </section>
+      {!visual && (
+        <section>
+          <h2 id="project" class={h2}>Projekat</h2>
+          <p class="mt-3 text-xl font-bold">{d.project}</p>
+          <ol class="mt-3 list-decimal space-y-2 pl-6">{v.project.map((k) => <li>{k}</li>)}</ol>
+        </section>
+      )}
 
       <LearnedToggle client:visible id={`layers/${layer.id}`} />
     </div>
@@ -98,7 +151,7 @@ const h2 = 'scroll-mt-6 text-3xl';
       <div class="lg:sticky lg:top-6">
         <nav aria-label="Sadržaj sloja">
           <h2 class="text-lg">U ovom sloju</h2>
-          <ul class="mt-1">{sections.map((s) => <li class="py-1 lg:py-0.5"><a href={`#${s.id}`}>{s.text}</a></li>)}</ul>
+          <ul class="mt-1">{sectionsInOrder.map((s) => <li class="py-1 lg:py-0.5"><a href={`#${s.id}`}>{s.text}</a></li>)}</ul>
         </nav>
         {terms.length > 0 && <div class="mt-6 hidden lg:block">
           <h2 class="text-lg">Pojmovi</h2>

@@ -1,18 +1,23 @@
 reviewed: 2026-12-30
 topics:
-  - explanation: Procesor (CPU) je nekoliko vrsnih majstora, a grafička kartica (GPU) hiljade radnika koji istovremeno rade isti jednostavan posao.
+  - caption: Grafička kartica nije pametnija od procesora. Brža je kada isti jednostavan posao može da se podeli na hiljade delova.
+    explanation: Procesor (CPU) je nekoliko vrsnih majstora, a grafička kartica (GPU) hiljade radnika koji istovremeno rade isti jednostavan posao.
     technical: Mreže se svode na množenje matrica, koje se dobro deli na paralelne delove. Kod velikih modela brzinu generisanja često ograničava propusnost memorije, a ne samo broj operacija.
     pitfall: Izbor kartice samo po brzini. Ako model ne staje u njenu memoriju, brzina ne pomaže.
-  - explanation: Python samo naredi šta treba uraditi. Računanje obavljaju biblioteke napisane u jeziku C++ i programi na grafičkoj kartici.
+  - caption: Python samo izda naređenje. Teško računanje obave biblioteka u jeziku C++ i grafička kartica.
+    explanation: Python samo naredi šta treba uraditi. Računanje obavljaju biblioteke napisane u jeziku C++ i programi na grafičkoj kartici.
     technical: Poziv ide od Python-a do PyTorch-a u jeziku C++, zatim do CUDA programa na kartici. GPU radi asinhrono, pa Python može da nastavi pre nego što je računanje gotovo.
     pitfall: Merenje vremena bez čekanja da GPU završi. Rezultat tada izgleda mnogo brži nego što jeste.
-  - explanation: Kvantizacija zapisuje brojeve kraće, kao kada cenu zaokružiš na ceo dinar. Model zauzima manje mesta, uz mali gubitak.
+  - caption: Kvantizacija zaokružuje brojeve u modelu. Što ih kraće zapišeš, model zauzima manje mesta, ali postaje manje precizan.
+    explanation: Kvantizacija zapisuje brojeve kraće, kao kada cenu zaokružiš na ceo dinar. Model zauzima manje mesta, uz mali gubitak.
     technical: Parametar od 16 bita zauzima 2 bajta, a od 4 bita pola bajta. Model od 8 milijardi parametara tako pada sa oko 16 GB na oko 4 GB, bez KV keša i dodatnog prostora.
     pitfall: Pretpostavka da je kvalitet ostao isti. Izmeri ga na svojim primerima, posebno za srpski jezik.
-  - explanation: Serviranje znači da model stalno radi i odgovara mnogim korisnicima odjednom.
+  - caption: Grupa bolje koristi karticu, ali prevelika grupa tera prve korisnike da čekaju. Najbolja veličina se meri.
+    explanation: Serviranje znači da model stalno radi i odgovara mnogim korisnicima odjednom.
     technical: Server spaja zahteve u grupe (batching) i čuva KV keš za svaki razgovor. Prate se vreme do prvog tokena, tokeni u sekundi i broj istovremenih zahteva.
     pitfall: Testiranje sa jednim korisnikom. Pravo ponašanje se vidi tek pod očekivanim opterećenjem.
-  - explanation: Možeš da plaćaš po upotrebi, kao taksi, ili da držiš svoj hardver, kao sopstveni auto.
+  - caption: API plaćaš po upotrebi, a server i kada stoji. Zato odluka zavisi od broja zahteva i od toga gde podaci smeju da budu.
+    explanation: Možeš da plaćaš po upotrebi, kao taksi, ili da držiš svoj hardver, kao sopstveni auto.
     technical: API nema početni trošak i brzo se menja. Sopstveni hardver se isplati kod velikog i ravnomernog opterećenja ili kada podaci ne smeju da napuste mrežu.
     pitfall: Poređenje cene kartice sa cenom API-ja, bez struje, održavanja, rezervnog hardvera i rada ljudi.
 example:

@@ -7,6 +7,7 @@ The site content is in Serbian, with English terms alongside. Code, file names a
 ## What it contains
 
 - **Layer map** with the path of one user query through the whole system
+- **Key terms:** the six most important terms of each layer, with a practice mode
 - **Layer guides:** every topic in brief, a real-world example, interview prep, a quiz and a project
 - **Lessons** at three depths: basic, technical and architectural
 - **Interactive exercises** in layers 1–8 and in the lessons
@@ -17,7 +18,7 @@ The site content is in Serbian, with English terms alongside. Code, file names a
 | 0 | Preparation | Guide |
 | 1 | Foundations | Guide and all 7 lessons |
 | 2 | Data | Guide |
-| 3 | Infrastructure | Guide |
+| 3 | Infrastructure | Visual guide |
 | 4 | Models | Guide |
 | 5 | Context and knowledge | Guide |
 | 6 | Agents and integrations | Guide |
@@ -41,8 +42,9 @@ npm run build    # checks types and content, then builds into dist/
 | Layer guides | `src/content/guides/<layer>.yaml` |
 | Lessons | `src/content/lessons/<layer>/<lesson>.mdx` |
 | Exercises | `src/components/LayerExercise.tsx`, `FoundationsExercises.tsx` |
+| Visual scenes, examples and projects | `src/components/visual/` |
 | Glossary terms | `src/data/glossary.json` |
-| Layers and their topics | `src/data/layers.json` |
+| Layers, their topics and key terms | `src/data/layers.json` |
 | Path of one query | `src/data/query.ts` |
 | Required fields for content | `src/content.config.ts` |
 

@@ -15,7 +15,15 @@
       "HTTP i JSON: kako se poziva API"
     ],
     "example": "Mali program koji preuzme podatke preko API-ja i upiše ih u bazu",
-    "project": "Python skripta na GitHub-u, sa uputstvom za pokretanje"
+    "project": "Python skripta na GitHub-u, sa uputstvom za pokretanje",
+    "keyTerms": [
+      "api",
+      "json",
+      "sql",
+      "git",
+      "virtual-environment",
+      "command-line"
+    ]
   },
   {
     "id": "foundations",
@@ -35,7 +43,15 @@
       "Koliko je model dobar"
     ],
     "example": "Otkrivanje prevara sa karticama",
-    "project": "Model koji označava sumnjive transakcije, sa obrazloženim pragom"
+    "project": "Model koji označava sumnjive transakcije, sa obrazloženim pragom",
+    "keyTerms": [
+      "machine-learning",
+      "model",
+      "training",
+      "loss-function",
+      "overfitting",
+      "decision-threshold"
+    ]
   },
   {
     "id": "data",
@@ -54,7 +70,15 @@
       "Formati i skladištenje"
     ],
     "example": "Priprema dokumentacije firme za pretragu",
-    "project": "Tok koji od PDF dokumenata pravi čist, pretraživ skup"
+    "project": "Tok koji od PDF dokumenata pravi čist, pretraživ skup",
+    "keyTerms": [
+      "token",
+      "embedding",
+      "chunk",
+      "data-leakage",
+      "data-pipeline",
+      "cosine-similarity"
+    ]
   },
   {
     "id": "infrastructure",
@@ -72,7 +96,15 @@
       "Cloud ili sopstveni hardver"
     ],
     "example": "Izbor između sopstvenog GPU-a i cloud API-ja",
-    "project": "Lokalno pokrenut otvoreni model sa izmerenom brzinom"
+    "project": "Lokalno pokrenut otvoreni model sa izmerenom brzinom",
+    "keyTerms": [
+      "gpu",
+      "cuda",
+      "quantization",
+      "model-serving",
+      "batching",
+      "kv-cache"
+    ]
   },
   {
     "id": "models",
@@ -91,7 +123,15 @@
       "Izbor modela"
     ],
     "example": "Prilagođavanje modela pravnom jeziku",
-    "project": "Mali transformer napisan u PyTorch-u"
+    "project": "Mali transformer napisan u PyTorch-u",
+    "keyTerms": [
+      "neural-network",
+      "attention",
+      "transformer",
+      "large-language-model",
+      "fine-tuning",
+      "temperature"
+    ]
   },
   {
     "id": "context",
@@ -110,7 +150,15 @@
       "Halucinacije"
     ],
     "example": "Asistent koji odgovara iz internih pravilnika",
-    "project": "RAG asistent koji navodi izvor za svaku tvrdnju"
+    "project": "RAG asistent koji navodi izvor za svaku tvrdnju",
+    "keyTerms": [
+      "prompt",
+      "context-window",
+      "vector-database",
+      "rag",
+      "reranking",
+      "hallucination"
+    ]
   },
   {
     "id": "agents",
@@ -129,7 +177,15 @@
       "Kada agent nije potreban"
     ],
     "example": "Agent koji obrađuje reklamaciju od prijave do rešenja",
-    "project": "Agent sa tri alata i odobrenjem čoveka pre važnih koraka"
+    "project": "Agent sa tri alata i odobrenjem čoveka pre važnih koraka",
+    "keyTerms": [
+      "agent",
+      "tool-calling",
+      "mcp",
+      "orchestration",
+      "agent-memory",
+      "human-in-the-loop"
+    ]
   },
   {
     "id": "production",
@@ -148,7 +204,15 @@
       "Objavljivanje bez prekida"
     ],
     "example": "Chatbot čiji troškovi naglo rastu",
-    "project": "Objavljena aplikacija sa evaluacijom i praćenjem troškova"
+    "project": "Objavljena aplikacija sa evaluacijom i praćenjem troškova",
+    "keyTerms": [
+      "evaluation",
+      "latency",
+      "observability",
+      "prompt-caching",
+      "streaming",
+      "canary-release"
+    ]
   },
   {
     "id": "security",
@@ -167,6 +231,14 @@
       "Upravljanje rizikom"
     ],
     "example": "Zaštita asistenta od curenja podataka",
-    "project": "Skup napada na sopstvenog asistenta i popravke za svaki"
+    "project": "Skup napada na sopstvenog asistenta i popravke za svaki",
+    "keyTerms": [
+      "prompt-injection",
+      "guardrails",
+      "least-privilege",
+      "personal-data",
+      "bias",
+      "red-teaming"
+    ]
   }
 ]
