@@ -1,0 +1,164 @@
+---
+naslov: Koliko je model dobar
+sloj: osnove
+redosled: 7
+definicija: Model je dobar ako pravi greške koje možeš da prihvatiš. Preciznost govori koliko su alarmi opravdani, a odziv koliko je stvarnih slučajeva pronađeno.
+provereno: 2026-12-30
+pojmovi: [matrica-konfuzije, tacnost, preciznost, odziv, f1, prag, evaluacija]
+intervju:
+  pitanje: Kako birate meru i prag za klasifikacioni model?
+  kratko: >-
+    Krećem od cene greške. Ako je propust skuplji, dajem prednost odzivu, a ako je skuplji lažni alarm, preciznosti.
+    Prag biram na validacionom skupu tako da ukupna cena bude najmanja ili da bude ispunjen dogovoren minimum.
+  detaljno: |
+    Prvo sa poslovnom stranom utvrđujem šta znači svaka greška. Propuštena prevara je direktan gubitak, a blokiran pošten kupac trošak podrške i možda izgubljen kupac.
+
+    Zatim gledam koliko je pozitivna klasa retka. Kod retkih klasa ne oslanjam se na tačnost, već na matricu konfuzije, preciznost, odziv i krivu njihovog odnosa.
+
+    Prag ne ostavljam na 0,5 samo zato što je podrazumevan. Računam trošak za više pragova na validacionom skupu, a izbor potvrđujem na testu.
+
+    Proveravam i ograničenja iz stvarnog rada. Ako tim može da pregleda 100 slučajeva dnevno, prag koji pravi 1.000 alarma nije upotrebljiv. Na kraju merim i po grupama kupaca, da prosek ne sakrije lošiji rad za neku od njih.
+  slab: Uzmem F1 jer spaja obe mere, a prag ostavim na 0,5.
+  zastoSlab: F1 preciznosti i odzivu daje jednaku važnost, što retko odgovara stvarnim troškovima. Prag 0,5 nema posebno opravdanje bez analize greške.
+  potpitanja:
+    - pitanje: Šta je bolje kod retkih klasa, ROC AUC ili kriva preciznosti i odziva?
+      odgovor: Kriva preciznosti i odziva je obično informativnija. ROC može da izgleda odlično jer ogroman broj ispravnih slučajeva drži stopu lažnih alarma niskom, iako je većina alarma pogrešna.
+    - pitanje: Kako se ocenjuje model koji piše tekst?
+      odgovor: Zadatak razlažem na proverljive delove, npr. tačnost, oslonac u izvoru i format. Format proverava kod, a ostalo ljudi ili model kao ocenjivač, čije ocene poredim sa ljudskim.
+kviz:
+  - pitanje: Sistem je označio 50 transakcija, a 40 su stvarno prevare. Kolika je preciznost?
+    opcije:
+      - 40%
+      - 80%
+      - Ne može da se izračuna
+    tacan: 1
+    objasnjenje: Preciznost je 40 / 50 = 80%. Za odziv bi trebalo znati i koliko je prevara propušteno.
+  - pitanje: Povećavaš prag odluke. Šta može da se desi sa odzivom?
+    opcije:
+      - Pada ili ostaje isti
+      - Uvek raste
+      - Postaje jednak tačnosti
+    tacan: 0
+    objasnjenje: Sistem označava manje slučajeva, pa ne može da pronađe više prevara nego ranije.
+  - pitanje: Preciznost je 100%, a odziv 5%. Šta to znači?
+    opcije:
+      - Model je skoro savršen
+      - Alarmi su tačni, ali je većina slučajeva propuštena
+      - Model stalno diže lažne alarme
+    tacan: 1
+    objasnjenje: Svaki alarm je opravdan, ali je pronađen samo jedan od dvadeset slučajeva.
+---
+import { CenaGreske } from '../../../components/VezbeOsnove';
+
+## Osnovno
+
+Detektor dima može da pogreši na dva načina. Može da se oglasi zbog tosta ili da ćuti dok kuća gori. Obe su greške, ali nisu jednako skupe. Zato je bolje da ponekad zvoni bez razloga.
+
+Kod svakog modela postavi dva pitanja:
+
+- **Kada digne uzbunu, koliko često je u pravu?** To je **preciznost**.
+- **Od svih stvarnih slučajeva, koliko je pronašao?** To je **odziv**.
+
+Obično ne možeš da dobiješ najviše oba. Osetljiviji detektor pronađe više požara, ali i više tostova.
+
+### Koliko koštaju greške
+
+Ovo je dvanaest transakcija iz našeg primera sa karticama. Pet su prevare.
+
+<div><CenaGreske client:visible /></div>
+
+Zameni cene: neka propuštena prevara košta 20 €, a blokiran kupac 200 €. Najbolji prag se pomera naviše. **Isti model, druga odluka.**
+
+## Tehnički
+
+### Četiri ishoda
+
+<div class="tabela">
+
+| | Sistem kaže „prevara“ | Sistem kaže „ispravno“ |
+|---|---|---|
+| **Jeste prevara** | Tačno pozitivno (TP) | Lažno negativno (FN) |
+| **Nije prevara** | Lažno pozitivno (FP) | Tačno negativno (TN) |
+
+</div>
+
+Sve mere nastaju iz ova četiri broja:
+
+```text
+tačnost    = (TP + TN) / svi
+preciznost = TP / (TP + FP)
+odziv      = TP / (TP + FN)
+F1         = 2 * preciznost * odziv / (preciznost + odziv)
+```
+
+### Isti model, dva praga
+
+```python
+import numpy as np
+from sklearn.metrics import confusion_matrix, precision_score, recall_score
+
+ocena = np.array([.97, .91, .84, .78, .66, .61, .52, .44, .38, .27, .18, .09])
+prevara = np.array([1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0])
+
+for prag in (0.7, 0.35):
+    odluka = (ocena >= prag).astype(int)
+    print(prag, confusion_matrix(prevara, odluka).tolist(),
+          round(precision_score(prevara, odluka), 2), round(recall_score(prevara, odluka), 2))
+```
+
+<div class="tabela">
+
+| Prag | TP | FP | FN | TN | Preciznost | Odziv |
+|---|---|---|---|---|---|---|
+| 0,70 | 3 | 1 | 2 | 6 | 0,75 | 0,60 |
+| 0,35 | 5 | 4 | 0 | 3 | 0,56 | 1,00 |
+
+</div>
+
+Niži prag je uhvatio sve prevare, ali je broj blokiranih poštenih kupaca porastao sa jednog na četiri. U biblioteci scikit-learn matrica ima redosled `[[TN, FP], [FN, TP]]`, pa pazi pri čitanju.
+
+### Kada izlaz nije da ili ne
+
+- **Broj:** srednja apsolutna greška (MAE) govori koliko u proseku promašuješ, u istoj jedinici.
+- **Rangiranje i pretraga:** odziv među prvih k rezultata govori da li je pravi dokument uopšte pronađen.
+- **Tekst:** ocenjuju se odvojeno tačnost, oslonac u izvoru, format i korisnost.
+
+## Arhitektonski
+
+Mera se bira **pre** izbora modela, zajedno sa ljudima koji snose posledice greške.
+
+<div class="tabela">
+
+| Situacija | Skuplja greška | Prednost ima |
+|---|---|---|
+| Rani pregled na ozbiljnu bolest | Propušten pacijent | Odziv |
+| Automatsko brisanje spama | Obrisana važna poruka | Preciznost |
+| Blokiranje kartice | Obe | Najmanji ukupan trošak |
+
+</div>
+
+### Dva praga umesto jednog
+
+Kod kartica se često koriste tri ishoda umesto dva:
+
+1. **Niska ocena:** transakcija prolazi.
+2. **Srednja ocena:** kupac potvrđuje transakciju u aplikaciji.
+3. **Visoka ocena:** transakcija se blokira i proverava.
+
+Srednja grupa smanjuje cenu greške. Pošten kupac izgubi deset sekundi, umesto da ostane bez kupovine.
+
+### Posle objave
+
+Rezultat na test skupu je procena, a ne obećanje. Prati preciznost, odziv i udeo označenih transakcija kroz vreme. Kada se ponašanje kupaca promeni, stari prag možda više nije dobar.
+
+Pazi i na **povratnu petlju**. Za blokirane transakcije često ne saznaš da li su bile ispravne, pa novi podaci za trening nisu potpuni. Mali, kontrolisan uzorak se zato dodatno proverava.
+
+### Česte greške
+
+- **Samo tačnost.** Kod 20 prevara na 10.000 transakcija, model koji ne otkriva ništa ima 99,8%.
+- **Prag izabran na test skupu.** Prag je podešavanje, pa mu je mesto na validaciji.
+- **Samo prosek.** Model može da bude dobar ukupno, a loš za kupce iz jedne zemlje ili za male iznose.
+
+### Kraj sloja Osnove
+
+Prošao si put od pitanja „šta je AI“ do odluke koja vredi novca. Vrati se na [stranicu sloja](/sloj/osnove/#intervju) za ceo primer sa prevarama, pripremu za intervju i projekat.

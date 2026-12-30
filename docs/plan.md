@@ -26,8 +26,7 @@ Propisi i rang-liste se menjaju. U vodiču `bezbednost.yaml` proveri datume iz A
 - [x] Lekcija 1: Šta je AI
 - [x] Vodiči kroz svih devet slojeva: teme, primer, intervju, kviz, projekat
 - [x] Interaktivna vežba u slojevima 1–8
-- [ ] Pregled šablona pre pisanja ostalih lekcija
-- [ ] Lekcije 2–7 sloja Osnove
+- [x] Lekcije 2–7 sloja Osnove
 - [ ] Python vežbe u pregledaču (Pyodide)
 - [ ] Detaljne lekcije za slojeve 2–8, redom
 - [ ] Pretraga celog sajta (Pagefind), kada bude više lekcija

@@ -1,7 +1,10 @@
 import { useState } from 'react';
 
-const grupe = ['Nije AI', 'AI sa pravilima', 'Klasični ML', 'Duboko učenje', 'Generativni AI'];
-const primeri = [
+/** t: tekst primera, g: redni broj tačne grupe, z: objašnjenje */
+interface Primer { t: string; g: number; z: string }
+
+const podrazumevaneGrupe = ['Nije AI', 'AI sa pravilima', 'Klasični ML', 'Duboko učenje', 'Generativni AI'];
+const podrazumevaniPrimeri: Primer[] = [
   { t: 'Kalkulator računa kamatu po formuli.', g: 0, z: 'Formula je poznata i tačna. Nema ni rasuđivanja ni učenja.' },
   { t: 'Program igra šah pretražujući poteze po ručno napisanoj oceni pozicije.', g: 1, z: 'Zadatak traži rasuđivanje, ali je ocenu napisao čovek. Ništa nije naučeno iz podataka.' },
   { t: 'Stablo odlučivanja, naučeno iz ranijih kredita, procenjuje rizik klijenta.', g: 2, z: 'Pravilo je naučeno iz tabele, ali bez neuronske mreže.' },
@@ -9,7 +12,7 @@ const primeri = [
   { t: 'Sistem iz kratkog opisa piše prvu verziju ugovora.', g: 4, z: 'Izlaz je nov tekst.' },
 ];
 
-export default function Razvrstavanje() {
+export default function Razvrstavanje({ grupe = podrazumevaneGrupe, primeri = podrazumevaniPrimeri }: { grupe?: string[]; primeri?: Primer[] }) {
   const [i, setI] = useState(0);
   const [odgovor, setOdgovor] = useState<number | null>(null);
   const [tacnih, setTacnih] = useState(0);

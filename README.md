@@ -15,7 +15,7 @@ Sadržaj je na srpskom, uz engleske termine.
 | Sloj | Naziv | Stanje |
 |---|---|---|
 | 0 | Priprema | vodič gotov |
-| 1 | Osnove | vodič gotov, detaljna lekcija 1 od 7 |
+| 1 | Osnove | vodič i svih 7 lekcija gotovi |
 | 2 | Podaci | vodič gotov |
 | 3 | Infrastruktura | vodič gotov |
 | 4 | Modeli | vodič gotov |
@@ -39,7 +39,7 @@ npm run build    # provera tipova i sadržaja, pa izrada u dist/
 | Šta | Gde |
 |---|---|
 | Vodič kroz sloj | `src/content/vodici/<sloj>.yaml` |
-| Vežbe | `src/components/Vezba.tsx` |
+| Vežbe | `src/components/Vezba.tsx`, `VezbeOsnove.tsx` |
 | Lekcije | `src/content/lekcije/<sloj>/<lekcija>.mdx` |
 | Pojmovi u rečniku | `src/data/pojmovi.json` |
 | Slojevi i njihove teme | `src/data/slojevi.json` |
