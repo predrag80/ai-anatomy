@@ -24,9 +24,9 @@ export default function MapaSlojeva({ slojevi }: { slojevi: SlojNaMapi[] }) {
   const [korak, setKorak] = useState<number | null>(null);
   const mapa = useRef<HTMLDivElement>(null);
 
-  // Na telefonu je opis koraka zalepljen za dno, pa aktivni sloj treba dovesti iznad njega.
+  // Opis koraka je zalepljen za dno ekrana, pa aktivni sloj treba dovesti iznad njega.
   useEffect(() => {
-    if (korak === null || window.innerWidth >= 768) return;
+    if (korak === null) return;
     mapa.current?.querySelector('li.aktivan')?.scrollIntoView({ block: 'nearest' });
   }, [korak]);
 
@@ -63,17 +63,21 @@ export default function MapaSlojeva({ slojevi }: { slojevi: SlojNaMapi[] }) {
         </ol>
       </div>
 
-      <section aria-label="Put jednog upita" className={`${aktivan ? 'sticky bottom-0 z-10' : ''} -mx-5 border-y-2 border-mastilo bg-papir px-5 py-4 md:static md:mx-0 md:mt-6 md:border-x-2`}>
+      <section aria-label="Put jednog upita" className={`${aktivan ? 'sticky bottom-0 z-10' : ''} -mx-5 border-y-2 border-mastilo bg-papir px-5 py-4 md:mx-0 md:mt-6 md:border-x-2`}>
         {aktivan === null ? (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="max-w-md">Šta se desi kad kupac pita {upit}</p>
+            <p className="max-w-md">Šta se desi kad kupac pita {upit} <span className="text-sivo">Deset koraka, sa kratkim tehničkim objašnjenjem. Brojevi su primer.</span></p>
             <button className="dugme" onClick={() => setKorak(0)}>Prati upit</button>
           </div>
         ) : (
           <>
-            <div aria-live="polite" className="min-h-28 md:min-h-20">
+            <div aria-live="polite" className="min-h-64 md:min-h-44">
               <p className="font-extrabold">{slojKoraka?.naziv} <span className="font-normal text-sivo">korak {korak! + 1} od {koraci.length}</span></p>
               <p>{aktivan.tekst}</p>
+              <div className="mt-2 border-l-4 pl-3 text-base leading-snug" style={{ borderColor: slojKoraka?.boja }}>
+                <p><strong>Tehnički:</strong> {aktivan.tehnicki}</p>
+                <p className="mt-1.5 font-mono text-sm text-sivo">{aktivan.podatak}</p>
+              </div>
             </div>
             <div className="mt-2 flex flex-wrap gap-2">
               <button className="dugme tiho" disabled={korak === 0} onClick={() => setKorak(korak! - 1)}>Nazad</button>

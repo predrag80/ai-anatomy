@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntries, getEntry, render } from 'astro:content';
 import Osnova from '../../../layouts/Osnova.astro';
+import Intervju from '../../../components/Intervju.astro';
 import Kviz from '../../../components/Kviz';
 import Nauceno from '../../../components/Nauceno';
 
@@ -37,30 +38,7 @@ const sadrzaj = [
 
         <section class="max-w-2xl">
           <h2 id="intervju" class="mt-16 scroll-mt-6 text-3xl">Za intervju</h2>
-          <p class="mt-3 text-xl font-bold">{d.intervju.pitanje}</p>
-          <p class="mt-1">Prvo odgovori naglas, pa otvori primere.</p>
-          <div class="mt-4 border-t border-linija">
-            {[
-              ['Odgovor za 30 sekundi', d.intervju.kratko],
-              ['Odgovor za 2 minuta', d.intervju.detaljno],
-            ].map(([naslov, tekst]) => (
-              <details class="border-b border-linija py-3">
-                <summary class="text-xl font-bold">{naslov}</summary>
-                {tekst.trim().split(/\n\s*\n/).map((p) => <p class="mt-3">{p}</p>)}
-              </details>
-            ))}
-            <details class="border-b border-linija py-3">
-              <summary class="text-xl font-bold">Slab odgovor i zašto ne prolazi</summary>
-              <p class="mt-3">„{d.intervju.slab}“</p>
-              <p class="mt-3">{d.intervju.zastoSlab}</p>
-            </details>
-            {d.intervju.potpitanja.map((p) => (
-              <details class="border-b border-linija py-3">
-                <summary class="text-xl"><strong>Potpitanje:</strong> {p.pitanje}</summary>
-                <p class="mt-3">{p.odgovor}</p>
-              </details>
-            ))}
-          </div>
+          <Intervju {...d.intervju} />
         </section>
 
         <section class="max-w-2xl">

@@ -573,5 +573,281 @@
     "oslanja": [
       "prompt-injection"
     ]
+  },
+  {
+    "id": "softmax",
+    "sr": "Softmax",
+    "en": "softmax",
+    "sloj": "osnove",
+    "definicija": "Funkcija koja ocene pretvara u verovatnoće čiji je zbir 1.",
+    "oslanja": [
+      "verovatnoca"
+    ]
+  },
+  {
+    "id": "curenje-podataka",
+    "sr": "Curenje podataka",
+    "en": "data leakage",
+    "sloj": "podaci",
+    "definicija": "Model u treningu vidi informaciju koju u stvarnoj upotrebi ne bi imao, pa je rezultat na testu lažno dobar.",
+    "oslanja": [
+      "podela-podataka",
+      "obelezje"
+    ]
+  },
+  {
+    "id": "tok-podataka",
+    "sr": "Tok podataka",
+    "en": "data pipeline",
+    "sloj": "podaci",
+    "definicija": "Niz koraka koji redovno preuzima, čisti, proverava i upisuje podatke.",
+    "oslanja": []
+  },
+  {
+    "id": "deo-teksta",
+    "sr": "Deo teksta",
+    "en": "chunk",
+    "sloj": "podaci",
+    "definicija": "Odlomak dokumenta koji se posebno pretvara u vektor i pretražuje.",
+    "oslanja": [
+      "embedding"
+    ]
+  },
+  {
+    "id": "kosinusna-slicnost",
+    "sr": "Kosinusna sličnost",
+    "en": "cosine similarity",
+    "sloj": "osnove",
+    "definicija": "Mera koliko dva vektora gledaju u istom smeru, od -1 do 1.",
+    "oslanja": [
+      "vektor"
+    ]
+  },
+  {
+    "id": "serviranje",
+    "sr": "Serviranje modela",
+    "en": "model serving",
+    "sloj": "infrastruktura",
+    "definicija": "Stalno pokrenut model koji preko API-ja odgovara mnogim korisnicima.",
+    "oslanja": [
+      "inferencija",
+      "gpu"
+    ]
+  },
+  {
+    "id": "batching",
+    "sr": "Grupisanje zahteva",
+    "en": "batching",
+    "sloj": "infrastruktura",
+    "definicija": "Obrada više zahteva zajedno, da bi grafička kartica bila bolje iskorišćena.",
+    "oslanja": [
+      "serviranje"
+    ]
+  },
+  {
+    "id": "kv-kes",
+    "sr": "KV keš",
+    "en": "KV cache",
+    "sloj": "infrastruktura",
+    "definicija": "Sačuvani ključevi i vrednosti prethodnih tokena, pa se za nov token ne računaju ponovo. Troši dodatnu memoriju.",
+    "oslanja": [
+      "paznja",
+      "inferencija"
+    ]
+  },
+  {
+    "id": "cuda",
+    "sr": "CUDA",
+    "en": "CUDA",
+    "sloj": "infrastruktura",
+    "definicija": "Platforma kompanije NVIDIA za opšte računanje na njenim grafičkim karticama.",
+    "oslanja": [
+      "gpu"
+    ],
+    "jezik": "C++, Fortran"
+  },
+  {
+    "id": "fine-tuning",
+    "sr": "Dodatno treniranje",
+    "en": "fine-tuning",
+    "sloj": "modeli",
+    "definicija": "Obuka gotovog modela na sopstvenim primerima, najčešće radi stila, formata ili ponašanja.",
+    "oslanja": [
+      "llm",
+      "trening"
+    ]
+  },
+  {
+    "id": "lora",
+    "sr": "LoRA",
+    "en": "low-rank adaptation",
+    "sloj": "modeli",
+    "definicija": "Dodatno treniranje u kome se uče samo male dodatne matrice, a osnovne težine ostaju iste.",
+    "oslanja": [
+      "fine-tuning",
+      "matrica"
+    ]
+  },
+  {
+    "id": "rlhf",
+    "sr": "Učenje iz ocena ljudi",
+    "en": "RLHF",
+    "sloj": "modeli",
+    "definicija": "Prilagođavanje modela prema tome koje odgovore ljudi ocenjuju kao bolje.",
+    "oslanja": [
+      "podsticajno-ucenje",
+      "llm"
+    ]
+  },
+  {
+    "id": "temperatura",
+    "sr": "Temperatura",
+    "en": "temperature",
+    "sloj": "modeli",
+    "definicija": "Podešavanje koje raspodelu za sledeći token čini oštrijom ili ravnijom.",
+    "oslanja": [
+      "softmax",
+      "token"
+    ]
+  },
+  {
+    "id": "kontekstni-prozor",
+    "sr": "Kontekstni prozor",
+    "en": "context window",
+    "sloj": "kontekst",
+    "definicija": "Najveća količina teksta, u tokenima, koju model može da obuhvati odjednom.",
+    "oslanja": [
+      "token",
+      "llm"
+    ]
+  },
+  {
+    "id": "sistemski-prompt",
+    "sr": "Sistemski prompt",
+    "en": "system prompt",
+    "sloj": "kontekst",
+    "definicija": "Stalna uputstva aplikacije koja važe za ceo razgovor.",
+    "oslanja": [
+      "prompt"
+    ]
+  },
+  {
+    "id": "hibridna-pretraga",
+    "sr": "Hibridna pretraga",
+    "en": "hybrid search",
+    "sloj": "kontekst",
+    "definicija": "Spajanje pretrage po rečima i pretrage po značenju.",
+    "oslanja": [
+      "vektorska-baza"
+    ]
+  },
+  {
+    "id": "rangiranje",
+    "sr": "Ponovno rangiranje",
+    "en": "reranking",
+    "sloj": "kontekst",
+    "definicija": "Precizniji model preuređuje pronađene delove, tako da najkorisniji budu prvi.",
+    "oslanja": [
+      "hibridna-pretraga"
+    ]
+  },
+  {
+    "id": "pozivanje-alata",
+    "sr": "Pozivanje alata",
+    "en": "tool calling",
+    "sloj": "agenti",
+    "definicija": "Model vraća ime alata i parametre, a aplikacija izvršava poziv i vraća rezultat.",
+    "oslanja": [
+      "llm"
+    ]
+  },
+  {
+    "id": "orkestracija",
+    "sr": "Orkestracija",
+    "en": "orchestration",
+    "sloj": "agenti",
+    "definicija": "Upravljanje redosledom koraka, alata i agenata u jednom sistemu.",
+    "oslanja": [
+      "agent",
+      "pozivanje-alata"
+    ]
+  },
+  {
+    "id": "pracenje",
+    "sr": "Praćenje rada",
+    "en": "observability",
+    "sloj": "produkcija",
+    "definicija": "Beleženje tragova, metrika i grešaka, da može da se objasni šta se dogodilo sa svakim zahtevom.",
+    "oslanja": [
+      "latencija"
+    ]
+  },
+  {
+    "id": "kes-prompta",
+    "sr": "Keš prompta",
+    "en": "prompt caching",
+    "sloj": "produkcija",
+    "definicija": "Ponovna upotreba već obrađenog početka prompta, radi manje cene i kraćeg čekanja.",
+    "oslanja": [
+      "prompt",
+      "kv-kes"
+    ]
+  },
+  {
+    "id": "strimovanje",
+    "sr": "Strimovanje",
+    "en": "streaming",
+    "sloj": "produkcija",
+    "definicija": "Slanje odgovora deo po deo dok nastaje, pa korisnik kraće čeka na prvi tekst.",
+    "oslanja": [
+      "latencija",
+      "token"
+    ]
+  },
+  {
+    "id": "canary",
+    "sr": "Postepena objava",
+    "en": "canary release",
+    "sloj": "produkcija",
+    "definicija": "Nova verzija se prvo pušta malom delu korisnika.",
+    "oslanja": [
+      "evaluacija"
+    ]
+  },
+  {
+    "id": "pristrasnost",
+    "sr": "Pristrasnost",
+    "en": "bias",
+    "sloj": "bezbednost",
+    "definicija": "Sistematska razlika u greškama ili ishodima koja nepravedno pogađa neku grupu.",
+    "oslanja": [
+      "evaluacija"
+    ]
+  },
+  {
+    "id": "licni-podaci",
+    "sr": "Lični podaci",
+    "en": "personal data (PII)",
+    "sloj": "bezbednost",
+    "definicija": "Podaci koji se odnose na određenu osobu ili zajedno mogu da je otkriju.",
+    "oslanja": []
+  },
+  {
+    "id": "najmanja-prava",
+    "sr": "Najmanja potrebna prava",
+    "en": "least privilege",
+    "sloj": "bezbednost",
+    "definicija": "Sistem dobija samo onaj pristup bez kojeg ne može da obavi zadatak.",
+    "oslanja": []
+  },
+  {
+    "id": "testiranje-napadima",
+    "sr": "Testiranje napadima",
+    "en": "red teaming",
+    "sloj": "bezbednost",
+    "definicija": "Namerno pokušavanje da se sistem prevari, da bi se slabosti popravile pre objave.",
+    "oslanja": [
+      "prompt-injection"
+    ]
   }
 ]

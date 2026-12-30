@@ -1,0 +1,54 @@
+provereno: 2026-12-30
+teme:
+  - kako: Python je jezik na kome je napisana većina AI alata. Dovoljno je da čitaš tuđ kod i pišeš kratke funkcije.
+    tehnicki: Nauči tipove podataka, petlje, funkcije, rad sa fajlovima i virtuelna okruženja. Okruženje čuva verzije biblioteka odvojeno za svaki projekat.
+    greska: Instaliranje svih biblioteka globalno. Posle nekog vremena dva projekta traže različite verzije iste biblioteke.
+  - kako: Podaci firme su najčešće u bazi, a SQL je način da ih pitaš.
+    tehnicki: SELECT bira kolone, WHERE filtrira redove, JOIN spaja tabele, a GROUP BY računa zbir ili prosek po grupi.
+    greska: JOIN po koloni koja nije jedinstvena. Redovi se umnože, pa zbir ispadne veći od stvarnog.
+  - kako: Git pamti istoriju projekta i omogućava da više ljudi radi na istom kodu.
+    tehnicki: Commit je snimak izmena, grana je odvojen tok rada, a pull request traži pregled pre spajanja.
+    greska: Čuvanje lozinki i API ključeva u repozitorijumu. Ostaju u istoriji i kada ih obrišeš iz fajla.
+  - kako: Serveri obično nemaju ekran i miša, pa se njima upravlja komandama.
+    tehnicki: Za početak su dovoljne komande ls, cd, cat, grep i curl, uz preusmeravanje izlaza iz jedne komande u drugu.
+    greska: Pokretanje kopirane komande bez čitanja, posebno ako sadrži sudo ili rm.
+  - kako: Aplikacije razgovaraju preko HTTP-a, a podatke najčešće šalju u formatu JSON.
+    tehnicki: Zahtev ima metodu, adresu, zaglavlja i telo. Odgovor ima status, npr. 200 za uspeh, 401 za neispravnu prijavu i 429 za previše zahteva.
+    greska: Provera samo uspešnog odgovora. Program mora da zna šta radi kada servis kasni ili vrati grešku.
+primer:
+  problem: Tim svakog jutra ručno prepisuje kurs evra u tabelu.
+  resenje: Python skripta poziva API, proverava status odgovora i upisuje datum i kurs u bazu. Pokreće se automatski svakog jutra.
+  zasto: Zadatak je jasan i ponavlja se, pa ne traži AI. Skripta je jeftinija i predvidiva.
+  rizik: API promeni format ili ne odgovori. Zato skripta javlja grešku umesto da upiše praznu vrednost.
+intervju:
+  pitanje: API vraća status 429. Šta to znači i šta radite?
+  kratko: To znači da šaljem previše zahteva u kratkom vremenu. Usporavam slanje i ponavljam zahtev posle pauze, koja se svaki put produžava.
+  detaljno: |
+    Prvo gledam da li odgovor sadrži zaglavlje Retry-After, jer ono kaže koliko da čekam. Ako ga nema, pauzu produžavam posle svakog neuspeha i dodajem malo slučajnosti, da svi klijenti ne pokušaju u istom trenutku.
+
+    Broj pokušaja ograničavam i na kraju prijavljujem grešku. Ako se 429 ponavlja, uzrok je u dizajnu, pa grupišem zahteve, keširam odgovore ili tražim veće ograničenje.
+  slab: Pozovem API ponovo dok ne prođe.
+  zastoSlab: Ponavljanje bez pauze pravi još više zahteva i produžava blokadu.
+  potpitanja:
+    - pitanje: Koji zahtevi ne smeju slepo da se ponavljaju?
+      odgovor: Oni koji nešto menjaju, npr. naplata. Za njih se šalje jedinstven ključ zahteva, da server prepozna ponavljanje i ne naplati dva puta.
+    - pitanje: Gde čuvate API ključ?
+      odgovor: Van koda, u promenljivoj okruženja ili servisu za tajne. Fajl sa ključem se ne šalje u Git.
+kviz:
+  - pitanje: API ključ je greškom poslat na GitHub. Šta je prvi korak?
+    opcije: [Obrisati fajl u novom commitu, Povući ključ i napraviti novi, Preimenovati repozitorijum]
+    tacan: 1
+    objasnjenje: Ključ ostaje u istoriji i neko ga je možda već preuzeo. Zato prvo mora da prestane da važi.
+  - pitanje: Čemu služi virtuelno okruženje u Python-u?
+    opcije: [Ubrzava izvršavanje koda, Odvaja biblioteke jednog projekta od drugih, Pokreće kod na serveru]
+    tacan: 1
+    objasnjenje: Svaki projekat dobija svoje verzije biblioteka, pa ne smetaju jedan drugom.
+  - pitanje: Koji deo SQL upita računa ukupnu prodaju po gradu?
+    opcije: [ORDER BY grad, WHERE grad, GROUP BY grad uz SUM]
+    tacan: 2
+    objasnjenje: GROUP BY pravi grupe, a SUM sabira vrednosti u svakoj grupi.
+projekat:
+  - Izaberi javni API, npr. za vremensku prognozu ili kurs.
+  - Napiši skriptu koja preuzima podatke i obrađuje greške.
+  - Upiši rezultat u SQLite bazu, bez duplih redova.
+  - Objavi kod na GitHub-u, sa uputstvom i bez API ključa.

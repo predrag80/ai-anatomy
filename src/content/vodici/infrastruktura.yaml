@@ -1,0 +1,59 @@
+provereno: 2026-12-30
+teme:
+  - kako: Procesor (CPU) je nekoliko vrsnih majstora, a grafička kartica (GPU) hiljade radnika koji istovremeno rade isti jednostavan posao.
+    tehnicki: Mreže se svode na množenje matrica, koje se dobro deli na paralelne delove. Kod velikih modela brzinu generisanja često ograničava propusnost memorije, a ne samo broj operacija.
+    greska: Izbor kartice samo po brzini. Ako model ne staje u njenu memoriju, brzina ne pomaže.
+  - kako: Python samo naredi šta treba uraditi. Računanje obavljaju biblioteke napisane u jeziku C++ i programi na grafičkoj kartici.
+    tehnicki: Poziv ide od Python-a do PyTorch-a u jeziku C++, zatim do CUDA programa na kartici. GPU radi asinhrono, pa Python može da nastavi pre nego što je računanje gotovo.
+    greska: Merenje vremena bez čekanja da GPU završi. Rezultat tada izgleda mnogo brži nego što jeste.
+  - kako: Kvantizacija zapisuje brojeve kraće, kao kada cenu zaokružiš na ceo dinar. Model zauzima manje mesta, uz mali gubitak.
+    tehnicki: Parametar od 16 bita zauzima 2 bajta, a od 4 bita pola bajta. Model od 8 milijardi parametara tako pada sa oko 16 GB na oko 4 GB, bez KV keša i dodatnog prostora.
+    greska: Pretpostavka da je kvalitet ostao isti. Izmeri ga na svojim primerima, posebno za srpski jezik.
+  - kako: Serviranje znači da model stalno radi i odgovara mnogim korisnicima odjednom.
+    tehnicki: Server spaja zahteve u grupe (batching) i čuva KV keš za svaki razgovor. Prate se vreme do prvog tokena, tokeni u sekundi i broj istovremenih zahteva.
+    greska: Testiranje sa jednim korisnikom. Pravo ponašanje se vidi tek pod očekivanim opterećenjem.
+  - kako: Možeš da plaćaš po upotrebi, kao taksi, ili da držiš svoj hardver, kao sopstveni auto.
+    tehnicki: API nema početni trošak i brzo se menja. Sopstveni hardver se isplati kod velikog i ravnomernog opterećenja ili kada podaci ne smeju da napuste mrežu.
+    greska: Poređenje cene kartice sa cenom API-ja, bez struje, održavanja, rezervnog hardvera i rada ljudi.
+primer:
+  problem: Bolnica želi da sažima izveštaje. Podaci ne smeju da napuste njenu mrežu, a dnevno ima oko 2.000 izveštaja.
+  resenje: Otvoreni model srednje veličine, kvantizovan na 4 bita, radi na sopstvenom serveru. Izveštaji se obrađuju noću u grupama, a lekar svaki sažetak pregleda.
+  zasto: Zahtev o podacima isključuje spoljni API. Obrada može da sačeka, pa je dovoljna jedna kartica umesto više njih.
+  rizik: Jedan server je jedna tačka otkaza. Potrebni su rezervni plan i provera da kvantizacija nije pokvarila stručne izraze.
+intervju:
+  pitanje: Kako procenjujete da li model staje na određenu grafičku karticu?
+  kratko: Množim broj parametara sa brojem bajtova po parametru, pa dodajem prostor za KV keš i ostalo. Model od 8 milijardi parametara u 4 bita zauzima oko 4 GB, pa za kratke razgovore obično staje na karticu od 8 GB.
+  detaljno: |
+    Polazim od težina. Parametri u milijardama puta bajtovi po parametru daju približno gigabajte. Za 16 bita to su 2 bajta, za 8 bita 1, a za 4 bita pola.
+
+    Zatim dodajem KV keš, koji raste sa dužinom konteksta i brojem istovremenih zahteva. Kod dugih razgovora i mnogo korisnika može da bude veći od očekivanog, pa ga računam za najgori slučaj.
+
+    Ostavljam i rezervu za radnu memoriju servera. Ako ne staje, opcije su jača kvantizacija, manji model, kraći kontekst ili podela na više kartica, koja donosi dodatnu komunikaciju.
+
+    Procenu na kraju potvrđujem merenjem pod opterećenjem, jer „staje“ ne znači i „dovoljno je brzo“.
+  slab: Pogledam na internetu da li neko kaže da radi.
+  zastoSlab: Tuđ rezultat važi za njegovu dužinu konteksta, broj korisnika i kvantizaciju. Procena mora da pođe od sopstvenih zahteva.
+  potpitanja:
+    - pitanje: Čemu služi KV keš?
+      odgovor: Čuva već izračunate ključeve i vrednosti za prethodne tokene, pa se za nov token ne računaju ponovo. Cena je dodatna memorija.
+    - pitanje: Zašto je Python standard u AI ako je spor?
+      odgovor: On uglavnom upravlja poslom, dok teško računanje rade biblioteke u jeziku C++ i programi na GPU-u. Problem nastaje kada se kroz podatke prolazi običnom Python petljom.
+kviz:
+  - pitanje: Koliko približno zauzimaju težine modela od 14 milijardi parametara u 8 bita?
+    opcije: [Oko 7 GB, Oko 14 GB, Oko 28 GB]
+    tacan: 1
+    objasnjenje: Osam bita je jedan bajt po parametru, pa je to oko 14 GB, bez KV keša.
+  - pitanje: Šta batching najčešće poboljšava?
+    opcije: [Ukupan broj obrađenih zahteva, Tačnost modela, Veličinu modela]
+    tacan: 0
+    objasnjenje: Kartica se bolje iskoristi kada obrađuje više zahteva zajedno. Pojedinačan zahtev pritom može malo da sačeka.
+  - pitanje: Kada je API obično bolji početni izbor od sopstvenog hardvera?
+    opcije: [Kada je opterećenje malo ili nepoznato, Kada podaci ne smeju da izađu iz mreže, Kada je opterećenje stalno i veoma veliko]
+    tacan: 0
+    objasnjenje: Plaćaš samo ono što potrošiš i brzo proveravaš ideju, bez kupovine opreme.
+projekat:
+  - Pokreni mali otvoreni model lokalno, npr. pomoću alata llama.cpp ili Ollama.
+  - Izračunaj očekivanu memoriju, pa je uporedi sa izmerenom.
+  - Izmeri vreme do prvog tokena i tokene u sekundi za dve kvantizacije.
+  - Uporedi kvalitet na 20 svojih pitanja.
+  - Napiši kratku preporuku, sa brojevima i ograničenjima.

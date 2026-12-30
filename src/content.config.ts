@@ -29,6 +29,41 @@ const pojmovi = defineCollection({
   }),
 });
 
+const intervju = z.object({
+  pitanje: z.string(),
+  kratko: z.string(),
+  detaljno: z.string(),
+  slab: z.string(),
+  zastoSlab: z.string(),
+  potpitanja: z.array(z.object({ pitanje: z.string(), odgovor: z.string() })).min(2),
+});
+
+const kviz = z
+  .array(
+    z
+      .object({
+        pitanje: z.string(),
+        opcije: z.array(z.string()).min(3),
+        tacan: z.number().int().min(0),
+        objasnjenje: z.string(),
+      })
+      .refine((k) => k.tacan < k.opcije.length, 'tacan mora biti redni broj postojeće opcije (od 0)'),
+  )
+  .min(3);
+
+// Vodič kroz ceo sloj: sve teme ukratko, primer iz realnog sveta, intervju, kviz i projekat.
+const vodici = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/vodici' }),
+  schema: z.object({
+    provereno: z.coerce.date(),
+    teme: z.array(z.object({ kako: z.string(), tehnicki: z.string(), greska: z.string() })),
+    primer: z.object({ problem: z.string(), resenje: z.string(), zasto: z.string(), rizik: z.string() }),
+    intervju,
+    kviz,
+    projekat: z.array(z.string()).min(3),
+  }),
+});
+
 // Lekcija bez intervjua, kviza ili pojmova ne prolazi build.
 const lekcije = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/lekcije' }),
@@ -39,27 +74,9 @@ const lekcije = defineCollection({
     definicija: z.string(),
     provereno: z.coerce.date(),
     pojmovi: z.array(reference('pojmovi')).min(3),
-    intervju: z.object({
-      pitanje: z.string(),
-      kratko: z.string(),
-      detaljno: z.string(),
-      slab: z.string(),
-      zastoSlab: z.string(),
-      potpitanja: z.array(z.object({ pitanje: z.string(), odgovor: z.string() })).min(2),
-    }),
-    kviz: z
-      .array(
-        z
-          .object({
-            pitanje: z.string(),
-            opcije: z.array(z.string()).min(3),
-            tacan: z.number().int().min(0),
-            objasnjenje: z.string(),
-          })
-          .refine((k) => k.tacan < k.opcije.length, 'tacan mora biti redni broj postojeće opcije (od 0)'),
-      )
-      .min(3),
+    intervju,
+    kviz,
   }),
 });
 
-export const collections = { slojevi, pojmovi, lekcije };
+export const collections = { slojevi, pojmovi, vodici, lekcije };

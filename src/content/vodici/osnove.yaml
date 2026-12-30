@@ -1,0 +1,65 @@
+provereno: 2026-12-30
+teme:
+  - kako: AI je najširi pojam. Mašinsko učenje je njegov deo u kome se pravilo uči iz primera, a duboko učenje koristi mreže sa mnogo slojeva.
+    tehnicki: Razlika je u tome ko određuje pravilo. U klasičnom programu ga piše čovek, a u mašinskom učenju se dobija podešavanjem parametara na podacima.
+    greska: Korišćenje složenog modela tamo gde je dovoljno jedno jasno pravilo.
+  - kako: Model dobije primer, da odgovor, uporedi ga sa tačnim i malo se popravi. To se ponavlja mnogo puta.
+    tehnicki: Trening menja parametre tako da funkcija greške bude manja. Inferencija koristi gotove parametre na novom ulazu i ne menja ih.
+    greska: Uverenje da model uči iz svakog razgovora. U toku korišćenja parametri ostaju isti, osim ako se ponovo trenira.
+  - kako: Vrsta učenja zavisi od toga šta imaš. To mogu da budu tačni odgovori, samo podaci ili nagrada za dobar potez.
+    tehnicki: Nadgledano učenje koristi oznake, nenadgledano traži strukturu, a podsticajno uči iz nagrade. Samonadgledano pravi zadatak iz samih podataka, npr. pogađa sledeći token.
+    greska: Izbor nadgledanog učenja pre nego što se proveri ko će i kako označiti podatke.
+  - kako: Računar ne vidi reč ni sliku, već brojeve. Vektor je niz brojeva, a matrica je tabela brojeva.
+    tehnicki: Skalarni proizvod množi parove brojeva i sabira rezultate. Kosinusna sličnost njime meri koliko dva vektora gledaju u istom smeru, od -1 do 1.
+    greska: Preskakanje matematike u celini. Za početak su dovoljni vektori, matrice, izvod i verovatnoća.
+  - kako: Zamisli da po magli silaziš niz brdo. Osetiš u kom smeru je najstrmije i napraviš mali korak nadole.
+    tehnicki: Gradijent pokazuje smer najbržeg rasta greške. Parametar se menja za -stopa učenja × gradijent, a kod mreža se gradijenti računaju postupkom backpropagation.
+    greska: Prevelika stopa učenja. Greška tada skače umesto da pada.
+  - kako: Učenik koji je napamet naučio stara pitanja pada kada dobije nova. Isto se dešava i modelu.
+    tehnicki: Podaci se dele na trening, validacioni i test skup. Mala greška na treningu uz veliku na validaciji znači preprilagođavanje.
+    greska: Podešavanje modela prema test skupu. Tada test više ne govori kako će model raditi na novim podacima.
+  - kako: „Koliko puta je pogodio“ nije dovoljno pitanje. Važno je i kakve greške pravi i koliko koja košta.
+    tehnicki: Preciznost je TP / (TP + FP), a odziv TP / (TP + FN). Prag odluke pomera ravnotežu između njih.
+    greska: Hvaljenje visokom tačnošću kada je jedna klasa veoma retka.
+primer:
+  problem: Banka među 10.000 transakcija ima oko 20 prevara. Svaka propuštena prevara košta, ali i svaki blokiran pošten kupac.
+  resenje: Pravila odbijaju očigledne slučajeve, a klasičan model ostalima daje ocenu rizika. Iznad jednog praga transakcija se blokira, a između dva praga traži se dodatna potvrda kupca.
+  zasto: Podaci su u tabeli, odluka mora da stigne za deo sekunde i da može da se objasni. Zato klasičan model ima prednost nad jezičkim.
+  rizik: Prevaranti menjaju ponašanje, pa model zastareva. Odziv i preciznost se prate redovno, a model se ponovo trenira na novim slučajevima.
+intervju:
+  pitanje: Model za otkrivanje prevara ima tačnost 99,8%. Da li je dobar?
+  kratko: Ne mogu da zaključim samo iz tačnosti. Ako je na 10.000 transakcija 20 prevara, model koji sve proglasi ispravnim ima 99,8%, a ne otkrije nijednu. Zato gledam odziv i preciznost.
+  detaljno: |
+    Prvo pitam koliko su prevare česte. Kod retkih klasa tačnost je visoka i kada model ništa ne radi, pa mi treba matrica konfuzije.
+
+    Odziv govori koliko prevara hvatamo, a preciznost koliko su alarmi opravdani. Prag biram prema ceni. Ako propuštena prevara košta više od provere, spuštam ga i prihvatam više lažnih alarma.
+
+    Zatim proveravam kako je model testiran. Kod transakcija podatke delim po vremenu, tako da model uči na starijim, a testira se na novijim. Slučajna podela bi mu pokazala budućnost.
+
+    Na kraju poredim sa jednostavnom polaznom tačkom i sa sadašnjim pravilima, jer je pitanje da li model donosi korist, a ne da li je broj visok.
+  slab: Da, skoro da ne greši.
+  zastoSlab: Ne uzima u obzir da su prevare retke. Isti rezultat postiže i program koji nikada ne prijavi prevaru.
+  potpitanja:
+    - pitanje: Šta se dešava kada spustite prag?
+      odgovor: Odziv raste ili ostaje isti, jer se više transakcija označava. Preciznost obično pada, pa ima više lažnih alarma.
+    - pitanje: Kako prepoznajete preprilagođavanje i šta radite?
+      odgovor: Greška na treningu je mala, a na validaciji velika. Pomažu više podataka, jednostavniji model, regularizacija i ranije zaustavljanje treninga.
+kviz:
+  - pitanje: Greška na treningu je 1%, a na validaciji 25%. Šta je najverovatnije?
+    opcije: [Preprilagođavanje, Potprilagođavanje, Premala stopa učenja]
+    tacan: 0
+    objasnjenje: Model je dobro naučio poznate primere, ali znanje ne prenosi na nove.
+  - pitanje: Bolnica ne sme da propusti obolelog pacijenta. Koja mera joj je najvažnija?
+    opcije: [Preciznost, Odziv, Tačnost]
+    tacan: 1
+    objasnjenje: Odziv meri koliko je stvarno obolelih pronađeno. Preciznost se i dalje prati, da ne bude previše nepotrebnih pregleda.
+  - pitanje: Greška tokom treninga naglo skače gore i dole. Šta prvo proveravaš?
+    opcije: [Da li je test skup dovoljno velik, Da li je stopa učenja prevelika, Da li su klase uravnotežene]
+    tacan: 1
+    objasnjenje: Prevelik korak preskače dno, pa se greška ne smiruje.
+projekat:
+  - Preuzmi javni skup transakcija sa oznakama prevara.
+  - Podeli podatke po vremenu i napravi polaznu tačku od dva jednostavna pravila.
+  - Treniraj logističku regresiju, pa model sa stablima, i uporedi ih na validacionom skupu.
+  - Izaberi prag prema ceni greške i napiši zašto baš taj.
+  - Test skup iskoristi jednom, na kraju, i objavi matricu konfuzije.
