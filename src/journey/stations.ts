@@ -1,11 +1,9 @@
 import type { Station } from './engine';
-import { floors, H, INK, TOP } from './world';
+import { INK, tile, widthOf } from './drawings';
+import { info } from './info';
+import { floors, H, TOP } from './world';
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-/** A rounded word tile around 0,0. */
-const tile = (t: string, color: string, size = 22, w = Math.max(44, t.length * size * 0.52 + 22)) =>
-  `<g><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.9}" rx="12" fill="${color}" stroke="${INK}" stroke-width="4"/><text y="${size * 0.34}" text-anchor="middle" font-size="${size}" font-weight="800" fill="${INK}">${esc(t)}</text></g>`;
-const widthOf = (t: string, size = 22) => Math.max(44, t.length * size * 0.52 + 22);
 const colors = ['#ffd94a', '#ff7a6b', '#6fd0ff', '#ff92c6', '#fff'];
 /** Positions tiles next to each other, centred on x. */
 function inRow(words: string[], x: number, gap: number, size = 22) {
@@ -14,17 +12,17 @@ function inRow(words: string[], x: number, gap: number, size = 22) {
   return w.map((n) => { const c = left + n / 2; left += n + gap; return c; });
 }
 
-export const stations: Station[] = [
-  { id: 'start', floor: 'models', title: 'Kako radi AI?', async run(s) {
-    s.say('Zdravo, ja sam Iskra! Ova zgrada je AI, a svaki sprat radi svoj deo posla.');
+const tour: Station[] = [
+  { id: 'start', zone: 'models', title: 'Kako radi AI?', async run(s) {
+    s.say('Zdravo, ja sam AI robot! Ova zgrada je AI, a svaki sprat radi svoj deo posla.');
     await s.overview(0);
     s.tl().from(s.$('.labels text'), { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(1.8)', stagger: 0.12 });
     await s.go(900, 220, 7, 0.1);
-    s.tl({ repeat: -1 }).to(s.spark, { rotation: 10, duration: 0.4 }).to(s.spark, { rotation: -10, duration: 0.8 }).to(s.spark, { rotation: 0, duration: 0.4 });
+    s.tl({ repeat: -1 }).to(s.robot, { rotation: 10, duration: 0.4 }).to(s.robot, { rotation: -10, duration: 0.8 }).to(s.robot, { rotation: 0, duration: 0.4 });
     await s.next('Kreni na put');
   } },
 
-  { id: 'question', floor: 'production', title: 'Aplikacija', async run(s) {
+  { id: 'question', zone: 'production', title: 'Aplikacija', async run(s) {
     s.say('Sve počinje pitanjem. Klikni na jedno.');
     await s.go(330, 300);
     const { questions } = await import('./questions');
@@ -40,7 +38,7 @@ export const stations: Station[] = [
     await s.next('Zaroni');
   } },
 
-  { id: 'security', floor: 'security', title: 'Bezbednost', async run(s) {
+  { id: 'security', zone: 'security', title: 'Bezbednost', async run(s) {
     s.say('Prvo stiže čuvar. Klikni na poruku koju ne treba pustiti.');
     const beam = s.add(`<rect x="-74" y="-4" width="148" height="8" fill="#7dffb2" opacity=".9"/>`, 200, 230);
     s.tl({ repeat: -1, yoyo: true }).to(beam, { y: 400, duration: 1.3, ease: 'sine.inOut' });
@@ -67,7 +65,7 @@ export const stations: Station[] = [
     await s.next('Idemo niže');
   } },
 
-  { id: 'context', floor: 'context', title: 'Kontekst', async run(s) {
+  { id: 'context', zone: 'context', title: 'Kontekst', async run(s) {
     s.say('AI ne zna sve napamet. Klikni na knjigu koja može da pomogne.');
     await s.go(330, 368, 0.85);
     const names = ['Kuvar', s.q.book, 'Traktori'];
@@ -88,7 +86,7 @@ export const stations: Station[] = [
     await s.next('Idemo niže');
   } },
 
-  { id: 'tokens', floor: 'data', title: 'Podaci', async run(s) {
+  { id: 'tokens', zone: 'data', title: 'Podaci', async run(s) {
     s.say('AI ne čita rečenice kao ti. Klikni na makaze da je isečeš.');
     await s.go(330, 90, 0.8);
     const size = 20;
@@ -117,7 +115,7 @@ export const stations: Station[] = [
     await s.next('Šta znače ti brojevi?');
   } },
 
-  { id: 'meaning', floor: 'data', title: 'Podaci: značenje', async run(s) {
+  { id: 'meaning', zone: 'data', title: 'Podaci: značenje', async run(s) {
     const word = s.q.pieces[s.q.focus];
     s.tl().to(s.$('[data-floor="4"] .art'), { opacity: 0.15, duration: 0.5 });
     const night = s.add(`<rect x="-3000" y="-211" width="6000" height="431" fill="#123b4a"/>${Array.from({ length: 70 }, (_, i) => `<circle cx="${-900 + ((i * 263) % 1800)}" cy="${-190 + ((i * 139) % 390)}" r="${1.5 + (i % 3)}" fill="#fff" opacity=".7"/>`).join('')}`, 200, 220);
@@ -148,7 +146,7 @@ export const stations: Station[] = [
     await s.next('U srce modela');
   } },
 
-  { id: 'attention', floor: 'models', title: 'Model: pažnja', async run(s) {
+  { id: 'attention', zone: 'models', title: 'Model: pažnja', async run(s) {
     s.say('Sada reči gledaju jedna drugu. Klikni na bilo koju.');
     await s.go(222, 380, 0.85);
     const n = s.q.pieces.length;
@@ -169,7 +167,7 @@ export const stations: Station[] = [
     await s.next('Odakle to zna?');
   } },
 
-  { id: 'learning', floor: 'foundations', title: 'Osnove: učenje', async run(s) {
+  { id: 'learning', zone: 'foundations', title: 'Osnove: učenje', async run(s) {
     s.say('Niko mu nije napisao pravila. Vežbao je. Klikni na lopticu i gađaj metu.');
     await s.go(92, 330, 0.8);
     const target = s.add(`<g>${[['#fff', 58], ['#e5383b', 44], ['#fff', 30], ['#e5383b', 16]].map(([c, r]) => `<circle r="${r}" fill="${c}" stroke="${INK}" stroke-width="3"/>`).join('')}</g>`, 306, 196);
@@ -196,7 +194,7 @@ export const stations: Station[] = [
     await s.next('A ko sve to računa?');
   } },
 
-  { id: 'power', floor: 'infrastructure', title: 'Infrastruktura', async run(s) {
+  { id: 'power', zone: 'infrastructure', title: 'Infrastruktura', async run(s) {
     s.say('Ovo je mašinska sala. Jedan radnik računa sam, i to traje.');
     await s.go(330, 372, 0.75);
     const chips = Array.from({ length: 48 }, (_, i) => s.add(`<g><rect x="-13" y="-13" width="26" height="26" rx="6" fill="#3b4396" stroke="#59e0ff" stroke-width="2" stroke-opacity=".35"/><g class="face" opacity="0"><circle cx="-5" cy="-2" r="2.6" fill="${INK}"/><circle cx="5" cy="-2" r="2.6" fill="${INK}"/><path d="M-5 5Q0 9 5 5" stroke="${INK}" stroke-width="2" fill="none"/></g></g>`, 92 + (i % 8) * 33, 62 + Math.floor(i / 8) * 36));
@@ -218,7 +216,7 @@ export const stations: Station[] = [
     await s.next('Vodi energiju u model');
   } },
 
-  { id: 'words', floor: 'models', title: 'Model: odgovor', async run(s) {
+  { id: 'words', zone: 'models', title: 'Model: odgovor', async run(s) {
     s.say('Model ima energiju i počinje da piše. Klikni na najveći balon, to je najverovatniji nastavak.');
     await s.go(330, 356, 0.8);
     const strip = s.add(`<rect x="-154" y="-34" width="308" height="68" rx="16" fill="#fff" stroke="${INK}" stroke-width="5"/>`, 222, 66);
@@ -262,7 +260,7 @@ export const stations: Station[] = [
     await s.next('Idemo gore');
   } },
 
-  { id: 'agent', floor: 'agents', title: 'Agenti', async run(s) {
+  { id: 'agent', zone: 'agents', title: 'Agenti', async run(s) {
     s.say('AI može nešto i da uradi. Zamolili smo ga za sliku, pa klikni na pravi alat.');
     await s.go(350, 300, 0.7);
     const bot = s.add(`<g><rect x="-44" y="-8" width="88" height="74" rx="16" fill="#fff" stroke="${INK}" stroke-width="5"/><g class="head"><rect x="-36" y="-72" width="72" height="56" rx="18" fill="#6fd0ff" stroke="${INK}" stroke-width="5"/><circle cx="-14" cy="-46" r="7" fill="${INK}"/><circle cx="14" cy="-46" r="7" fill="${INK}"/><path d="M-10 -30Q0 -23 10 -30" stroke="${INK}" stroke-width="4" fill="none"/></g></g>`, 132, 284);
@@ -287,7 +285,7 @@ export const stations: Station[] = [
     s.tl().to([tools[0], tools[2]], { opacity: 0.25, duration: 0.3 });
     const easel = s.add(`<g><rect x="-66" y="-50" width="132" height="100" fill="#fff" stroke="${INK}" stroke-width="6"/><g clip-path="url(#paint)"><g>${s.q.picture}</g></g></g><clipPath id="paint"><rect class="mask" x="-60" y="-44" width="0" height="88"/></clipPath>`, 278, 218, 0);
     await s.tl().to(easel, { scale: 1, duration: 0.4, ease: 'back.out(2)' }).to(tools[1], { x: 222, y: 200, scale: 0.8, duration: 0.5 }, 0).then();
-    s.say('Robot uzima alat i radi. To je agent: AI koji koristi alate.');
+    s.say('Agent uzima alat i radi. Tako se zove AI koji koristi alate.');
     const paint = s.tl();
     paint.to(easel.querySelector('.mask'), { attr: { width: 120 }, duration: 1.8, ease: 'none' }, 0).to(tools[1], { x: 334, duration: 1.8, ease: 'none' }, 0).to(tools[1], { y: 236, duration: 0.18, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 0).to(arm, { rotation: -14, duration: 0.18, yoyo: true, repeat: 9 }, 0);
     await paint.then();
@@ -296,7 +294,7 @@ export const stations: Station[] = [
     await s.next('Odnesi odgovor korisniku');
   } },
 
-  { id: 'answer', floor: 'production', title: 'Odgovor stiže', async run(s) {
+  { id: 'answer', zone: 'production', title: 'Odgovor stiže', async run(s) {
     s.say('Prolazimo još jednom pored čuvara i izlazimo na vrh...');
     await s.go(330, 316);
     const bubble = s.add(`<g>${tile(s.q.text, '#dfe8ff', 11.5, 128)}</g>`, 200, 140, 0);
@@ -314,9 +312,9 @@ export const stations: Station[] = [
     await s.next('Pogledaj celu zgradu');
   } },
 
-  { id: 'building', floor: 'models', title: 'Sve je povezano', async run(s) {
+  { id: 'building', zone: 'models', title: 'Sve je povezano', async run(s) {
     s.say('Klikni na sprat da vidiš čemu služi.');
-    const base = s.floorY('models');
+    const base = s.zoneY('models');
     void s.go(900, 220, 7, 1.2);
     await s.overview(1.6);
     const pulse = s.add(`<circle r="74" fill="#ffd94a" stroke="${INK}" stroke-width="16"/>`, 200, 170 - base);
@@ -332,3 +330,5 @@ export const stations: Station[] = [
     }
   } },
 ];
+
+export const stations = tour.map((st) => ({ ...st, info: info[st.id] }));

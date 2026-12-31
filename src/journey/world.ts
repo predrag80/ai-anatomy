@@ -1,7 +1,9 @@
+import type { World } from './engine';
+import { INK, robot } from './drawings';
+
 /** The building: one floor per layer, drawn as a cross-section. Floor-local coordinates are 400 x 440 around the centre. */
 export const H = 440;
-export const TUBE = 40;
-export const INK = '#17203f';
+const TUBE = 40;
 
 export interface Floor { id: string; name: string; color: string; dark: string; line: string }
 /** Top to bottom. `id` is the layer the floor stands for. */
@@ -15,7 +17,6 @@ export const floors: Floor[] = [
   { id: 'foundations', name: 'Osnove', color: '#ff92c6', dark: '#e25a9d', line: 'Sve što zna, naučio je vežbanjem.' },
   { id: 'infrastructure', name: 'Infrastruktura', color: '#2c3270', dark: '#1a1e4d', line: 'Hiljade malih radnika računa zajedno.' },
 ];
-export const floorIndex = (id: string) => floors.findIndex((f) => f.id === id);
 export const TOP = floors.length * H;
 
 /** Outer walls of the building. */
@@ -58,17 +59,7 @@ const art: Record<string, (f: Floor) => string> = {
     <rect x="${LEFT}" y="402" width="${WIDTH}" height="38" fill="#10133a"/>`,
 };
 
-/** Spark, the character that carries the question. Drawn around 0,0. */
-export const spark = `
-  <g class="spark-body">
-    <path class="flame" d="M-4 -26C-14 -46 2 -52 -2 -68C18 -56 20 -42 12 -26z" fill="#ff8a1f"/>
-    <circle r="29" fill="#ffd94a" stroke="${INK}" stroke-width="4"/>
-    <ellipse cx="-17" cy="8" rx="6" ry="4" fill="#ff9d7a"/><ellipse cx="17" cy="8" rx="6" ry="4" fill="#ff9d7a"/>
-    <g class="eyes" fill="${INK}"><circle cx="-10" cy="-3" r="5"/><circle cx="10" cy="-3" r="5"/><circle cx="-8" cy="-5" r="1.7" fill="#fff"/><circle cx="12" cy="-5" r="1.7" fill="#fff"/></g>
-    <path class="mouth" d="M-8 9Q0 18 8 9" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
-  </g>`;
-
-export function buildWorld(): string {
+function draw(): string {
   return `
     <rect x="-9000" y="-4000" width="18400" height="9000" fill="#6fd0ff"/>
     <rect x="-9000" y="${TOP - H}" width="18400" height="5000" fill="#8a5a34"/><rect x="-9000" y="${TOP - H - 26}" width="18400" height="60" fill="#59c665"/>
@@ -84,5 +75,13 @@ export function buildWorld(): string {
     <g class="tube"><rect x="${TUBE - 21}" y="60" width="42" height="${TOP - 130}" rx="21" fill="#fff" opacity=".34"/><rect x="${TUBE - 21}" y="60" width="42" height="${TOP - 130}" rx="21" fill="none" stroke="${INK}" stroke-width="5"/><path class="flow" d="M${TUBE} 80V${TOP - 90}" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 34"/></g>
     <g class="labels">${floors.map((f, i) => `<text x="200" y="${i * H + 262}" text-anchor="middle" font-size="150" font-weight="800" fill="#fff" stroke="${INK}" stroke-width="26" paint-order="stroke" stroke-linejoin="round">${f.name}</text>`).join('')}</g>
     <g class="front"></g>
-    <g class="spark">${spark}</g>`;
+    <g class="robot">${robot}</g>`;
 }
+
+export const building: World = {
+  html: draw(),
+  zones: floors,
+  origin: (i) => [0, i * H],
+  overview: { x: 215, y: TOP / 2, size: TOP * 1.04 },
+  tube: TUBE,
+};

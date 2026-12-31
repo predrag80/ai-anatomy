@@ -2,9 +2,11 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeTower from '../components/HomeTower.astro';
+import { stories } from '../journey/stories';
 import { floors } from '../journey/world';
 
 const color = Object.fromEntries(floors.map((f) => [f.id, f.color]));
+const hasStory = new Set(stories.map((x) => x.id));
 const layers = (await getCollection('layers')).sort((a, b) => a.data.number - b.data.number).filter((l) => l.data.number > 0);
 ---
 <BaseLayout title="Anatomija AI" description="Nauči kako radi veštačka inteligencija kroz animacije: putovanje, slojevi i projekti.">
@@ -23,9 +25,10 @@ const layers = (await getCollection('layers')).sort((a, b) => a.data.number - b.
     <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {layers.map((l) => (
         <li>
-          <a href={`/layers/${l.id}/`} class:list={['flex h-full min-h-32 flex-col justify-between gap-3 rounded-2xl border-4 border-[#17203f] p-4 no-underline transition-transform hover:-translate-y-1', l.id === 'infrastructure' ? 'text-white' : 'text-[#17203f]']} style={`background:${color[l.id]}`}>
+          <a href={hasStory.has(l.id) ? `/stories/${l.id}/` : `/layers/${l.id}/`} class:list={['flex h-full min-h-32 flex-col justify-between gap-3 rounded-2xl border-4 border-[#17203f] p-4 no-underline transition-transform hover:-translate-y-1', l.id === 'infrastructure' ? 'text-white' : 'text-[#17203f]']} style={`background:${color[l.id]}`}>
             <span class="text-2xl leading-tight font-extrabold">{l.data.number}. {l.data.name}</span>
             <span class="leading-snug">{l.data.question}</span>
+            {hasStory.has(l.id) && <span class="self-start rounded-full bg-[#17203f] px-3 py-1 text-base font-bold text-white">Animirana priča</span>}
           </a>
         </li>
       ))}

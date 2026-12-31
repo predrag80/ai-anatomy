@@ -5,12 +5,14 @@
 Animation and interaction first, theory later. The journey sets the style for everything that follows.
 
 - One building stands for the whole AI, and every floor is a layer. The same colours are used on the home page.
-- Spark carries the reader's question from floor to floor, so the reader sees how the layers connect.
+- AI robot, the guide, carries the reader's question from floor to floor, so the reader sees how the layers connect.
 - Every step has one or two short sentences, one thing to click and an animation that shows the essence of the process.
 - Wrong clicks are allowed and get a friendly answer.
 - No programming language on screen, except where it has a real role. Code in lessons is closed by default.
+- Every step ends with "Ko šta radi" (who does what: people, Python, the model, the GPU) and three or four terms.
+- Layer stories live in `src/journey/stories/`, one file per layer, at `/stories/<layer>/`. A story is a row of rooms on one floor.
 
-To add or change a step, edit `src/journey/stations.ts`. A station is an async script: say something, wait for a click, animate, go on. `world.ts` holds the building and `questions.ts` the three questions.
+To add or change a step of the journey, edit `src/journey/stations.ts` and `info.ts`. A station is an async script: say something, wait for a click, animate, go on. `world.ts` holds the building and `questions.ts` the three questions.
 
 ## Structure of a layer
 
@@ -67,7 +69,8 @@ Regulations and rankings change. In `src/content/guides/security.yaml`, check th
 - [x] An interactive exercise in layers 1–8
 - [x] All 7 lessons of the Foundations layer
 - [x] Animated journey through all layers, and a new home page
-- [ ] Layers in the style of the journey, one floor at a time
+- [x] Animated stories: Foundations, Data, Infrastructure, Models
+- [ ] Animated stories: Context, Agents, Production, Security
 - [x] Key terms in every layer
 - [x] Step-by-step walkthrough for Infrastructure
 - [x] Projects section with the SaaS project

@@ -1,11 +1,12 @@
 ---
+import { robot } from '../journey/drawings';
 import { floors } from '../journey/world';
 ---
-{/* The building from the journey, small: Spark rides through its floors. */}
+{/* The building from the journey, small: the robot rides through its floors. */}
 <a href="/journey/" class="tower" aria-label="Kreni na putovanje kroz AI">
   {floors.map((f) => <span style={`background:${f.color}`} class={f.id === 'infrastructure' ? 'dark' : ''}>{f.name}</span>)}
   <i aria-hidden="true"></i>
-  <svg class="rider" viewBox="-36 -72 72 108" aria-hidden="true"><path d="M-4 -26C-14 -46 2 -52 -2 -68C18 -56 20 -42 12 -26z" fill="#ff8a1f"/><circle r="29" fill="#ffd94a" stroke="#17203f" stroke-width="4"/><circle cx="-10" cy="-3" r="5" fill="#17203f"/><circle cx="10" cy="-3" r="5" fill="#17203f"/><path d="M-8 9Q0 18 8 9" fill="none" stroke="#17203f" stroke-width="3.5" stroke-linecap="round"/></svg>
+  <svg class="rider" viewBox="-46 -58 92 122" aria-hidden="true" set:html={robot} />
 </a>
 <style>
   .tower { position: relative; display: grid; border: 5px solid #17203f; border-radius: 1.2rem 1.2rem .4rem .4rem; overflow: hidden; text-decoration: none; max-width: 27rem; margin-inline: auto; width: 100%; }

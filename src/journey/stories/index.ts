@@ -1,0 +1,9 @@
+import type { Station, World } from '../engine';
+import { data } from './data';
+import { foundations } from './foundations';
+import { infrastructure } from './infrastructure';
+import { models } from './models';
+
+export interface Story { id: string; title: string; world: World; stations: Station[] }
+/** One animated story per layer, in learning order. The id is the layer it explains. */
+export const stories: Story[] = [foundations, data, infrastructure, models];
