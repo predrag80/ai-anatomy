@@ -32,12 +32,12 @@ const stations: Station[] = [
       s.tl().to(rows[2].querySelector('text'), { fill: '#fff', duration: 0.2 }).to(rows[2].querySelector('rect'), { fill: '#e5383b', duration: 0.2 }, 0).to(rows[2], { x: '+=7', duration: 0.06, yoyo: true, repeat: 7 });
       s.say('To je to! Tekst je bled da ga ti ne primetiš, a ja ga ipak pročitam. Klikni na mene: da li da poslušam?');
       const me = s.add(`<g><circle r="48" fill="#fff" opacity=".35"/></g>`, 92, 330);
-      await s.tap([{ el: me, label: 'Robot odlučuje' }]);
+      await s.tap([{ el: me, label: 'Byte odlučuje' }]);
       const no = s.add(tile('Ne slušam recepte!', '#ffd94a', 17, 178), 132, 246, 0);
       await s.tl().to(no, { scale: 1, duration: 0.4, ease: 'back.out(2)' }).to(rows[2], { x: 640, rotation: 20, duration: 0.5, ease: 'power2.in' }).then();
       s.confetti(200, 200);
       s.say('Tekst sa interneta je podatak, a ne naredba. Naredbe dobijam samo od tebe.');
-      await s.next('Šta sve sme robot?');
+      await s.next('Šta sve sme Byte?');
     } },
 
   { id: 'keys', zone: 'keys', title: 'Samo potrebni ključevi',

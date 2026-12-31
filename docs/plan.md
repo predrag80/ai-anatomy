@@ -5,7 +5,7 @@
 Animation and interaction first, theory later. The journey sets the style for everything that follows.
 
 - One building stands for the whole AI, and every floor is a layer. The same colours are used on the home page.
-- AI robot, the guide, carries the reader's question from floor to floor, so the reader sees how the layers connect.
+- AI robot Byte, the guide, carries the reader's question from floor to floor, so the reader sees how the layers connect.
 - Every step has one or two short sentences, one thing to click and an animation that shows the essence of the process.
 - Wrong clicks are allowed and get a friendly answer.
 - No programming language on screen, except where it has a real role. Code in lessons is closed by default.
@@ -77,6 +77,7 @@ Regulations and rankings change. In `src/content/guides/security.yaml`, check th
 - [x] Shared project format and simulator, with the MIDI app as the first example
 - [x] Event-driven orders project
 - [x] SaaS project moved to the shared format
+- [x] Cookie factory project (computer vision) instead of the hospital reports
 - [ ] Live AI that builds a project from the reader's request
 - [ ] Python exercises in the browser (Pyodide)
 - [ ] Detailed lessons for layers 2–8, in order

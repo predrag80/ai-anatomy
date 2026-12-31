@@ -43,7 +43,7 @@ const stations: Station[] = [
         s.say(['Prva je na stolu.', 'Druga...', 'Treća...', 'Sto je pun! Pošalji još jednu.', 'Ups! Najstarija je pala sa stola.', 'Još jedna je pala. Klikni na mene i pitaj kako se zoveš.'][i]);
       }
       const me = s.add(`<g><circle r="46" fill="#fff" opacity=".35"/></g>`, 92, 318);
-      await s.tap([{ el: me, label: 'Pitaj robota: kako se zovem?' }]);
+      await s.tap([{ el: me, label: 'Pitaj robota Byte: kako se zovem?' }]);
       s.mood('think');
       const b = s.add(tile('Ne znam...', '#ffc4bf', 19), 104, 232, 0);
       await s.tl().to(b, { scale: 1, duration: 0.35, ease: 'back.out(2.2)' }).then();

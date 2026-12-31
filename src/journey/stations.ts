@@ -14,7 +14,7 @@ function inRow(words: string[], x: number, gap: number, size = 22) {
 
 const tour: Station[] = [
   { id: 'start', zone: 'models', title: 'Kako radi AI?', async run(s) {
-    s.say('Zdravo, ja sam AI robot! Ova zgrada je AI, a svaki sprat radi svoj deo posla.');
+    s.say('Zdravo, ja sam AI robot Byte! Ova zgrada je AI, a svaki sprat radi svoj deo posla.');
     await s.overview(0);
     s.tl().from(s.$('.labels text'), { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(1.8)', stagger: 0.12 });
     await s.go(900, 220, 7, 0.1);

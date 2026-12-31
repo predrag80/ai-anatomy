@@ -22,7 +22,7 @@ const stations: Station[] = [
       terms: [['Mašinsko učenje', 'machine learning', 'program uči pravilo iz primera, umesto da ga čovek napiše.'], ['Oznaka', 'label', 'tačan odgovor uz primer, na primer „banana“.'], ['Nadgledano učenje', 'supervised learning', 'učenje iz primera koji imaju oznake.'], ['Model', 'model', 'ono što ostane posle učenja: naučeno pravilo zapisano brojevima.']],
     },
     async run(s) {
-      s.say('Zdravo, ovde AI robot! Ne znam šta je jabuka, a šta banana. Nauči me: stavi voće u pravu korpu.');
+      s.say('Zdravo, ovde AI robot Byte! Ne znam šta je jabuka, a šta banana. Nauči me: stavi voće u pravu korpu.');
       await s.go(215, 88, 0.9);
       const boxes = [s.add(basket('jabuka', '#e9b877'), 136, 326), s.add(basket('banana', '#e9b877'), 300, 326)];
       pop(s, boxes);
@@ -38,7 +38,7 @@ const stations: Station[] = [
         s.say(lines[i]);
       }
       s.confetti(215, 200);
-      await s.next('Šta je robot zapamtio?');
+      await s.next('Šta je Byte zapamtio?');
     } },
 
   { id: 'pattern', zone: 'pattern', title: 'Traženje obrasca',
@@ -69,7 +69,7 @@ const stations: Station[] = [
       s.tl().to(fruit, { scale: 0.68, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.04 });
       s.confetti(206, 160);
       s.say('To je naučeno pravilo! Levo gore su jabuke, a desno dole banane.');
-      await s.next('Kako robot sam nađe liniju?');
+      await s.next('Kako Byte sam nađe liniju?');
     } },
 
   { id: 'valley', zone: 'valley', title: 'Silazak ka manjoj grešci',
@@ -171,7 +171,7 @@ const stations: Station[] = [
       s.confetti(304, 200);
       s.mood('wow');
       s.say('Ljubičasta jabuka nije u albumu, pa je levi učenik zapeo. Desni je znao pravilo: okruglo je jabuka.');
-      await s.next('Šta je u robotovoj glavi?');
+      await s.next('Šta je u glavi robota Byte?');
     } },
 
   { id: 'neurons', zone: 'neurons', title: 'Neuronska mreža',

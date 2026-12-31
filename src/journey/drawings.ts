@@ -1,7 +1,7 @@
 /** Shared drawings. Each one is centred on 0,0. */
 export const INK = '#17203f';
 
-/** AI robot, the guide through every tour. The mouth and eyes are animated by the engine. */
+/** AI robot Byte, the guide through every tour. The mouth and eyes are animated by the engine. */
 export const robot = `
   <g class="robot-body">
     <path class="jet" d="M-12 33Q0 70 12 33z" fill="#ff8a1f"/><path d="M-6 33Q0 52 6 33z" fill="#ffd94a"/>
