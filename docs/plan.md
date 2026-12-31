@@ -76,7 +76,7 @@ Regulations and rankings change. In `src/content/guides/security.yaml`, check th
 - [ ] Step-by-step walkthroughs for the other layers
 - [x] Shared project format and simulator, with the MIDI app as the first example
 - [x] Event-driven orders project
-- [ ] SaaS project moved to the shared format, with AI at the centre of every step
+- [x] SaaS project moved to the shared format
 - [ ] Live AI that builds a project from the reader's request
 - [ ] Python exercises in the browser (Pyodide)
 - [ ] Detailed lessons for layers 2–8, in order

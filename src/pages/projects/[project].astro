@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectSimulator from '../../components/simulator/ProjectSimulator';
 import HospitalProject from '../../components/visual/HospitalProject';
 import LocalModelProject from '../../components/visual/LocalModelProject';
-import SaasProject from '../../components/walkthrough/SaasProject';
 import { allProjects, type Project } from '../../data/projects';
 
 export const getStaticPaths = async () => (await allProjects()).map((project) => ({ params: { project: project.id }, props: { project } }));
@@ -18,7 +17,6 @@ const simulated = await getEntry('projects', project.id);
     <p class="mt-2 mb-5 max-w-2xl text-xl">{simulated ? simulated.data.brief : project.summary}</p>
     {simulated && <><ProjectSimulator client:load spec={simulated.data} storageKey={project.storageKey} /><p class="mt-3 text-base text-muted">{simulated.data.note}</p></>}
     <div class="max-w-5xl">
-      {project.id === 'saas-support' && <SaasProject client:load />}
       {project.id === 'hospital-reports' && (
         <>
           <p class="mb-5 max-w-2xl">Klikom na plus dodaješ deo po deo, a na kraju pokrećeš ceo sistem.</p>

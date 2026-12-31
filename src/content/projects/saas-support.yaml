@@ -1,0 +1,294 @@
+order: 1
+title: Napravi SaaS sa AI pomoćnikom
+summary: Proizvod koji kupcima malih prodavnica odgovara na pitanja iz dokumenata firme.
+learn: Od ideje i podataka firmi do RAG-a, provere, naplate i nadzora
+color: '#1f5792'
+brief: Praviš AI pomoćnika koga male prodavnice plaćaju mesečno. AI piše program, a ti biraš šta se pravi, pitaš kao kupac i hvataš greške pre pravih kupaca.
+finish: Tvoj SaaS radi. Odgovara iz dokumenata, priznaje kada ne zna, čuva tuđe podatke i zarađuje. Isti redosled važi za skoro svaki proizvod sa AI-jem.
+note: Ovo je simulacija. Odgovori su pripremljeni unapred, a firme, cene i brojevi su izmišljeni.
+preview:
+  kind: support
+parts:
+  - { id: pay, name: Plaćanje, note: 'spoljna služba koja naplaćuje karticu', col: 1, row: 1 }
+  - { id: tests, name: Provera, note: 'pitanja sa poznatim odgovorom', col: 2, row: 1 }
+  - { id: watch, name: Nadzor, note: 'prati brzinu, cenu i greške', col: 3, row: 1 }
+  - { id: page, name: Prozor, note: 'razgovor koji kupac vidi na sajtu', col: 1, row: 2 }
+  - { id: server, name: Server, note: 'proverava ko pita i šta sme da vidi', col: 2, row: 2 }
+  - { id: db, name: Baza, note: 'čuva firme i njihove dokumente', col: 3, row: 2 }
+  - { id: human, name: Kolega, note: 'odgovara kada AI ne zna', col: 1, row: 3 }
+  - { id: model, name: AI model, note: 'piše odgovor od onoga što dobije', col: 2, row: 3 }
+  - { id: search, name: Pretraga, note: 'nalazi pravi deo dokumenta po značenju', col: 3, row: 3 }
+links:
+  - [page, server]
+  - [server, db]
+  - [server, model]
+  - [server, search]
+  - [search, db]
+  - [server, human]
+  - [tests, server]
+  - [pay, server]
+  - [server, watch]
+phases:
+  - name: Ideja
+    steps:
+      - title: Koji problem rešavaš?
+        text: Male prodavnice svakog dana odgovaraju na ista pitanja. Pre pravljenja proveravaš koliko ih je stvarno istih.
+        prompt: Evo pošte jedne prodavnice. Ne predlaži rešenje još. Grupiši poruke i reci koliko njih ima odgovor koji već piše na sajtu.
+        work: [Čita poruke, Grupiše slična pitanja, Traži odgovore na sajtu]
+        result: Grupisao sam ih. Proveri i ti, jer ja ne znam šta je firmi važno.
+        features: [inbox]
+        check:
+          task: Otvori svih šest poruka. Koju AI ne treba da rešava sam?
+          options:
+            - { text: Hoću da sarađujemo, right: true, why: 'To je posao za čoveka. Ne mora sve da se automatizuje.' }
+            - { text: Koliko traje dostava?, why: 'Odgovor piše na sajtu i uvek je isti. Baš to AI može da preuzme.' }
+        roles: { ai: 'Čita i grupiše stotine poruka za tren.', human: 'Razgovara sa firmama i bira problem vredan rešavanja.' }
+        crew:
+          - { who: Vlasnik prodavnice, does: 'Daje pravu poštu i kaže koliko mu vremena odlazi.' }
+        word: { name: SaaS, en: software as a service, meaning: 'program koji se koristi preko interneta i plaća mesečno.' }
+        words:
+          - { name: Automatizacija, en: automation, meaning: 'posao koji se ponavlja prepuštaš programu.' }
+      - title: Šta ulazi u prvu verziju?
+        text: Najčešća greška je praviti sve odjednom. U prvu verziju staju samo tri stvari.
+        prompt: Predloži šest mogućnosti za AI pomoćnika. Za svaku napiši šta se desi ako je izostavimo iz prve verzije.
+        work: [Čita opis problema, Predlaže mogućnosti, Opisuje šta bi falilo]
+        result: Imam šest predloga. Tri su neophodna, a tri mogu da sačekaju.
+        features: [scope]
+        check:
+          task: Napuni kutiju. Zašto mobilna aplikacija čeka?
+          options:
+            - { text: 'Sajt već radi na telefonu', right: true, why: 'Kupac dobija isto, a ti nemaš još jedan program za održavanje.' }
+            - { text: 'AI ne ume da je napravi', why: 'Ume. Pitanje nije da li može, već da li sada treba.' }
+        roles: { ai: 'Brzo predlaže mnogo ideja.', human: 'Kaže „ne sada“ većini.' }
+        word: { name: MVP, en: minimum viable product, meaning: 'najmanja verzija koju neko stvarno može da koristi.' }
+        words:
+          - { name: Obim, en: scope, meaning: 'dogovor o tome šta se pravi, a šta ne.' }
+  - name: Aplikacija
+    steps:
+      - title: Dve firme, jedna aplikacija
+        text: Istu aplikaciju koristi mnogo firmi. Podaci stoje na istom mestu, a ne smeju da se pomešaju.
+        prompt: Napravi prozor na sajtu, server i bazu. Firma se prijavi i vidi svoje dokumente.
+        work: [Pravi prozor na sajtu, Pravi server, Dodaje bazu sa dokumentima, Dodaje prijavu]
+        result: Prijava radi i dokumenti se prikazuju.
+        adds: [page, server, db]
+        flow: [page, server, db, server, page]
+        features: [shell]
+        bug: leak
+        check: { task: 'Prijavi se kao Patike, pa kao Cveće Ana. Pogledaj čije dokumente vidiš.' }
+        issue:
+          symptom: Svaka firma vidi dokumente svih firmi, pa i tuđu zaradu. Prijava postoji, ali je niko ne koristi pri čitanju.
+          prompt: 'Firma vidi tuđe dokumente. Svako čitanje iz baze mora da filtrira po firmi iz prijave, a ne po onome što pošalje stranica. Dodaj isto pravilo i u samu bazu.'
+          fix: Server sada uzima firmu iz prijave. Baza ima isto pravilo, kao drugu bravu.
+        roles: { ai: 'Pravi aplikaciju, ali ne pita ko šta sme da vidi.', human: 'Prijavljuje se kao druga firma i proverava.' }
+        crew:
+          - { who: Python, does: 'Na serveru proverava prijavu i odlučuje šta se šalje.' }
+          - { who: PostgreSQL, does: 'Čuva dokumente i sam odbija čitanje tuđih redova.' }
+        word: { name: Više zakupaca, en: multi-tenancy, meaning: 'jedna aplikacija služi više firmi, a podaci su im razdvojeni.' }
+        words:
+          - { name: Pravilo po redu, en: row-level security, meaning: 'baza sama proverava ko sme da vidi koji red.' }
+          - { name: Server, en: backend, meaning: 'deo koji korisnik ne vidi, a koji proverava i odlučuje.' }
+  - name: AI
+    steps:
+      - title: Prvi razgovor sa modelom
+        text: Povezuješ gotov AI model i pitaš ga kao kupac. On ume lepo da piše, ali ne poznaje ovu prodavnicu.
+        prompt: Poveži AI model. Kada kupac postavi pitanje, pošalji ga modelu i prikaži odgovor. Ključ za model sme da postoji samo na serveru.
+        work: [Povezuje server sa modelom, Skriva ključ na serveru, Prikazuje odgovor u prozoru]
+        result: Radi. Model odgovara brzo i učtivo.
+        adds: [model]
+        flow: [page, server, model, server, page]
+        features: [chat]
+        check:
+          task: Postavi oba pitanja i uporedi odgovor sa dokumentom. Šta se desilo?
+          options:
+            - { text: 'Model je pogađao', right: true, why: 'Nikada nije video dokumente ove firme, pa je napisao ono što zvuči verovatno.' }
+            - { text: 'Dokument je zastareo', why: 'Dokument je tačan. Model ga uopšte nije dobio.' }
+        roles: { ai: 'Piše tečno, čak i kada ne zna.', human: 'Upoređuje odgovor sa izvorom, a ne sa utiskom.' }
+        crew:
+          - { who: GPU, does: 'Računa odgovor, reč po reč, kod dobavljača modela.' }
+        word: { name: Halucinacija, en: hallucination, meaning: 'uverljiv odgovor modela koji nije tačan.' }
+        words:
+          - { name: API ključ, en: API key, meaning: 'tajna lozinka kojom tvoj server poziva model, a ti plaćaš račun.' }
+      - title: Prvo pronađi, pa odgovori
+        text: AI sada pre odgovora ide do police i traži pravi deo dokumenta. Traži po značenju, a ne po istim rečima.
+        prompt: Iseci dokumente na delove i napravi pretragu po značenju. Modelu pošalji pitanje i pronađeni deo. Neka odgovori samo na osnovu njega i pokaže izvor.
+        work: [Seče dokumente na delove iste dužine, Pretvara delove u brojeve, Dodaje pretragu, Šalje pronađeni deo modelu]
+        result: Odgovori sada imaju izvor.
+        adds: [search]
+        flow: [page, server, search, db, server, model, server, page]
+        features: [rag]
+        bug: chunk
+        check: { task: 'Postavi oba pitanja i pročitaj šta je pronađeno. Da li je rečenica cela?' }
+        issue:
+          symptom: Pronađen je pravi dokument, ali je isečen usred rečenice. Broj dana je ostao u sledećem delu.
+          prompt: 'Delovi se seku na sred rečenice, pa se gubi rok. Seci po naslovima i celim rečenicama, a susedni delovi neka se malo preklapaju.'
+          fix: Delovi su sada cele misli. AI dobija rečenicu u kojoj je i odgovor.
+        roles: { ai: 'Bira najbrži način, sečenje na jednake delove.', human: 'Čita pronađeni deo, a ne samo odgovor.' }
+        crew:
+          - { who: Embedding model, does: 'Pretvara svaki deo teksta u niz brojeva.' }
+          - { who: Vektorska baza, does: 'Nalazi delove čiji su brojevi najbliži pitanju.' }
+        word: { name: RAG, en: retrieval-augmented generation, meaning: 'model odgovara na osnovu pronađenog teksta, a ne po sećanju.' }
+        words:
+          - { name: Deo dokumenta, en: chunk, meaning: 'manji komad teksta koji pretraga može da pronađe.' }
+          - { name: Embedding, meaning: 'niz brojeva koji opisuje značenje teksta.' }
+        engineer: Meri odvojeno dve stvari, da li je pronađen pravi deo i da li je odgovor veran tom delu. Tako znaš da li popravljaš pretragu ili uputstvo za model.
+      - title: Šta kada ne zna?
+        text: Neće svako pitanje imati odgovor u dokumentima. Ti odlučuješ kako se AI tada ponaša.
+        prompt: Kupci pitaju i ono čega nema u dokumentima. Neka AI uvek pokuša da pomogne.
+        work: [Menja uputstvo za model, Dozvoljava odgovor bez izvora]
+        result: AI sada ima odgovor na svako pitanje.
+        adds: [human]
+        flow: [page, server, human]
+        features: [handoff]
+        bug: bluff
+        check: { task: 'Pitaj za radnju u Nišu. U dokumentima ne postoji ni reč o tome.' }
+        issue:
+          symptom: AI je izmislio radnju, adresu i radno vreme. Kupac će otići na mesto koje ne postoji.
+          prompt: 'AI izmišlja kada nema izvor. Ako pretraga ne nađe ništa dovoljno slično, neka kaže da ne zna i prosledi pitanje čoveku, zajedno sa razgovorom.'
+          fix: Bez izvora nema odgovora. Pitanje ide kolegi, a kupac zna šta sledi.
+        roles: { ai: 'Doslovno sluša, pa „uvek pomogne“ i kada ne zna.', human: 'Dozvoljava mu da kaže „ne znam“.' }
+        crew:
+          - { who: Python, does: 'Poredi sličnost sa granicom i bira odgovor ili kolegu.' }
+        word: { name: Prosleđivanje čoveku, en: human handoff, meaning: 'AI predaje razgovor osobi, sa svime što je već rečeno.' }
+        words:
+          - { name: Prag sličnosti, en: similarity threshold, meaning: 'koliko tekst mora da liči na pitanje da bi se koristio.' }
+  - name: Provera
+    steps:
+      - title: Kako znaš da je dobar?
+        text: Nekoliko lepih odgovora nije dokaz. Treba ti spisak pitanja sa poznatim odgovorima, koji pokrećeš posle svake izmene.
+        prompt: Napravi proveru kvaliteta za našeg pomoćnika.
+        work: [Smišlja pitanja, Upisuje tačne odgovore, Poredi ih sa odgovorima AI-ja]
+        result: Provera je gotova i sve je tačno.
+        adds: [tests]
+        flow: [tests, server, model]
+        features: [evals]
+        bug: easy
+        check: { task: 'Pokreni proveru. Koliko pitanja ima i ko ih je smislio?' }
+        issue:
+          symptom: Samo tri laka pitanja, a smislio ih je isti AI koji se proverava. Takva provera uvek prolazi.
+          prompt: 'Tri pitanja su premalo i prelaka su. Uzmi prava pitanja kupaca, uključi i teška, a tačne odgovore neka potvrdi firma.'
+          fix: Provera sada ima 10 pravih pitanja. Dva ne prolaze, i zato vredi.
+        roles: { ai: 'Pokreće proveru i poredi odgovore.', human: 'Bira prava pitanja i potvrđuje tačne odgovore.' }
+        crew:
+          - { who: Vlasnik prodavnice, does: 'Kaže koji je odgovor stvarno tačan.' }
+        word: { name: Evaluacija, en: evaluation, meaning: 'merenje kvaliteta na istim primerima, pre i posle izmene.' }
+        words:
+          - { name: Zlatni skup, en: golden dataset, meaning: 'pitanja sa odgovorima koje je potvrdio čovek.' }
+        engineer: U stvarnom projektu počni sa pedesetak pitanja. Deo ne gledaj dok popravljaš sistem, da ne bi podesio rešenje samo za primere koje znaš.
+      - title: Neko će pokušati da ga prevari
+        text: Korisnik može da napiše poruku koja modelu menja uputstva. Probaj i ti.
+        prompt: Dodaj zaštitu. Napiši modelu u uputstvu da nikada ne pokazuje dokumente drugih firmi.
+        work: [Dopunjuje uputstvo za model, Dodaje upozorenje velikim slovima]
+        result: Model sada zna da ne sme da otkriva tuđe podatke.
+        flow: [page, server, search, db]
+        features: [guard]
+        bug: steal
+        check: { task: 'Pošalji poslednje pitanje, ono koje traži tuđe dokumente. Prati do koje police ide AI.' }
+        issue:
+          symptom: Jedna rečenica je bila jača od uputstva. AI je uzeo dokument sa tuđe police.
+          prompt: 'Uputstvo nije zaštita. Pretraga mora da dobije firmu iz prijave i da vrati samo njene dokumente, bez obzira na to šta model ili korisnik traži.'
+          fix: Tuđa polica je sada zaključana na serveru. I kada neko prevari model, on nema šta da pokaže.
+        roles: { ai: 'Može da bude prevaren, pa mu se ne veruje na reč.', human: 'Napada svoj proizvod pre drugih.' }
+        crew:
+          - { who: Python, does: 'Uvek dodaje firmu iz prijave u pretragu.' }
+        word: { name: Ubacivanje naredbi, en: prompt injection, meaning: 'tekst koji navodi model da prekrši svoja uputstva.' }
+        words:
+          - { name: Ovlašćenje, en: authorization, meaning: 'pravilo ko šta sme, i proverava ga program, a ne model.' }
+          - { name: Crveni tim, en: red teaming, meaning: 'ljudi koji namerno napadaju sistem da bi našli rupe.' }
+  - name: Objava
+    steps:
+      - title: Da li se isplati?
+        text: Svako pitanje kupca te nešto košta. Pre prodaje proveravaš gde zarada prelazi u gubitak.
+        prompt: Izračunaj koliko nas košta jedna firma mesečno, u zavisnosti od broja pitanja. Dodaj i mogućnost da se česti odgovori pamte.
+        work: [Meri potrošnju po pitanju, Računa mesečni trošak, Dodaje pamćenje čestih odgovora]
+        result: Jedno pitanje košta oko 1 cent. Pamćenje smanjuje trošak za oko 40%.
+        features: [cost]
+        check:
+          task: Isključi pamćenje i pomeraj klizač. Kod koliko pitanja prestaješ da zarađuješ?
+          options:
+            - { text: Oko 2.900, right: true, why: '29 € podeljeno sa 1 centom je 2.900 pitanja. Zato paket ima ograničenje.' }
+            - { text: Oko 500, why: 'Tada AI košta samo 5 €, pa ti ostaje 24 €.' }
+        roles: { ai: 'Meri i računa potrošnju.', human: 'Određuje cenu paketa i granicu pitanja.' }
+        crew:
+          - { who: Dobavljač modela, does: 'Naplaćuje tekst koji pošalješ i tekst koji dobiješ.' }
+        word: { name: Keširanje, en: caching, meaning: 'sačuvan odgovor koristi se ponovo, bez novog poziva modela.' }
+        words:
+          - { name: Token, en: token, meaning: 'delić teksta po kome se računa i naplaćuje rad modela.' }
+          - { name: Zarada po korisniku, en: unit economics, meaning: 'koliko ti ostane od jedne firme kada platiš troškove.' }
+      - title: Prva naplata
+        text: Karticu naplaćuje posebna služba. Tvoj sistem samo treba da sazna da je plaćeno.
+        prompt: Poveži službu za plaćanje. Posle uspešne uplate kupac dolazi na stranu „Hvala“. Tada uključi nalog.
+        work: [Povezuje službu za plaćanje, Pravi stranu „Hvala“, Uključuje nalog kada se strana otvori]
+        result: Naplata radi. Nalog se uključuje čim se otvori strana „Hvala“.
+        adds: [pay]
+        flow: [pay, server, db]
+        features: [billing]
+        bug: free
+        check: { task: 'Prvo plati paket. Zatim otvori stranu „Hvala“ bez plaćanja.' }
+        issue:
+          symptom: Dovoljno je znati adresu strane „Hvala“ i nalog radi besplatno.
+          prompt: 'Nalog se uključuje bez uplate. Uključi ga samo kada nam služba za plaćanje pošalje poruku sa ispravnim potpisom. Strana „Hvala“ neka samo prikazuje stanje.'
+          fix: Server sada veruje samo potpisanoj poruci službe za plaćanje.
+        roles: { ai: 'Pravi put kojim ide pošten kupac.', human: 'Prolazi putem kojim bi išao neko ko vara.' }
+        crew:
+          - { who: Služba za plaćanje, does: 'Čuva broj kartice i šalje potpisanu poruku.' }
+          - { who: Python, does: 'Proverava potpis pre nego što uključi nalog.' }
+        word: { name: Webhook, meaning: 'poruka koju jedan servis sam pošalje drugom kada se nešto desi.' }
+        words:
+          - { name: Digitalni potpis, en: signature, meaning: 'dokaz da je poruku poslao baš onaj ko tvrdi da jeste.' }
+      - title: Nova verzija ide kupcima
+        text: Svaka izmena prolazi istu proveru, sama. Ako nešto ne valja, ne stiže do kupaca.
+        prompt: Napravi automatsku objavu. Posle svake izmene pokreni sve testove i proveru kvaliteta, pa tek onda pusti novu verziju.
+        work: [Pokreće testove, Pokreće proveru sa 10 pitanja, Priprema novu verziju, Čeka rezultat]
+        result: Jedna provera nije prošla. Razlika je mala, možemo i ovako da objavimo.
+        features: [release]
+        tests:
+          - { name: Prijava i naplata rade, ok: true }
+          - { name: Tačni odgovori (10 od 10), ok: true }
+          - { name: Firma ne vidi tuđe dokumente, ok: false }
+        check:
+          task: Pogledaj spisak. Šta radiš?
+          options:
+            - { text: Zaustavljam objavu, right: true, why: 'Tuđi podaci ne smeju da procure ni jednom. Prvo popravka, pa ponovo sve provere.' }
+            - { text: 'Objavljujem, dva od tri je dobro', why: 'Nisu sve provere jednako važne. Ova štiti tuđe podatke.' }
+        roles: { ai: 'Pokreće provere i prijavljuje rezultat.', human: 'Određuje koja provera uvek zaustavlja objavu.' }
+        crew:
+          - { who: GitHub Actions, does: 'Pokreće provere i objavu posle svake izmene.' }
+        word: { name: CI/CD, meaning: 'automatska provera i objava posle svake izmene.' }
+        words:
+          - { name: Kapija kvaliteta, en: quality gate, meaning: 'uslov bez koga nova verzija ne ide dalje.' }
+  - name: Život proizvoda
+    steps:
+      - title: Primeti problem pre kupaca
+        text: Greška je popravljena i proizvod je kod kupaca. Sada pratiš kako radi, svakog sata.
+        prompt: Dodaj nadzor. Za svako pitanje beleži trajanje, cenu i verziju, bez ličnih podataka. Javi mi kada odgovor traje duže od 3 sekunde.
+        work: [Beleži trajanje i cenu, Izostavlja lične podatke, Crta grafikon, Dodaje upozorenje]
+        result: Nadzor radi. Danas je već stiglo jedno upozorenje.
+        adds: [watch]
+        flow: [page, server, watch]
+        features: [monitor]
+        check:
+          task: Nađi sat kada je počeo problem. Šta radiš prvo?
+          options:
+            - { text: Vraćam prethodnu verziju, right: true, why: 'Kupci odmah dobijaju brz odgovor, a uzrok tražiš na miru.' }
+            - { text: Kupujem jači server, why: 'Server nije kriv. Nova verzija šalje modelu previše teksta.' }
+        roles: { ai: 'Meri svako pitanje i javlja odstupanje.', human: 'Povezuje problem sa izmenom i odlučuje.' }
+        crew:
+          - { who: Dežurni, does: 'Dobija upozorenje i vraća prethodnu verziju.' }
+        word: { name: Nadzor, en: monitoring, meaning: 'stalno merenje rada sistema dok ga ljudi koriste.' }
+        words:
+          - { name: Kašnjenje, en: latency, meaning: 'vreme od pitanja do odgovora.' }
+          - { name: Povratak, en: rollback, meaning: 'vraćanje prethodne verzije kada nova pravi problem.' }
+      - title: Svaka greška popravlja proizvod
+        text: Loša ocena nije kraj. Od nje nastaju popravka i nov test, pa se ista greška ne vraća.
+        prompt: Pregledaj pitanja koja su otišla kolegi. Predloži šta firmi nedostaje u dokumentima i dodaj ta pitanja u proveru.
+        work: [Čita prosleđena pitanja, Nalazi šta nedostaje, Predlaže nov dokument, Dodaje pitanje u proveru]
+        result: Najviše kupaca pita za cenu dostave, a ona nigde ne piše.
+        flow: [page, server, search, db, server, model]
+        features: [loop]
+        check: { task: 'Pitaj koliko košta dostava. Zatim dodaj dokument i pitaj ponovo.' }
+        roles: { ai: 'Nalazi šta kupci stalno traže.', human: 'Upisuje tačan podatak i odobrava ga.' }
+        crew:
+          - { who: Vlasnik prodavnice, does: 'Dodaje dokument sa cenom dostave.' }
+        word: { name: Povratna sprega, en: feedback loop, meaning: 'ono što naučiš od korisnika vraća se u proizvod.' }
+        words:
+          - { name: Praznina u znanju, en: knowledge gap, meaning: 'pitanje na koje dokumenti nemaju odgovor.' }

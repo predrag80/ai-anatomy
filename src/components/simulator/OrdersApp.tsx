@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { INK, robot } from '../../journey/drawings';
 import { advance, busy, MAX_TRIES, openShop, place, seconds, TICK, waiting, type Rules, type Shop, type StationId } from './orders';
 import type { PreviewProps } from './previews';
+import { Btn } from './ui';
 
 const STATIONS: { id: StationId; name: string; job: string; color: string; x: number }[] = [
   { id: 'pay', name: 'Naplata', job: 'naplaćuje', color: '#3fd6b0', x: 52 },
@@ -29,10 +30,6 @@ const FIELDS: [string, string, string][] = [
   ['Podaci', 'patike 42, 2.400 din', 'Samo ono što je drugima potrebno.'],
 ];
 const BELT = 142;
-
-const Btn = ({ children, onClick, color = '#fff', disabled }: { children: React.ReactNode; onClick: () => void; color?: string; disabled?: boolean }) => (
-  <button onClick={onClick} disabled={disabled} className="min-h-11 rounded-full border-3 border-[#17203f] px-4 py-1.5 leading-tight font-extrabold text-[#17203f] shadow-[0_3px_0_#17203f] transition-transform active:translate-y-0.5 active:shadow-none disabled:opacity-40" style={{ background: color }}>{children}</button>
-);
 
 /** Cards for the planning steps, before there is anything to run. */
 function Cards({ shape }: { shape: boolean }) {

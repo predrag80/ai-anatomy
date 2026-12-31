@@ -47,7 +47,7 @@ npm run build    # checks types and content, then builds into dist/
 | Lessons | `src/content/lessons/<layer>/<lesson>.mdx` |
 | Exercises | `src/components/LayerExercise.tsx`, `FoundationsExercises.tsx` |
 | Journey: world, engine, stations and questions (GSAP) | `src/journey/` |
-| Walkthroughs and the SaaS project | `src/components/walkthrough/` |
+| Walkthroughs | `src/components/walkthrough/` |
 | Interactive details and other projects | `src/components/visual/` |
 | Simulated projects (data) | `src/content/projects/*.yaml` |
 | Format of a simulated project | `src/data/project-schema.ts` |

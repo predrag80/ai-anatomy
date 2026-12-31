@@ -21,17 +21,11 @@ export const simulatorKey = (id: string) => `ai-anatomy:sim:${id}`;
 
 /** Every project the reader can add on /projects/. */
 export async function allProjects(): Promise<Project[]> {
-  const [first, ...rest] = builtInProjects;
-  return [first, ...(await simulatedProjects()), ...rest];
+  return [...(await simulatedProjects()), ...builtInProjects];
 }
 
 /** Projects with their own component. */
 export const builtInProjects: Project[] = [
-  {
-    id: 'saas-support', title: 'Napravi SaaS sa AI pomoćnikom', color: '#1f5792', steps: 16, storageKey: 'ai-anatomy:walk:saas-support', progress: 'number',
-    summary: 'Proizvod koji kupcima malih prodavnica odgovara na pitanja iz dokumenata firme.',
-    learn: 'Od ideje i baze do RAG-a, testova, objave, naplate i nadzora',
-  },
   {
     id: 'hospital-reports', title: 'Sažeci izveštaja u bolnici', color: '#d9694a', steps: 8, storageKey: 'ai-anatomy:build:infrastructure', progress: 'number',
     summary: 'Sistem koji noću sažima 2.000 izveštaja, a podaci ne izlaze iz bolnice.',
