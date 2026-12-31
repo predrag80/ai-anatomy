@@ -8,7 +8,7 @@ The site content is in Serbian, with English terms alongside. Code, file names a
 
 - **Layer map** with the path of one user query through the whole system
 - **Journey** (`/journey/`): one question travels through the whole AI, floor by floor, in an animated building. The reader clicks to make each step happen
-- **Layer stories** (`/stories/<layer>/`): an animated story per layer, with who does what and the terms to remember (Foundations, Data, Infrastructure and Models so far)
+- **Layer stories** (`/stories/<layer>/`): an animated story per layer, with who does what and the terms to remember
 - **Key terms:** the six most important terms of each layer, with a practice mode
 - **Step-by-step walkthroughs:** one idea per screen, with an animation the reader controls (Infrastructure so far)
 - **Projects** (`/projects/`): simulated development of real-world examples, from the first prompt to release. The reader asks, the AI works, the reader checks and sends problems back

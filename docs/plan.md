@@ -69,8 +69,7 @@ Regulations and rankings change. In `src/content/guides/security.yaml`, check th
 - [x] An interactive exercise in layers 1–8
 - [x] All 7 lessons of the Foundations layer
 - [x] Animated journey through all layers, and a new home page
-- [x] Animated stories: Foundations, Data, Infrastructure, Models
-- [ ] Animated stories: Context, Agents, Production, Security
+- [x] Animated stories for all eight layers
 - [x] Key terms in every layer
 - [x] Step-by-step walkthrough for Infrastructure
 - [x] Projects section with the SaaS project

@@ -21,14 +21,13 @@ const layers = (await getCollection('layers')).sort((a, b) => a.data.number - b.
 
   <div id="sections" class="page-width scroll-mt-4 pt-16 lg:pt-24">
     <h2 class="text-4xl md:text-5xl">Sekcije za učenje</h2>
-    <h3 id="layers" class="mt-8 scroll-mt-4 text-2xl">Slojevi: po jedan detaljnije</h3>
+    <h3 id="layers" class="mt-8 scroll-mt-4 text-2xl">Slojevi: po jedna animirana priča</h3>
     <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {layers.map((l) => (
         <li>
           <a href={hasStory.has(l.id) ? `/stories/${l.id}/` : `/layers/${l.id}/`} class:list={['flex h-full min-h-32 flex-col justify-between gap-3 rounded-2xl border-4 border-[#17203f] p-4 no-underline transition-transform hover:-translate-y-1', l.id === 'infrastructure' ? 'text-white' : 'text-[#17203f]']} style={`background:${color[l.id]}`}>
             <span class="text-2xl leading-tight font-extrabold">{l.data.number}. {l.data.name}</span>
             <span class="leading-snug">{l.data.question}</span>
-            {hasStory.has(l.id) && <span class="self-start rounded-full bg-[#17203f] px-3 py-1 text-base font-bold text-white">Animirana priča</span>}
           </a>
         </li>
       ))}

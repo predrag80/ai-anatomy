@@ -249,7 +249,7 @@ const stations: Station[] = [
       await s.wait(1.2);
       s.say('Sada znaš šta se dešava u modelu! Sledi pitanje kako dolazi do podataka koje nije naučio: Kontekst i znanje.');
       s.finish();
-      s.link('Sve sekcije', '/#sections', true);
+      s.link('Sledeća priča: Kontekst', '/stories/context/', true);
     } },
 ];
 
