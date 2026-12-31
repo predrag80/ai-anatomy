@@ -81,7 +81,7 @@ export default function ProjectSimulator({ spec, storageKey }: { spec: ProjectSp
         {tabs.map(([id, name]) => <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)} className={`min-h-11 flex-1 px-1 font-bold ${tab === id ? 'bg-ink text-white' : 'hover:bg-page'}`}>{name}</button>)}
       </div>
       <div className="min-h-80 p-3 sm:p-4">
-        <div hidden={tab !== 'app'}><App features={features} bug={bug} fixed={!bug && features.length > 0} step={at} /></div>
+        <div hidden={tab !== 'app'}><App features={features} bug={bug} fixed={!bug && features.length > 0} step={at} done={finished} /></div>
         {tab === 'diagram' && <Diagram spec={spec} built={built} fresh={showNewParts && !finished ? s.adds : []} flow={reached && !finished ? s.flow : []} color={spec.color} />}
         {tab === 'code' && (
           <div>

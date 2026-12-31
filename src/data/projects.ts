@@ -27,11 +27,6 @@ export async function allProjects(): Promise<Project[]> {
 /** Projects with their own component. */
 export const builtInProjects: Project[] = [
   {
-    id: 'hospital-reports', title: 'Sažeci izveštaja u bolnici', color: '#d9694a', steps: 8, storageKey: 'ai-anatomy:build:infrastructure', progress: 'number',
-    summary: 'Sistem koji noću sažima 2.000 izveštaja, a podaci ne izlaze iz bolnice.',
-    learn: 'Izbor servera i modela, grupna obrada, pregled lekara i plan za kvar',
-  },
-  {
     id: 'local-model', title: 'Pokreni AI na svom računaru', color: '#27704f', steps: 5, storageKey: 'ai-anatomy:project:infrastructure', progress: 'done-list',
     summary: 'Pravi model na tvom računaru, bez interneta i bez plaćanja.',
     learn: 'Komande, memorija, merenje brzine i poređenje dve verzije',

@@ -5,3 +5,5 @@ export const Btn = ({ children, onClick, color = '#fff', disabled, pressed }: { 
 
 /** One line under a scene that says what just happened. */
 export const Note = ({ children, wrong }: { children: React.ReactNode; wrong?: boolean }) => <p className={`mt-3 leading-snug font-bold ${wrong ? 'text-artery' : ''}`}>{children}</p>;
+
+export const Panel = ({ children, color = '#d9f5ea' }: { children: React.ReactNode; color?: string }) => <div className="rounded-2xl border-4 border-[#17203f] p-3 text-[#17203f]" style={{ background: color }}>{children}</div>;

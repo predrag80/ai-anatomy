@@ -1,0 +1,263 @@
+order: 4
+title: Kamera koja traži polomljen keks
+summary: Fabrika keksa u kojoj AI gleda traku i izbacuje polomljene komade.
+learn: Slike i oznake, učenje modela, granica odluke, AI uz mašinu i ponovno učenje
+color: '#b4552d'
+brief: U fabrici traka ide brže nego što ljudi stignu da gledaju. Praviš AI koji gleda umesto njih, od prve slike do rada uz mašinu. Nejasne slučajeve i dalje rešava majstor.
+finish: Sistem radi uz traku. Pusti ga po suncu, isprljaj kameru i pomeri granicu. Isti put važi i za voće, lekove, delove za automobile i svaki posao u kome se gleda i odlučuje.
+note: Ovo je simulacija. Fabrika i brojevi su izmišljeni, a odluke na traci zavise od granice, svetla i onoga što je AI naučio.
+preview:
+  kind: inspector
+parts:
+  - { id: lamp, name: Lampa, note: 'daje uvek isto svetlo iznad trake', col: 1, row: 1 }
+  - { id: camera, name: Kamera, note: 'slika svaki keks koji prođe', col: 2, row: 1 }
+  - { id: data, name: Slike, note: 'primeri sa oznakom dobar ili loš', col: 3, row: 1 }
+  - { id: pusher, name: Gurač, note: 'ruka koja skida loš keks sa trake', col: 1, row: 2 }
+  - { id: box, name: Računar, note: 'stoji uz traku i pokreće model', col: 2, row: 2 }
+  - { id: model, name: AI model, note: 'od slike pravi procenu, dobar ili loš', col: 3, row: 2 }
+  - { id: human, name: Majstor, note: 'rešava nejasne slučajeve i kvarove', col: 1, row: 3 }
+  - { id: watch, name: Nadzor, note: 'prati koliko se keksa izbacuje', col: 2, row: 3 }
+links:
+  - [lamp, camera]
+  - [camera, data]
+  - [data, model]
+  - [model, box]
+  - [camera, box]
+  - [box, pusher]
+  - [box, human]
+  - [box, watch]
+phases:
+  - name: Plan
+    steps:
+      - title: Šta je uopšte loš keks?
+        text: AI ne može da nauči nešto oko čega se ni ljudi ne slažu. Zato prvo praviš pravilo.
+        prompt: Želimo da kamera izbacuje loš keks. Ne biraj model još. Pokaži šest primera i uporedi kako ih ocenjuju dve smene.
+        work: [Bira šest primera, Prikuplja ocene prve smene, Prikuplja ocene druge smene, Traži razlike]
+        result: Oko četiri keksa se svi slažu. Dva su sporna.
+        features: [rules]
+        check:
+          task: Oceni svih šest i uporedi se sa smenama. Šta treba uraditi pre učenja?
+          options:
+            - { text: 'Dogovoriti pravilo, uz slike', right: true, why: 'Na primer, loš je keks kome fali više od petine. Sada svi ocenjuju isto.' }
+            - { text: 'Pustiti AI da sam odluči', why: 'AI bi naučio našu zbrku, jer uči baš iz tih ocena.' }
+        roles: { ai: 'Prikuplja ocene i pokazuje razlike.', human: 'Određuje šta je loš keks, jer zna kupca.' }
+        crew:
+          - { who: Majstor, does: 'Objašnjava zašto je neki okrznut keks ipak dobar.' }
+        word: { name: Kriterijum, en: acceptance criteria, meaning: 'jasno pravilo po kome svi ocenjuju isto.' }
+        words:
+          - { name: Računarski vid, en: computer vision, meaning: 'oblast u kojoj računar iz slike izvlači šta je na njoj.' }
+      - title: Kakve slike skupljaš?
+        text: AI ne dobija pravilo rečima, već primere. Od njih zavisi šta će naučiti.
+        prompt: Postavi kameru iznad trake i skupi slike za učenje.
+        work: [Postavlja kameru, Slika redom sve što prođe, Čuva slike u fabrici]
+        result: Slike su skupljene, redom kako je keks prolazio.
+        adds: [camera, data]
+        flow: [camera, data]
+        features: [photos]
+        bug: imbalance
+        check: { task: 'Pogledaj koliko ima loših, pa probaj AI koji uvek kaže „dobar“.' }
+        issue:
+          symptom: Loš je samo 1 od 20. AI koji ništa ne gleda ima 95% tačnih odgovora, a potpuno je beskoristan.
+          prompt: 'Skoro sve slike su dobar keks. Dodaj mnogo više loših, sa različitim oštećenjima. Neka budu slikane u obe smene i pri različitom svetlu.'
+          fix: Dobrih i loših sada ima približno isto, a slike su raznovrsne.
+        roles: { ai: 'Skuplja ono što naiđe.', human: 'Pazi da primeri pokažu i ono što je retko.' }
+        crew:
+          - { who: Kamera, does: 'Slika svaki keks u istom trenutku, sa istog mesta.' }
+        word: { name: Skup podataka, en: dataset, meaning: 'svi primeri iz kojih model uči i na kojima se proverava.' }
+        words:
+          - { name: Neravnoteža klasa, en: class imbalance, meaning: 'jedne vrste primera ima mnogo više nego druge.' }
+          - { name: Tačnost, en: accuracy, meaning: 'udeo tačnih odgovora. Ume da zavara kada je jedna vrsta retka.' }
+  - name: Učenje
+    steps:
+      - title: Svaka slika dobija oznaku
+        text: Uz svaku sliku mora da piše šta je na njoj. AI predlaže oznake, a čovek ih proverava.
+        prompt: Predloži oznake dobar i loš za sve slike. Posebno izdvoji one u koje nisi siguran, da ih majstor pregleda.
+        work: [Gleda sliku po sliku, Predlaže oznaku, Izdvaja nesigurne]
+        result: Oznake su spremne za pregled. Senka mi je ponegde pravila problem.
+        flow: [camera, data]
+        features: [labels]
+        check: { task: 'Nađi dve pogrešne oznake i ispravi ih klikom.' }
+        roles: { ai: 'Predlaže oznake i ubrzava posao.', human: 'Ispravlja ih. Greška ovde postaje greška modela.' }
+        crew:
+          - { who: Označivači, does: 'Ljudi koji gledaju slike i potvrđuju oznake.' }
+        word: { name: Označavanje, en: labeling, meaning: 'dodavanje tačnog odgovora uz svaki primer.' }
+        words:
+          - { name: Učenje sa odgovorima, en: supervised learning, meaning: 'model uči iz primera uz koje stoji tačan odgovor.' }
+      - title: Model uči
+        text: Model pogađa, vidi koliko je pogrešio i malo se popravi. To ponavlja u krug.
+        prompt: Nauči model na ovim slikama i javi koliko je dobar.
+        work: [Uzima gotov model za slike, Prilagođava ga našem keksu, Meri greške na istim slikama]
+        result: Odlično je prošlo. Model greši 0%.
+        adds: [model]
+        flow: [data, model]
+        features: [train]
+        bug: memorize
+        check: { task: 'Klikni na „Uči“, a zatim probaj model na novim keksima.' }
+        issue:
+          symptom: Na poznatim slikama ima 100%, a na novim samo 62%. Proveravan je na istim slikama na kojima je učio.
+          prompt: 'Model je naučio slike napamet. Odvoji petinu slika koje nikada ne vidi dok uči i na njima meri. Slike malo okreći i zatamni, da ne pamti pojedinačne kekse.'
+          fix: Sada se meri na slikama koje model nije video, i tu ima 94%.
+        roles: { ai: 'Ponavlja učenje na hiljade puta.', human: 'Čuva deo slika za poštenu proveru.' }
+        crew:
+          - { who: PyTorch, does: 'Python alat u kome se model opisuje i uči.' }
+          - { who: GPU, does: 'Računa popravke za mnogo slika odjednom.' }
+        word: { name: Treniranje, en: training, meaning: 'krug u kome model pogađa, greši i popravlja svoje brojeve.' }
+        words:
+          - { name: Učenje napamet, en: overfitting, meaning: 'odličan na poznatim primerima, loš na novim.' }
+          - { name: Test skup, en: test set, meaning: 'primeri sakriveni od modela, za poštenu proveru.' }
+          - { name: Prenos znanja, en: transfer learning, meaning: 'krećeš od modela koji već ume da gleda, pa ga prilagodiš.' }
+  - name: Na traci
+    steps:
+      - title: Odgovor mora da stigne na vreme
+        text: Keks od kamere do gurača putuje jednu sekundu. Posle toga je odluka beskorisna.
+        prompt: Poveži kameru, model i gurač. Loš keks treba da padne sa trake.
+        work: [Povezuje kameru, Šalje slike modelu na daleki server, Povezuje gurač sa odgovorom]
+        result: Sve je povezano. Model radi na našem serveru u oblaku.
+        adds: [box, pusher]
+        flow: [camera, box, pusher]
+        features: [edge]
+        bug: late
+        check: { task: 'Pusti traku i gledaj kada se iznad keksa pojavi odluka.' }
+        issue:
+          symptom: Odluka je tačna, ali stiže kada je keks već prošao gurač. Slika predugo putuje.
+          prompt: 'Odgovor kasni. Pokreni model na malom računaru pored trake, bez interneta. Od slike do odluke sme da prođe najviše pola sekunde.'
+          fix: Model sada radi pored trake. Slike ne napuštaju fabriku, a radi i kada nema interneta.
+        roles: { ai: 'Bira poznato rešenje, server u oblaku.', human: 'Meri vreme na pravoj traci.' }
+        crew:
+          - { who: Računar uz traku, does: 'Pokreće model na licu mesta, bez interneta.' }
+          - { who: PLC, does: 'Industrijski računar koji pokreće traku i gurač.' }
+        word: { name: AI na licu mesta, en: edge AI, meaning: 'model radi na uređaju pored mašine, a ne na dalekom serveru.' }
+        words:
+          - { name: Kašnjenje, en: latency, meaning: 'vreme od slike do odluke.' }
+          - { name: Primena modela, en: inference, meaning: 'naučeni model donosi odluku o novoj slici.' }
+      - title: Gde povlačiš granicu?
+        text: Model ne kaže „loš“, već koliko je siguran. Ti biraš od kog broja keks ide napolje.
+        prompt: Prikaži deset keksa po sigurnosti modela. Dodaj klizač za granicu i broj grešaka sa obe strane.
+        work: [Ređa keks po sigurnosti, Dodaje klizač, Broji obe vrste grešaka]
+        result: Savršene granice nema. Kada smanjiš jednu grešku, druga raste.
+        features: [threshold]
+        check:
+          task: Pomeraj granicu. Kupci se žale na polomljen keks. Šta radiš?
+          options:
+            - { text: Spuštam granicu, right: true, why: 'Na 40% nijedan loš ne prolazi. Cena je jedan dobar keks koji je bačen.' }
+            - { text: Podižem granicu, why: 'Tada se baca manje dobrih, ali kupcima stiže još više polomljenih.' }
+        roles: { ai: 'Daje broj, koliko je siguran.', human: 'Bira granicu, jer zna koja greška više košta.' }
+        crew:
+          - { who: Vlasnik fabrike, does: 'Kaže koliko košta žalba, a koliko bačen keks.' }
+        word: { name: Granica odluke, en: decision threshold, meaning: 'broj od koga se procena modela pretvara u postupak.' }
+        words:
+          - { name: Lažna uzbuna, en: false positive, meaning: 'dobar keks proglašen lošim.' }
+          - { name: Propušten slučaj, en: false negative, meaning: 'loš keks proglašen dobrim.' }
+          - { name: Preciznost i odziv, en: precision and recall, meaning: 'koliko je izbačenih stvarno loše, i koliko je loših uhvaćeno.' }
+      - title: Nejasne slučajeve gleda majstor
+        text: Umesto jedne granice možeš da imaš dve. Između njih AI ne odlučuje.
+        prompt: Kada je model između 35% i 70% siguran, skloni keks u posebnu kutiju za majstora. Njegovu odluku sačuvaj kao novu oznaku.
+        work: [Dodaje drugu granicu, Dodaje kutiju za majstora, Čuva majstorove odluke]
+        result: Majstor dobija samo ono u šta nisam siguran.
+        adds: [human]
+        flow: [camera, box, human]
+        features: [human]
+        check:
+          task: Pusti traku. Zašto majstor ne gleda sav keks?
+          options:
+            - { text: 'Pažnja mu treba za teške slučajeve', right: true, why: 'Niko ne može satima da gleda svaki keks. Ovako gleda malo njih, ali pažljivo.' }
+            - { text: 'AI je uvek bolji od majstora', why: 'Nije. Baš zato teški slučajevi idu njemu.' }
+        roles: { ai: 'Rešava jasne slučajeve i priznaje nejasne.', human: 'Presuđuje, a iz njegovih odluka AI kasnije uči.' }
+        word: { name: Čovek u krugu, en: human in the loop, meaning: 'AI radi većinu posla, a čovek odlučuje tamo gde je potrebno.' }
+        words:
+          - { name: Sigurnost modela, en: confidence, meaning: 'broj koji kaže koliko model veruje svom odgovoru.' }
+  - name: Provera u fabrici
+    steps:
+      - title: Popodne upadne sunce
+        text: Ujutru je sve radilo. Popodne sunce kroz prozor promeni svaku sliku.
+        prompt: Proveri kako sistem radi tokom celog dana.
+        work: [Pušta traku ujutru, Pušta traku po podne, Poredi rezultate]
+        result: Ujutru je sve tačno. Po podne nisam stigao da pregledam.
+        flow: [camera, box, pusher]
+        features: [light]
+        bug: light
+        check: { task: 'Pusti traku, a zatim je pusti po jakom suncu.' }
+        issue:
+          symptom: Po suncu AI izbacuje sve. Senku na keksu vidi kao da deo fali.
+          prompt: 'Senka zbunjuje model. Zakloni traku i stavi lampu sa stalnim svetlom. U učenje dodaj i slike sa senkom, za svaki slučaj.'
+          fix: Svetlo je sada isto ceo dan, a model je video i keks u senci.
+        adds: [lamp]
+        roles: { ai: 'Vidi samo tačkice, a ne zna šta je sunce.', human: 'Rešava uzrok. Lampa je jeftinija od boljeg modela.' }
+        crew:
+          - { who: Električar, does: 'Postavlja lampu i zaklon iznad trake.' }
+        word: { name: Otpornost, en: robustness, meaning: 'model radi dobro i kada se uslovi promene.' }
+        words:
+          - { name: Umnožavanje primera, en: data augmentation, meaning: 'od jedne slike praviš više, okrenutih i zatamnjenih.' }
+      - title: Šta ako kamera oslepi?
+        text: Mrvice i brašno prekriju kameru. Sistem mora da zna da više ne vidi.
+        prompt: Kada model nije ništa našao na slici, neka keks prođe, da ne zaustavljamo proizvodnju.
+        work: [Dodaje pravilo za praznu sliku, Pušta keks dalje, Beleži događaj]
+        result: Traka više ne staje bez razloga.
+        flow: [camera, box, human]
+        features: [fail]
+        bug: blind
+        check: { task: 'Isprljaj kameru i vidi šta ulazi u kutiju.' }
+        issue:
+          symptom: Kamera ne vidi ništa, a sistem sve proglašava dobrim. Polomljen keks ide pravo kupcima.
+          prompt: 'Kada je slika nejasna, sistem ne sme da kaže „dobar“. Zaustavi traku i javi majstoru. Proveravaj oštrinu slike pre nego što pitaš model.'
+          fix: Slika se prvo proverava. Ako je loša, traka staje i majstor dobija poruku.
+        roles: { ai: 'Ne primećuje da ne vidi.', human: 'Određuje šta je bezbedno kada nešto otkaže.' }
+        crew:
+          - { who: Python, does: 'Meri oštrinu slike pre modela.' }
+          - { who: PLC, does: 'Zaustavlja traku kada dobije signal.' }
+        word: { name: Bezbedno stanje, en: fail-safe, meaning: 'kada otkaže, sistem prelazi u stanje koje ne pravi štetu.' }
+        words:
+          - { name: Tihi kvar, en: silent failure, meaning: 'sistem ne radi, a niko ne dobija upozorenje.' }
+      - title: Proba bez rizika
+        text: Pre nego što dobije gurač u ruke, AI nedelju dana samo zapisuje šta bi uradio.
+        prompt: Pusti model da nedelju dana samo gleda. Odluke donosi majstor kao i do sada. Uporedi ih i izdvoji svaku razliku.
+        work: [Isključuje gurač, Beleži svoje odluke, Poredi ih sa majstorom, Izdvaja razlike]
+        result: Slažemo se u 47 od 50 slučajeva.
+        flow: [camera, box, human]
+        features: [shadow]
+        check:
+          task: Otvori sva tri neslaganja. Ko je bio u pravu?
+          options:
+            - { text: 'Nekad AI, nekad majstor', right: true, why: 'Zato gledaš svaki slučaj posebno, umesto da jednom od njih veruješ unapred.' }
+            - { text: 'Uvek majstor', why: 'Otvori drugi slučaj. Umor na kraju smene utiče i na najboljeg.' }
+        roles: { ai: 'Radi u senci i ništa ne pokreće.', human: 'Pregleda razlike i odobrava pravi početak.' }
+        word: { name: Rad u senci, en: shadow mode, meaning: 'AI odlučuje na probu, a njegove odluke se samo beleže.' }
+        words:
+          - { name: Osnovno poređenje, en: baseline, meaning: 'rezultat bez AI-ja, sa kojim se novi sistem poredi.' }
+  - name: Život sistema
+    steps:
+      - title: Odjednom izbacuje više
+        text: Sistem radi šest dana bez problema. Sedmog dana grafikon skoči.
+        prompt: Dodaj nadzor. Svakog dana prikaži koliko se keksa izbacuje i sačuvaj nekoliko slika. Javi ako broj naglo poraste.
+        work: [Broji izbačen keks, Čuva po nekoliko slika, Crta grafikon, Šalje upozorenje]
+        result: Upozorenje je stiglo sedmog dana. Broj je porastao sa 3% na 11%.
+        adds: [watch]
+        flow: [camera, box, watch]
+        features: [drift]
+        check:
+          task: Klikni na dane pre i posle skoka i uporedi slike. Šta se promenilo?
+          options:
+            - { text: Fabrika pravi novi keks, right: true, why: 'Kakao keks je tamniji, a AI takav nikada nije video. Model je isti, svet se promenio.' }
+            - { text: Model se pokvario, why: 'Model se ne kvari sam. I dalje dobro prepoznaje stari keks.' }
+        roles: { ai: 'Broji i javlja da je nešto drugačije.', human: 'Nalazi razlog, jer zna šta se u fabrici promenilo.' }
+        crew:
+          - { who: Grafana, does: 'Crta grafikone i šalje upozorenja.' }
+        word: { name: Pomeranje podataka, en: data drift, meaning: 'podaci danas više ne liče na one iz kojih je model učio.' }
+        words:
+          - { name: Upozorenje, en: alert, meaning: 'poruka koja stiže kada broj pređe dogovorenu granicu.' }
+      - title: AI uči novi keks
+        text: Rešenje nije nov program, već novi primeri. Zato čuvaš slike i majstorove odluke.
+        prompt: Uzmi slike kakao keksa sa majstorovim oznakama i nauči novu verziju. Proveri je i na starom keksu. Pusti je samo ako je bolja, a staru sačuvaj.
+        work: [Dodaje slike kakao keksa, Uči novu verziju, Proverava stari i novi keks, Čuva prethodnu verziju]
+        result: Nova verzija je spremna i poznaje obe vrste.
+        flow: [camera, data, model, box, pusher]
+        features: [retrain]
+        check: { task: 'Pusti traku sa kakao keksom, zatim nauči AI i pusti je ponovo.' }
+        roles: { ai: 'Uči iz novih primera.', human: 'Odobrava novu verziju i čuva staru.' }
+        crew:
+          - { who: GPU, does: 'Uči novu verziju, obično preko noći.' }
+          - { who: MLflow, does: 'Pamti verzije modela i njihove rezultate.' }
+        word: { name: Ponovno učenje, en: retraining, meaning: 'model uči iznova, sa dodatim novim primerima.' }
+        words:
+          - { name: Verzija modela, en: model versioning, meaning: 'svaki model ima svoj broj, pa uvek možeš da se vratiš.' }
+          - { name: MLOps, meaning: 'navike i alati za pouzdan život modela posle prve objave.' }

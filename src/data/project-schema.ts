@@ -14,7 +14,7 @@ const testRun = z.array(z.object({ name: z.string().max(70), ok: z.boolean() }))
 
 /** The running app next to the conversation. Add a new kind here and in `simulator/previews.ts`. */
 const preview = z.object({
-  kind: z.enum(['sequencer', 'orders', 'support']),
+  kind: z.enum(['sequencer', 'orders', 'support', 'inspector']),
 });
 
 const word = z.object({ name: z.string(), en: z.string().optional(), meaning: z.string().max(170) });

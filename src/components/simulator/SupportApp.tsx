@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { INK, robot } from '../../journey/drawings';
 import type { PreviewProps } from './previews';
-import { Btn, Note } from './ui';
+import { Btn, Note, Panel } from './ui';
 
 type Firm = 'shoes' | 'flowers';
 interface Doc { firm: Firm; tag: string; text: string }
@@ -24,7 +24,6 @@ const QUESTIONS: Question[] = [
 ];
 const PHASE = 750;
 
-const Panel = ({ children }: { children: React.ReactNode }) => <div className="rounded-2xl border-4 border-[#17203f] bg-[#d9f5ea] p-3 text-[#17203f]">{children}</div>;
 const Face = ({ x, y, skin, mood }: { x: number; y: number; skin: string; mood: 'calm' | 'happy' | 'sad' }) => (
   <g transform={`translate(${x} ${y})`}><circle r="21" fill={skin} stroke={INK} strokeWidth="4" /><circle cx="-7" cy="-3" r="2.8" /><circle cx="7" cy="-3" r="2.8" /><path d={mood === 'happy' ? 'M-8 6Q0 15 8 6' : mood === 'sad' ? 'M-7 12Q0 5 7 12' : 'M-6 9H6'} stroke={INK} strokeWidth="3" fill="none" strokeLinecap="round" /></g>
 );
