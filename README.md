@@ -8,6 +8,8 @@ The site content is in Serbian, with English terms alongside. Code, file names a
 
 - **Layer map** with the path of one user query through the whole system
 - **Key terms:** the six most important terms of each layer, with a practice mode
+- **Step-by-step walkthroughs:** one idea per screen, with an animation the reader controls (Infrastructure so far)
+- **Projects** (`/projects/`): the reader adds an example, such as a SaaS with an AI assistant, and builds it step by step
 - **Layer guides:** every topic in brief, a real-world example, interview prep, a quiz and a project
 - **Lessons** at three depths: basic, technical and architectural
 - **Interactive exercises** in layers 1–8 and in the lessons
@@ -18,7 +20,7 @@ The site content is in Serbian, with English terms alongside. Code, file names a
 | 0 | Preparation | Guide |
 | 1 | Foundations | Guide and all 7 lessons |
 | 2 | Data | Guide |
-| 3 | Infrastructure | Visual guide |
+| 3 | Infrastructure | Walkthrough and guide |
 | 4 | Models | Guide |
 | 5 | Context and knowledge | Guide |
 | 6 | Agents and integrations | Guide |
@@ -42,7 +44,9 @@ npm run build    # checks types and content, then builds into dist/
 | Layer guides | `src/content/guides/<layer>.yaml` |
 | Lessons | `src/content/lessons/<layer>/<lesson>.mdx` |
 | Exercises | `src/components/LayerExercise.tsx`, `FoundationsExercises.tsx` |
-| Visual scenes, examples and projects | `src/components/visual/` |
+| Walkthroughs and the SaaS project | `src/components/walkthrough/` |
+| Interactive details and other projects | `src/components/visual/` |
+| List of projects | `src/data/projects.ts` |
 | Glossary terms | `src/data/glossary.json` |
 | Layers, their topics and key terms | `src/data/layers.json` |
 | Path of one query | `src/data/query.ts` |

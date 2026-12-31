@@ -10,8 +10,8 @@ const { title, description } = Astro.props;
 const pathname = Astro.url.pathname;
 const menu = [
   { href: '/', text: 'Mapa' },
-  { href: '/layers/foundations', text: 'Sloj 1' },
-  { href: '/glossary', text: 'Rečnik' },
+  { href: '/projects/', text: 'Projekti' },
+  { href: '/glossary/', text: 'Rečnik' },
 ];
 const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 ---

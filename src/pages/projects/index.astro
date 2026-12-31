@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectList from '../../components/ProjectList';
+import { projects } from '../../data/projects';
+---
+<BaseLayout title="Projekti | Anatomija AI" description="Projekti koje praviš sa AI-jem, korak po korak.">
+  <div class="page-width pt-8 lg:pt-12">
+    <h1 class="text-4xl md:text-6xl">Projekti</h1>
+    <p class="mt-4 mb-8 max-w-2xl text-xl">Izaberi primer i napravi ga od prvog koraka. Uz svaki korak vidiš šta se dešava i zašto se baš tako radi.</p>
+    <ProjectList client:load projects={projects} />
+  </div>
+</BaseLayout>

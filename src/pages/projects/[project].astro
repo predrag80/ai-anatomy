@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HospitalProject from '../../components/visual/HospitalProject';
+import LocalModelProject from '../../components/visual/LocalModelProject';
+import SaasProject from '../../components/walkthrough/SaasProject';
+import { projects, type Project } from '../../data/projects';
+
+export const getStaticPaths = () => projects.map((project) => ({ params: { project: project.id }, props: { project } }));
+const { project } = Astro.props as { project: Project };
+---
+<BaseLayout title={`${project.title} | Anatomija AI`} description={project.summary}>
+  <div class="page-width pt-4 lg:pt-8">
+    <a href="/projects/">Svi projekti</a>
+    <h1 class="mt-2 text-3xl md:text-5xl">{project.title}</h1>
+    <p class="mt-2 mb-5 max-w-2xl text-xl">{project.summary}</p>
+    <div class="max-w-5xl">
+      {project.id === 'saas-support' && <SaasProject client:load />}
+      {project.id === 'hospital-reports' && (
+        <>
+          <p class="mb-5 max-w-2xl">Klikom na plus dodaješ deo po deo, a na kraju pokrećeš ceo sistem.</p>
+          <HospitalProject client:load />
+          <p class="mt-3 text-base text-muted">Bolnica, pacijent, lek i vremena obrade su izmišljeni.</p>
+        </>
+      )}
+      {project.id === 'local-model' && <LocalModelProject client:load />}
+    </div>
+  </div>
+</BaseLayout>

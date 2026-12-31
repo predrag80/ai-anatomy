@@ -89,12 +89,14 @@
   /* Animations for the visual layers */
   .core-busy { animation: core-busy 0.5s ease-in-out infinite alternate; }
   .line-in { animation: line-in 0.4s ease-out both; }
+  .act-pulse { animation: act-pulse 1.1s ease-in-out infinite alternate; }
   .plus-pulse { animation: plus-pulse 0.9s ease-in-out infinite alternate; }
   .part:focus-visible { outline: 3px solid var(--color-vein); outline-offset: 2px; }
   .grow-x { animation: grow-x 0.8s ease-out both; transform-origin: left; }
   .highlight { background: linear-gradient(#f2b8a5, #f2b8a5) left / 0 100% no-repeat; color: inherit; animation: highlight 0.6s ease-out forwards; }
   @keyframes core-busy { from { opacity: 0.25; } to { opacity: 1; } }
   @keyframes line-in { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes act-pulse { to { box-shadow: 0 0 0 6px #d9694a59; } }
   @keyframes plus-pulse { to { transform: scale(1.18); } }
   @keyframes grow-x { from { transform: scaleX(0); } }
   @keyframes highlight { to { background-size: 100% 100%; } }

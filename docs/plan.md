@@ -2,20 +2,24 @@
 
 ## Structure of a layer
 
-Key terms → visual topics → real-world project → try it yourself → interview prep → quiz
+Step-by-step walkthrough → key terms → projects → quiz → details → interview prep
 
-- **Key terms:** exactly six per layer, set in `keyTerms` in `layers.json`. The reader can hide the definitions to practise.
-- **Topics:** a visual comes first, with one short caption below it (`caption` in the guide). Longer text goes under "Saznaj više".
-- **Real-world project:** a short brief, then phases. Each plus adds one part to the diagram, some phases ask for a decision, and the finished system can be run. The run includes one mistake the reader has to find. Built with `ProjectBuilder.tsx`.
-- **Try it yourself:** visual instructions for the reader's own computer, with fields for their results.
+- **Walkthrough:** one idea per screen: title, visual, two or three short sentences, next. Written for a reader who has never met the topic. Each scene has one obvious action and an everyday comparison where it helps. The technical side goes under "Kako to vidi inženjer".
+- **Key terms:** exactly six per layer, set in `keyTerms` in `layers.json`.
+- **Details:** interactive scenes with real numbers and the technical text, closed by default.
 
-The Infrastructure layer is the pilot for this layout. The other layers have key terms but still use the text layout.
+The Infrastructure layer is the pilot for this layout. The other layers still use the text layout.
 
-## Making a layer visual
+## Making a layer step by step
 
-1. Add a `caption` to every topic in the layer's guide.
-2. Build the scenes, the real-world project and the hands-on part in `src/components/visual/`. Use `player.tsx` for playback; it doesn't autoplay when the reader prefers reduced motion.
-3. Connect them in `src/pages/layers/[layer]/index.astro`.
+1. Split every topic into steps with a single idea each. A hard topic, such as quantization, gets several.
+2. Write the scenes and the `chapters` array in `src/components/walkthrough/<Layer>Walk.tsx`, using `kit.tsx` and `Walkthrough.tsx`.
+3. Connect it in `src/pages/layers/[layer]/index.astro` and add a `caption` to every topic in the guide.
+
+## Adding a project
+
+1. Create its component. With `Walkthrough.tsx`, set `adds` on each step to name the part it adds to the product.
+2. Add it to `src/data/projects.ts` with the exact number of steps, and render it in `src/pages/projects/[project].astro`.
 
 ## Adding a lesson
 
@@ -40,8 +44,10 @@ Regulations and rankings change. In `src/content/guides/security.yaml`, check th
 - [x] An interactive exercise in layers 1–8
 - [x] All 7 lessons of the Foundations layer
 - [x] Key terms in every layer
-- [x] Visual layout for Infrastructure
-- [ ] Visual layout for the other layers
+- [x] Step-by-step walkthrough for Infrastructure
+- [x] Projects section with the SaaS project
+- [ ] Step-by-step walkthroughs for the other layers
+- [ ] More projects
 - [ ] Python exercises in the browser (Pyodide)
 - [ ] Detailed lessons for layers 2–8, in order
 - [ ] Site-wide search (Pagefind) once there are more lessons
