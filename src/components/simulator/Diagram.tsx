@@ -28,7 +28,7 @@ export default function Diagram({ spec, built, fresh, flow, color }: { spec: Pro
     <div>
       <svg viewBox={`0 0 ${3 * W + 2 * GX + 4} ${rows * H + (rows - 1) * GY + 4}`} className="mx-auto w-full max-w-lg" role="group" aria-label="Šema sistema" fontSize="15" fontWeight="700" fill="#152a38">
         <defs><marker id="sim-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#152a38" /></marker></defs>
-        {spec.links.filter(([a, b]) => built.includes(a) && built.includes(b)).map(([a, b]) => {
+        {spec.links.filter(([a, b, until]) => built.includes(a) && built.includes(b) && !(until && built.includes(until))).map(([a, b]) => {
           const [x1, y1] = mid(by[a]), [x2, y2] = mid(by[b]);
           const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - y1);
           return <path key={a + b} d={`M${x1 + (dy ? 0 : dx * W / 2)} ${y1 + dy * H / 2}L${x2 - (dy ? 0 : dx * W / 2)} ${y2 - dy * H / 2}`} stroke="#152a38" strokeWidth="2" markerEnd="url(#sim-arrow)" />;

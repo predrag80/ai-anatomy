@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react';
 import type { ProjectSpec } from '../../data/project-schema';
+import OrdersApp from './OrdersApp';
 import SequencerApp from './SequencerApp';
 
 export interface PreviewProps { features: string[]; bug?: string; fixed: boolean; step: number }
 
 /** Preview apps by `preview.kind`. They stay mounted for the whole project, so what the reader made is kept. */
-export const previews: Record<ProjectSpec['preview']['kind'], ComponentType<PreviewProps>> = { sequencer: SequencerApp };
+export const previews: Record<ProjectSpec['preview']['kind'], ComponentType<PreviewProps>> = { sequencer: SequencerApp, orders: OrdersApp };

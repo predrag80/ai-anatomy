@@ -14,8 +14,10 @@ const testRun = z.array(z.object({ name: z.string().max(70), ok: z.boolean() }))
 
 /** The running app next to the conversation. Add a new kind here and in `simulator/previews.ts`. */
 const preview = z.object({
-  kind: z.enum(['sequencer']),
+  kind: z.enum(['sequencer', 'orders']),
 });
+
+const word = z.object({ name: z.string(), en: z.string().optional(), meaning: z.string().max(170) });
 
 const step = z.object({
   title: z.string().max(60),
@@ -27,6 +29,7 @@ const step = z.object({
   work: z.array(z.string().max(80)).min(2).max(5),
   /** The AI's closing message. */
   result: z.string().max(200),
+  /** Leave code out of every step to hide the code tab. */
   code: code.optional(),
   /** Parts that appear on the diagram in this step. */
   adds: z.array(z.string()).default([]),
@@ -41,7 +44,11 @@ const step = z.object({
   /** A problem found in the check, and the message that sends it back to the AI. */
   issue: z.object({ symptom: z.string().max(220), prompt: z.string().max(260), fix: z.string().max(260), code: code.optional(), tests: testRun.optional() }).optional(),
   roles: z.object({ ai: z.string().max(110), human: z.string().max(110) }),
-  word: z.object({ name: z.string(), en: z.string().optional(), meaning: z.string().max(170) }).optional(),
+  /** Who else does part of the work: Python, the queue, a database... */
+  crew: z.array(z.object({ who: z.string().max(24), does: z.string().max(110) })).max(3).optional(),
+  word: word.optional(),
+  /** More terms from the same step. */
+  words: z.array(word).max(3).optional(),
   engineer: z.string().max(420).optional(),
 });
 
@@ -55,16 +62,16 @@ export const projectSchema = z.object({
   finish: z.string().max(300),
   note: z.string().max(200),
   preview,
-  /** Diagram: up to three columns. Links should join neighbours in the same row or column. */
+  /** Diagram: up to three columns. Links should join neighbours. A third id removes the link once that part arrives. */
   parts: z.array(z.object({ id: z.string(), name: z.string().max(13), note: z.string().max(90), col: z.number().int().min(1).max(3), row: z.number().int().min(1).max(6) })),
-  links: z.array(z.tuple([z.string(), z.string()])),
+  links: z.array(z.union([z.tuple([z.string(), z.string()]), z.tuple([z.string(), z.string(), z.string()])])),
   phases: z.array(z.object({ name: z.string().max(24), steps: z.array(step).min(1) })).min(2).max(7),
 }).superRefine((p, ctx) => {
   const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
   const ids = p.parts.map((x) => x.id);
   if (new Set(ids).size !== ids.length) fail('Part ids must be unique.');
   if (new Set(p.parts.map((x) => `${x.col}:${x.row}`)).size !== ids.length) fail('Two parts share the same place on the diagram.');
-  for (const [a, b] of p.links) if (!ids.includes(a) || !ids.includes(b)) fail(`Link ${a} → ${b} names an unknown part.`);
+  for (const [a, b, until = a] of p.links) if (!ids.includes(a) || !ids.includes(b) || !ids.includes(until)) fail(`Link ${a} → ${b} names an unknown part.`);
   const added: string[] = [];
   for (const s of p.phases.flatMap((f) => f.steps)) {
     for (const id of s.adds) { if (!ids.includes(id)) fail(`"${s.title}" adds unknown part ${id}.`); added.push(id); }

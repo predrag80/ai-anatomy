@@ -16,6 +16,7 @@ const Bubble = ({ who, me, children }: { who: string; me?: boolean; children: Re
 export default function ProjectSimulator({ spec, storageKey }: { spec: ProjectSpec; storageKey: string }) {
   const steps = spec.phases.flatMap((p, pi) => p.steps.map((s, si) => ({ ...s, pi, si })));
   const total = steps.length;
+  const hasCode = steps.some((x) => x.code);
   const [at, setAt] = useState(0);
   const [stage, setStage] = useState<Stage>('idle');
   const [tick, setTick] = useState(0);
@@ -49,14 +50,14 @@ export default function ProjectSimulator({ spec, storageKey }: { spec: ProjectSp
   }, [busy, tick, last, stage, s]);
 
   const go = (n: number) => {
-    setAt(n); setStage('idle'); setTick(0); setAnswer(null); setTab(n >= total ? 'app' : n === 0 ? 'code' : 'app');
+    setAt(n); setStage('idle'); setTick(0); setAnswer(null); setTab(n === 0 && hasCode ? 'code' : 'app');
     try { localStorage.setItem(storageKey, String(n)); } catch { /* Progress is kept for this visit only. */ }
     requestAnimationFrame(() => {
       if ((top.current?.getBoundingClientRect().top ?? 0) < 0) top.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
       heading.current?.focus({ preventScroll: true });
     });
   };
-  const work = (next: 'working' | 'fixing') => { setStage(next); setTick(0); setTab('code'); };
+  const work = (next: 'working' | 'fixing') => { setStage(next); setTick(0); setTab(hasCode ? 'code' : next === 'working' && s.adds.length ? 'diagram' : 'app'); };
 
   const reached = stage === 'review' || stage === 'fixing' || stage === 'fixed' || finished;
   const upTo = steps.slice(0, reached ? at + 1 : at);
@@ -72,7 +73,7 @@ export default function ProjectSimulator({ spec, storageKey }: { spec: ProjectSp
   const files = [...new Set(upTo.flatMap((x) => [x.code?.path, x.issue?.code?.path]).filter((x): x is string => !!x))];
   const tests = finished || !reached ? undefined : inFix && s.issue?.tests && stage === 'fixed' ? s.issue.tests : s.tests;
   const solved = stage === 'fixed' || (stage === 'review' && !s.issue && (!s.check.options || (answer !== null && !!s.check.options[answer].right)));
-  const tabs: [Tab, string][] = [['app', 'Aplikacija'], ['diagram', 'Šema'], ['code', 'Kod'], ...(tests ? [['tests', 'Testovi'] as [Tab, string]] : [])];
+  const tabs: [Tab, string][] = [['app', 'Aplikacija'], ['diagram', 'Šema'], ...(hasCode ? [['code', 'Kod'] as [Tab, string]] : []), ...(tests ? [['tests', 'Testovi'] as [Tab, string]] : [])];
 
   const workspace = (
     <div className="border-2 border-ink bg-white">
@@ -134,8 +135,8 @@ export default function ProjectSimulator({ spec, storageKey }: { spec: ProjectSp
               </>}
               {solved && (
                 <div className="line-in space-y-3 border-t border-rule pt-3">
-                  <dl className="grid gap-3 sm:grid-cols-2"><div><dt className="font-bold">Šta radi AI</dt><dd className="leading-snug">{s.roles.ai}</dd></div><div><dt className="font-bold">Šta radi inženjer</dt><dd className="leading-snug">{s.roles.human}</dd></div></dl>
-                  {s.word && <p className="border-l-4 pl-3" style={{ borderColor: spec.color }}><strong>{s.word.name}</strong>{s.word.en && <span className="nomen"> {s.word.en}</span>}: {s.word.meaning}</p>}
+                  <dl className="grid gap-3 sm:grid-cols-2"><div><dt className="font-bold">Šta radi AI</dt><dd className="leading-snug">{s.roles.ai}</dd></div><div><dt className="font-bold">Šta radi inženjer</dt><dd className="leading-snug">{s.roles.human}</dd></div>{s.crew?.map((c) => <div key={c.who}><dt className="font-bold">{c.who}</dt><dd className="leading-snug">{c.does}</dd></div>)}</dl>
+                  {[...(s.word ? [s.word] : []), ...(s.words ?? [])].map((w) => <p key={w.name} className="border-l-4 pl-3" style={{ borderColor: spec.color }}><strong>{w.name}</strong>{w.en && <span className="nomen"> {w.en}</span>}: {w.meaning}</p>)}
                   {s.engineer && <details className="border-y border-rule py-2.5"><summary className="font-bold">Zašto baš tako</summary><p className="mt-2">{s.engineer}</p></details>}
                 </div>
               )}
