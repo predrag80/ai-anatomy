@@ -1,0 +1,361 @@
+order: 2
+title: Muzička aplikacija za MIDI
+summary: Sekvencer za ritam i melodiju, napravljen uz pomoć AI-ja i pokrenut u pregledaču.
+learn: Kako se AI-ju zadaje posao, proverava rezultat i vraća greška, od plana do objave
+color: '#7a4a8c'
+brief: Praviš aplikaciju u kojoj svako može da sklopi ritam klikom na polja. AI piše kod, a ti zadaješ posao, slušaš, tražiš greške i donosiš odluke.
+finish: Aplikacija je gotova i radi. Svaki korak je imao isti oblik, a to je jasan zahtev, izmena, provera, pa ispravka. Taj oblik ostaje isti i kada projekat poraste.
+note: Ovo je simulacija. Odgovori AI-ja su pripremljeni unapred, a aplikacija pored razgovora stvarno radi.
+preview:
+  kind: sequencer
+parts:
+  - { id: file, name: MIDI fajl, note: 'zapis ritma koji otvaraju drugi muzički programi', col: 2, row: 1 }
+  - { id: grid, name: Mreža, note: 'polja na koja korisnik klikće', col: 1, row: 2 }
+  - { id: pattern, name: Ritam, note: 'podaci: koji zvuk svira na kom polju', col: 2, row: 2 }
+  - { id: server, name: Server, note: 'čuva ključ i proverava odgovor AI modela', col: 3, row: 2 }
+  - { id: sound, name: Zvuk, note: 'pravi bubnjeve i tonove u pregledaču', col: 1, row: 3 }
+  - { id: clock, name: Sat, note: 'određuje tačan trenutak svakog udara', col: 2, row: 3 }
+  - { id: model, name: AI model, note: 'od opisa pravi ritam', col: 3, row: 3 }
+  - { id: keys, name: Klavijatura, note: 'šalje MIDI poruke kada pritisneš dirku', col: 1, row: 4 }
+links:
+  - [grid, pattern]
+  - [pattern, clock]
+  - [clock, sound]
+  - [server, pattern]
+  - [model, server]
+  - [pattern, file]
+  - [keys, sound]
+phases:
+  - name: Plan
+    steps:
+      - title: Prvo razgovor, pa kod
+        text: Ako odmah zatražiš celu aplikaciju, AI će pogađati šta želiš. Zato prvo tražiš pitanja i plan.
+        prompt: Želim aplikaciju za pravljenje ritma u pregledaču. Ne piši kod još. Postavi mi pitanja koja menjaju rešenje, pa predloži najmanju prvu verziju.
+        work: [Čita zahtev, Traži šta nije jasno, Predlaže obim prve verzije, Upisuje plan u fajl]
+        result: Predlažem tri bubnja i osam polja. Melodija, AI i izvoz dolaze tek kada osnovni ritam radi.
+        code:
+          path: PLAN.md
+          lines: |
+            + # Drum sequencer
+            + 1. Pattern data: 3 sounds x 8 steps
+            + 2. Grid the user can click
+            + 3. Sound, then a steady clock
+            + Later: melody, AI ideas, MIDI export
+            + Out of scope: accounts, recording
+        check:
+          task: AI pita da li prva verzija treba da ima i korisničke naloge. Šta odgovaraš?
+          options:
+            - { text: 'Ne, prvo ritam koji radi', right: true, why: 'Nalozi ne pomažu da saznaš da li je aplikacija zabavna.' }
+            - { text: 'Da, neka doda odmah', why: 'Dobio bi mnogo koda za proveru, a još ne čuješ nijedan zvuk.' }
+        roles: { ai: 'Postavlja pitanja i piše predlog plana.', human: 'Odlučuje šta ulazi u prvu verziju, a šta ne.' }
+        engineer: Plan ostaje u projektu kao fajl. AI ga čita pre svakog narednog zadatka, pa ne moraš iznova da objašnjavaš šta praviš i šta je van obima.
+      - title: Podaci pre izgleda
+        text: Ritam je u osnovi mala tabela. Kada se dogovorite kako izgleda, svi ostali delovi se oslanjaju na nju.
+        prompt: Napravi tip za ritam, sa 3 zvuka i po 8 polja. Polje je uključeno ili isključeno. Dodaj jedan početni ritam. Ne pravi izgled.
+        work: [Čita PLAN.md, Piše tip Pattern, Dodaje početni ritam]
+        result: Ritam je tabela od 3 reda i 8 kolona. Vrednost 1 znači da zvuk svira.
+        code:
+          path: src/pattern.ts
+          lines: |
+            + export type Pattern = {
+            +   kick: boolean[];
+            +   snare: boolean[];
+            +   hat: boolean[];
+            + };
+            + export const STEPS = 8;
+            + export const start = fromText({
+            +   kick:  "10001000",
+            +   snare: "00100010",
+            +   hat:   "11111111",
+            + });
+        adds: [pattern]
+        features: [data]
+        check:
+          task: Pogledaj tabelu u aplikaciji. Koliko puta svira bas bubanj u jednom krugu?
+          options:
+            - { text: Dva puta, right: true, why: 'U redu za bas su dve jedinice, na prvom i petom polju.' }
+            - { text: Osam puta, why: 'Toliko ima polja, ali svira samo tamo gde je 1.' }
+        roles: { ai: 'Predlaže oblik podataka.', human: 'Proverava da li taj oblik odgovara pravom ritmu.' }
+        word: { name: Model podataka, en: data model, meaning: 'dogovor o tome šta aplikacija pamti i u kom obliku.' }
+  - name: Prva verzija
+    steps:
+      - title: Mreža koja se klikće
+        text: Sada podaci dobijaju izgled. Zahtev je mali i ima jasan uslov kada je posao gotov.
+        prompt: 'Prikaži ritam kao mrežu dugmadi. Klik menja polje. Gotovo je kada svako polje radi i mišem i tastaturom, i na ekranu širine 360 px.'
+        work: [Čita pattern.ts, Pravi dugme za svako polje, Povezuje klik sa podacima, Proverava širinu 360 px]
+        result: Mreža radi. Izgled ne čuva ništa, već samo prikazuje podatke o ritmu.
+        code:
+          path: src/Grid.tsx
+          lines: |
+            + {pattern[sound].map((on, i) => (
+            +   <button
+            +     aria-pressed={on}
+            +     aria-label={`${sound} ${i + 1}`}
+            +     onClick={() => toggle(sound, i)}
+            +   />
+            + ))}
+        adds: [grid]
+        flow: [grid, pattern]
+        features: [grid]
+        check: { task: 'Klikni na nekoliko polja u aplikaciji. Svako treba da promeni boju, a ostala da ostanu ista.' }
+        roles: { ai: 'Piše izgled i povezuje klikove.', human: 'Zadaje merljiv uslov i stvarno klikće.' }
+        engineer: Uslov „gotovo je kada…“ najviše menja kvalitet rezultata. Bez njega AI sam odlučuje šta je dovoljno, a pristupačnost i mali ekrani se tada često preskoče.
+      - title: Prvi zvuk
+        text: Bubnjevi mogu da se naprave u samom pregledaču, bez snimljenih fajlova.
+        prompt: Dodaj zvuk za bas, doboš i činelu pomoću Web Audio API-ja, bez audio fajlova. Klik na polje treba odmah da se čuje.
+        work: [Pravi bas od niskog tona, Pravi doboš i činelu od šuma, Poziva zvuk na klik]
+        result: Zvuk je dodat. Audio se pokreće čim se stranica učita.
+        code:
+          path: src/sound.ts
+          lines: |
+            + const audio = new AudioContext();
+            +
+            + export function kick(time) {
+            +   const tone = audio.createOscillator();
+            +   tone.frequency.setValueAtTime(150, time);
+            +   tone.frequency.exponentialRampToValueAtTime(40, time + 0.15);
+            +   ...
+            + }
+        adds: [sound]
+        features: [sound]
+        bug: silent
+        check: { task: 'Klikni na polja u aplikaciji. Da li se nešto čuje?' }
+        issue:
+          symptom: Tišina. Pregledač ne dozvoljava zvuk dok korisnik prvi put ne klikne na stranicu.
+          prompt: 'Klikćem na polja, a nema zvuka. U konzoli piše da AudioContext nije smeo da se pokrene. Pronađi uzrok i popravi samo to.'
+          fix: Audio je krenuo pre prvog klika, pa ga je pregledač zaustavio. Sada se pokreće tek na klik.
+          code:
+            path: src/sound.ts
+            lines: |
+              - const audio = new AudioContext();
+              + let audio;
+              + export function unlock() {
+              +   audio ??= new AudioContext();
+              +   return audio.resume();
+              + }
+        roles: { ai: 'Zna kako se pravi zvuk, ali ga ne čuje.', human: 'Sluša i šalje tačan opis greške.' }
+        word: { name: Web Audio, meaning: 'deo pregledača koji pravi i obrađuje zvuk.' }
+        engineer: Dobra prijava greške ima šta si uradio, šta se desilo i tačnu poruku iz konzole. Dodatak „popravi samo to“ sprečava AI da usput prepravi i ono što radi.
+      - title: Sat koji ne kasni
+        text: Ritam treba da svira u krug. Ovo je najteži deo, jer uho čuje i sasvim mala kašnjenja.
+        prompt: Dodaj dugme Pusti. Polja treba da sviraju redom, u krug. Označi polje koje trenutno svira.
+        work: [Dodaje dugme Pusti, Pokreće tajmer za svako polje, Označava trenutno polje]
+        result: Ritam svira u krug. Za svako naredno polje koristim setTimeout.
+        code:
+          path: src/clock.ts
+          lines: |
+            + function next() {
+            +   playStep(step);
+            +   step = (step + 1) % STEPS;
+            +   setTimeout(next, 250);
+            + }
+        adds: [clock]
+        flow: [pattern, clock, sound]
+        features: [play, timing]
+        bug: drift
+        check: { task: 'Pusti ritam i gledaj stubiće ispod mreže. Oni pokazuju koliko svaki udar kasni.' }
+        issue:
+          symptom: Svaki udar malo zakasni, a kašnjenja se sabiraju. Ritam se vuče, što se i čuje. (U simulaciji je kašnjenje pojačano.)
+          prompt: 'Ritam kasni i kašnjenje raste. Nemoj da koristiš setTimeout za trenutak zvuka. Zakaži udare unapred po satu AudioContext-a.'
+          fix: setTimeout nije precizan. Sada tajmer samo gleda malo unapred, a tačan trenutak određuje audio sat.
+          code:
+            path: src/clock.ts
+            lines: |
+              - setTimeout(next, 250);
+              + while (nextTime < audio.currentTime + 0.12) {
+              +   playStep(step, nextTime);
+              +   nextTime += stepLength;
+              +   step = (step + 1) % STEPS;
+              + }
+              + setTimeout(schedule, 25);
+        roles: { ai: 'Bira prvo rešenje koje izgleda ispravno.', human: 'Meri rezultat i zna da traži preciznije rešenje.' }
+        word: { name: Zakazivanje unapred, en: lookahead scheduling, meaning: 'zvuk se zakaže malo pre nego što treba da se čuje.' }
+        engineer: AI često prvo ponudi najčešći obrazac iz primera, a ne onaj koji zadatak traži. Zato je merenje (stubići kašnjenja) važnije od utiska da kod izgleda dobro.
+  - name: Muzika
+    steps:
+      - title: Tempo
+        text: Osnova radi, pa su nove mogućnosti sada male i bezbedne izmene.
+        prompt: 'Dodaj klizač za tempo od 60 do 180 udaraca u minuti. Promena treba da važi od sledećeg polja, bez prekida ritma.'
+        work: [Računa trajanje polja iz tempa, Dodaje klizač, Primenjuje promenu na sledeće polje]
+        result: Dva polja čine jedan udarac, pa polje traje 60 / tempo / 2 sekunde.
+        code:
+          path: src/clock.ts
+          lines: |
+            - const stepLength = 0.25;
+            + const stepLength = () => 60 / bpm / 2;
+        features: [tempo]
+        check:
+          task: Pusti ritam i pomeri klizač. Koliko traje jedno polje pri tempu 120?
+          options:
+            - { text: '0,25 sekundi', right: true, why: '60 / 120 je pola sekunde po udarcu, a polje je polovina udarca.' }
+            - { text: '0,5 sekundi', why: 'Toliko traje ceo udarac, odnosno dva polja.' }
+        roles: { ai: 'Menja formulu i dodaje klizač.', human: 'Proverava računicu na jednom poznatom primeru.' }
+      - title: Melodija i brojevi nota
+        text: Bubnjevi nemaju visinu tona, a melodija ima. MIDI za svaki ton koristi običan broj.
+        prompt: Dodaj 5 redova za melodiju sa MIDI notama 60, 62, 64, 67 i 69. Pretvaranje note u frekvenciju stavi u posebnu funkciju.
+        work: [Proširuje podatke o ritmu, Piše funkciju noteToHz, Dodaje pet redova u mrežu]
+        result: Napisana je funkcija koja važi za svih 128 MIDI nota, a ne tabelu za ovih pet.
+        code:
+          path: src/notes.ts
+          lines: |
+            + // Note 69 is A4, 440 Hz. Twelve notes make an octave.
+            + export const noteToHz = (note) =>
+            +   440 * 2 ** ((note - 69) / 12);
+        features: [melody]
+        check:
+          task: 'Uključi nekoliko polja melodije i pusti. Nota 69 ima 440 Hz. Koliko ima nota 81?'
+          options:
+            - { text: 880 Hz, right: true, why: 'To je 12 nota više, odnosno jedna oktava, a oktava udvostručuje frekvenciju.' }
+            - { text: 452 Hz, why: 'Razlika od 12 nota nije razlika od 12 Hz.' }
+        roles: { ai: 'Zna formulu i piše funkciju.', human: 'Proverava je na vrednosti koju unapred zna.' }
+        word: { name: MIDI nota, en: MIDI note, meaning: 'broj od 0 do 127 za visinu tona. Srednje C je 60.' }
+      - title: AI unutar aplikacije
+        text: Do sada je AI pravio aplikaciju. Sada postaje i deo nje, jer korisnik opiše ritam, a model ga predloži.
+        prompt: 'Korisnik opiše ritam rečima, a model vraća JSON u obliku našeg tipa Pattern. API ključ sme da postoji samo na serveru.'
+        work: [Pravi putanju /api/pattern na serveru, Opisuje modelu traženi oblik, Povezuje polje za opis]
+        result: Dodato. Odgovor modela odmah upisujem u ritam.
+        code:
+          path: server/pattern.ts
+          lines: |
+            + const answer = await ai.create({
+            +   system: "Return a drum pattern as JSON.",
+            +   prompt: userText,
+            +   apiKey: process.env.AI_KEY,
+            + });
+            + return JSON.parse(answer);
+        adds: [server, model]
+        flow: [model, server, pattern]
+        features: [ai]
+        bug: nine
+        check: { task: 'U aplikaciji izaberi jedan opis ritma i pogledaj mrežu. Da li je sve na svom mestu?' }
+        issue:
+          symptom: Model je vratio 9 polja umesto 8, pa mreža ima višak. Model ne garantuje oblik ako ga niko ne proveri.
+          prompt: 'Model je vratio 9 polja. Traži odgovor po JSON šemi, a na serveru proveri dužinu i vrednosti pre slanja. Ako ne valja, vrati jasnu grešku i sačuvaj stari ritam.'
+          fix: Odgovor sada ima šemu, a server ga proverava. Loš odgovor više ne stiže do ritma.
+          code:
+            path: server/pattern.ts
+            lines: |
+              - return JSON.parse(answer);
+              + const row = z.array(z.boolean()).length(8);
+              + const shape = z.object({ kick: row, snare: row, hat: row });
+              + const result = shape.safeParse(JSON.parse(answer));
+              + if (!result.success) return error("Try another description.");
+              + return result.data;
+        roles: { ai: 'U aplikaciji predlaže ritam, a u projektu piše kod.', human: 'Postavlja pravilo da se odgovor modela uvek proverava.' }
+        word: { name: Strukturisan izlaz, en: structured output, meaning: 'odgovor modela u unapred zadatom obliku, na primer JSON po šemi.' }
+        engineer: 'Odgovor modela tretiraj kao unos nepoznatog korisnika: proveri oblik, granice i dužinu. Dodaj i ograničenje broja zahteva, vreme čekanja i zapis cene po zahtevu.'
+  - name: Povezivanje
+    steps:
+      - title: Izvoz u MIDI fajl
+        text: Korisnik želi da nastavi rad u drugom programu. Za to postoji stari, dobro opisan format.
+        prompt: 'Dodaj izvoz u standardni MIDI fajl, bez biblioteke. Bubnjevi idu na kanal 10. Napiši i test koji proverava prva četiri bajta.'
+        work: [Piše zaglavlje MThd, Pretvara polja u note, Dodaje dugme za preuzimanje, Piše test za zaglavlje]
+        result: Fajl se pravi u pregledaču i ne šalje se nigde.
+        code:
+          path: src/midi-file.ts
+          lines: |
+            + const header = [
+            +   ...text("MThd"), 0, 0, 0, 6,
+            +   0, 0,       // format 0: one track
+            +   0, 1,       // number of tracks
+            +   0x01, 0xe0, // 480 ticks per beat
+            + ];
+        adds: [file]
+        flow: [pattern, file]
+        features: [export]
+        check: { task: 'Pogledaj prve bajtove fajla u aplikaciji. 4D 54 68 64 su slova MThd, po kojima programi prepoznaju MIDI.' }
+        roles: { ai: 'Pamti detalje formata i piše bajtove.', human: 'Otvara fajl u pravom programu, jer test ne vidi sve.' }
+      - title: Sviranje na dirkama
+        text: Prava klavijatura ne šalje zvuk, već kratke poruke. Isti kod može da ih primi i sa ekrana i sa uređaja.
+        prompt: 'Dodaj male dirke na ekranu. Neka šalju iste MIDI poruke kao prava klavijatura, da kasnije oba izvora koriste istu funkciju.'
+        work: [Pravi funkciju onMidiMessage, Dodaje dirke na ekran, Prikazuje poslednju poruku]
+        result: Dirke i uređaj koriste istu funkciju. Uređaj se povezuje preko Web MIDI API-ja, koji nemaju svi pregledači.
+        code:
+          path: src/keyboard.ts
+          lines: |
+            + export function onMidiMessage([status, note, velocity]) {
+            +   const pressed = status === 144 && velocity > 0;
+            +   if (pressed) playNote(noteToHz(note));
+            + }
+        adds: [keys]
+        flow: [keys, sound]
+        features: [keys]
+        check:
+          task: 'Pritisni dirku i pogledaj poruku. Šta znači srednji broj u poruci 144, 60, 100?'
+          options:
+            - { text: 'Koja nota', right: true, why: '144 znači pritisak dirke, 60 je nota, a 100 je jačina.' }
+            - { text: 'Koliko je jako', why: 'Jačina je treći broj.' }
+        roles: { ai: 'Piše prijem poruka.', human: 'Traži jedno rešenje za oba izvora, pa je koda manje.' }
+        engineer: Podršku za Web MIDI proveri pre nego što je obećaš korisnicima. Kada je nema, dirke na ekranu ostaju jedini način, pa aplikacija i dalje radi.
+  - name: Provera i objava
+    steps:
+      - title: Testovi koji stvarno proveravaju
+        text: Pre objave želiš da znaš da kasnija izmena ništa neće pokvariti. AI brzo piše testove, ali ne sme da se veruje samo zelenoj boji.
+        prompt: Napiši testove za trajanje polja, frekvenciju note, proveru odgovora modela i MIDI zaglavlje.
+        work: [Čita sve funkcije, Piše četiri testa, Pokreće testove]
+        result: Sva četiri testa prolaze.
+        code:
+          path: tests/clock.test.ts
+          lines: |
+            + test("step length", () => {
+            +   expect(stepLength(120)).toBeDefined();
+            + });
+        tests:
+          - { name: Trajanje polja, ok: true }
+          - { name: Frekvencija note, ok: true }
+          - { name: Provera odgovora modela, ok: true }
+          - { name: MIDI zaglavlje, ok: true }
+        check: { task: 'Namerno pokvari formulu za tempo i pokreni testove ponovo. Dobar test mora da padne.' }
+        issue:
+          symptom: Formula je pokvarena, a test i dalje prolazi. Proverava samo da rezultat postoji, a ne da je tačan.
+          prompt: 'Test za tempo prolazi i kada je formula pogrešna. Proveri tačne vrednosti za 60, 120 i 180, pa pokaži da test pada sa pokvarenom formulom.'
+          fix: Test sada poredi tačne vrednosti. Sa pokvarenom formulom pada, kao što i treba.
+          code:
+            path: tests/clock.test.ts
+            lines: |
+              - expect(stepLength(120)).toBeDefined();
+              + expect(stepLength(60)).toBe(0.5);
+              + expect(stepLength(120)).toBe(0.25);
+              + expect(stepLength(180)).toBeCloseTo(0.1667);
+          tests:
+            - { name: Trajanje polja (formula je namerno pokvarena), ok: false }
+            - { name: Frekvencija note, ok: true }
+            - { name: Provera odgovora modela, ok: true }
+            - { name: MIDI zaglavlje, ok: true }
+        roles: { ai: 'Brzo piše mnogo testova.', human: 'Kvari kod namerno, da proveri i same testove.' }
+        word: { name: Mutaciono testiranje, en: mutation testing, meaning: 'kod se namerno pokvari da bi se videlo da li testovi to primete.' }
+      - title: Strog pregled pre objave
+        text: AI koji je pisao kod lako previdi svoje greške. Zato pregled tražiš u novom razgovoru, bez ranije istorije.
+        prompt: 'Pregledaj ceo projekat kao strog kolega. Navedi samo probleme koji mogu da naškode korisniku ili da nas koštaju, sa fajlom i primerom.'
+        work: [Otvara nov razgovor, Čita ceo kod, Traži rizike, Ređa nalaze]
+        result: 'Tri nalaza: putanja /api/pattern nema ograničenje broja zahteva, naslov stranice je predugačak, a jedna funkcija ima nejasno ime.'
+        check:
+          task: Šta od toga mora da se reši pre objave?
+          options:
+            - { text: Ograničenje broja zahteva, right: true, why: 'Bez njega bilo ko može da troši tvoj novac slanjem zahteva AI modelu.' }
+            - { text: Naslov stranice, why: 'Može da sačeka, jer nikome ne šteti.' }
+            - { text: Ime funkcije, why: 'Korisno, ali ne sprečava objavu.' }
+        roles: { ai: 'Čita sve i nalazi sumnjiva mesta.', human: 'Procenjuje šta je važno, a šta nije.' }
+        engineer: Isti model u istom razgovoru teži da brani svoja ranija rešenja. Nov razgovor, jasan kriterijum i zahtev za primerom daju manje nalaza, ali korisnijih.
+      - title: Objava
+        text: Poslednji zadatak je da svaka naredna izmena prođe istu proveru, bez ručnog kopiranja.
+        prompt: 'Prvo dodaj ograničenje broja zahteva iz pregleda. Zatim napravi automatsku objavu posle svakog slanja koda. Ako testovi ne prođu, objava mora da stane. Tajne ne upisuj u fajlove.'
+        work: [Ograničava broj zahteva po korisniku, Dodaje pokretanje testova, Dodaje objavu na server, Čita ključ iz tajni projekta]
+        result: Objava kreće sama. Ključ za AI model je u tajnama servera, a ne u kodu.
+        code:
+          path: .github/workflows/deploy.yml
+          lines: |
+            + steps:
+            +   - run: npm ci
+            +   - run: npm test
+            +   - run: npm run build
+            +   - run: npm run deploy
+            +     env:
+            +       DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        tests:
+          - { name: Instalacija, ok: true }
+          - { name: Testovi, ok: true }
+          - { name: Pravljenje verzije, ok: true }
+          - { name: Objava, ok: true }
+        check: { task: 'Isprobaj gotovu aplikaciju još jednom kao korisnik: ritam, melodija, opis za AI i dirke.' }
+        roles: { ai: 'Piše korake za objavu.', human: 'Upisuje tajne i odobrava prvu objavu.' }

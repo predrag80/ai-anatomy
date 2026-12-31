@@ -7,9 +7,10 @@ The site content is in Serbian, with English terms alongside. Code, file names a
 ## What it contains
 
 - **Layer map** with the path of one user query through the whole system
+- **Journey** (`/journey/`): one question travels through the whole AI, floor by floor, in an animated building. The reader clicks to make each step happen
 - **Key terms:** the six most important terms of each layer, with a practice mode
 - **Step-by-step walkthroughs:** one idea per screen, with an animation the reader controls (Infrastructure so far)
-- **Projects** (`/projects/`): the reader adds an example, such as a SaaS with an AI assistant, and builds it step by step
+- **Projects** (`/projects/`): simulated development of real-world examples, from the first prompt to release. The reader asks, the AI works, the reader checks and sends problems back
 - **Layer guides:** every topic in brief, a real-world example, interview prep, a quiz and a project
 - **Lessons** at three depths: basic, technical and architectural
 - **Interactive exercises** in layers 1–8 and in the lessons
@@ -44,8 +45,12 @@ npm run build    # checks types and content, then builds into dist/
 | Layer guides | `src/content/guides/<layer>.yaml` |
 | Lessons | `src/content/lessons/<layer>/<lesson>.mdx` |
 | Exercises | `src/components/LayerExercise.tsx`, `FoundationsExercises.tsx` |
+| Journey: world, engine, stations and questions (GSAP) | `src/journey/` |
 | Walkthroughs and the SaaS project | `src/components/walkthrough/` |
 | Interactive details and other projects | `src/components/visual/` |
+| Simulated projects (data) | `src/content/projects/*.yaml` |
+| Format of a simulated project | `src/data/project-schema.ts` |
+| Project simulator and preview apps | `src/components/simulator/` |
 | List of projects | `src/data/projects.ts` |
 | Glossary terms | `src/data/glossary.json` |
 | Layers, their topics and key terms | `src/data/layers.json` |

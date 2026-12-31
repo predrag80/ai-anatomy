@@ -1,0 +1,19 @@
+---
+import { floors } from '../journey/world';
+---
+{/* The building from the journey, small: Spark rides through its floors. */}
+<a href="/journey/" class="tower" aria-label="Kreni na putovanje kroz AI">
+  {floors.map((f) => <span style={`background:${f.color}`} class={f.id === 'infrastructure' ? 'dark' : ''}>{f.name}</span>)}
+  <i aria-hidden="true"></i>
+  <svg class="rider" viewBox="-36 -72 72 108" aria-hidden="true"><path d="M-4 -26C-14 -46 2 -52 -2 -68C18 -56 20 -42 12 -26z" fill="#ff8a1f"/><circle r="29" fill="#ffd94a" stroke="#17203f" stroke-width="4"/><circle cx="-10" cy="-3" r="5" fill="#17203f"/><circle cx="10" cy="-3" r="5" fill="#17203f"/><path d="M-8 9Q0 18 8 9" fill="none" stroke="#17203f" stroke-width="3.5" stroke-linecap="round"/></svg>
+</a>
+<style>
+  .tower { position: relative; display: grid; border: 5px solid #17203f; border-radius: 1.2rem 1.2rem .4rem .4rem; overflow: hidden; text-decoration: none; max-width: 27rem; margin-inline: auto; width: 100%; }
+  .tower span { padding: .62rem 1rem .62rem 5.6rem; font-size: 1.25rem; font-weight: 800; color: #17203f; border-top: 4px solid #17203f; }
+  .tower span:first-child { border-top: 0; }
+  .tower .dark { color: #fff; }
+  .tower i { position: absolute; left: 2.3rem; top: 1rem; bottom: 1rem; width: 1.6rem; border: 4px solid #17203f; border-radius: 1rem; background: #ffffff80; }
+  .rider { position: absolute; left: 1.5rem; width: 3.2rem; top: 0; animation: ride 9s ease-in-out infinite; }
+  @keyframes ride { 0%, 6% { top: 0; } 50%, 56% { top: calc(100% - 5rem); } 100% { top: 0; } }
+  @media (prefers-reduced-motion: reduce) { .rider { animation: none; top: 40%; } }
+</style>

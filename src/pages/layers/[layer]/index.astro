@@ -7,7 +7,7 @@ import KeyTerms from '../../../components/KeyTerms';
 import LearnedToggle from '../../../components/LearnedToggle';
 import InfrastructureScene from '../../../components/visual/InfrastructureScenes';
 import InfrastructureWalk from '../../../components/walkthrough/InfrastructureWalk';
-import { projects } from '../../../data/projects';
+import { allProjects } from '../../../data/projects';
 import LayerExercise, { hasExercise } from '../../../components/LayerExercise';
 
 export async function getStaticPaths() {
@@ -31,6 +31,7 @@ const visual = layer.id === 'infrastructure';
 if (visual && v.topics.some((t) => !t.caption)) throw new Error(`Every topic in the ${layer.id} guide needs a caption.`);
 const exercise = !visual && hasExercise(layer.id);
 const keyTerms = (await getEntries(d.keyTerms)).map(({ id, data }) => ({ id, sr: data.sr, en: data.en, definition: data.definition }));
+const projects = visual ? await allProjects() : [];
 const sections = visual ? [
   { id: 'walk', text: 'Korak po korak' },
   { id: 'terms', text: 'Najvažniji termini' },

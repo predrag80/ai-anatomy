@@ -9,11 +9,12 @@ interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const pathname = Astro.url.pathname;
 const menu = [
-  { href: '/', text: 'Mapa' },
+  { href: '/journey/', text: 'Putovanje' },
+  { href: '/#layers', text: 'Slojevi' },
   { href: '/projects/', text: 'Projekti' },
   { href: '/glossary/', text: 'Rečnik' },
 ];
-const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+const isCurrent = (href: string) => pathname.startsWith(href.startsWith('/#') ? '/layers/' : href);
 ---
 <!doctype html>
 <html lang="sr-Latn">
@@ -28,7 +29,7 @@ const isCurrent = (href: string) => (href === '/' ? pathname === '/' : pathname.
     <a href="#content" class="sr-only focus:not-sr-only">Pređi na sadržaj</a>
     <header class="page-width flex flex-wrap items-baseline justify-between gap-x-6 py-4">
       <a href="/" class="text-xl font-extrabold text-ink no-underline">Anatomija AI</a>
-      <nav aria-label="Glavni meni" class="flex gap-5">
+      <nav aria-label="Glavni meni" class="flex gap-4 sm:gap-6">
         {menu.map((m) => (
           <a href={m.href} aria-current={isCurrent(m.href) ? 'page' : undefined}
             class="py-2 text-ink no-underline hover:underline aria-[current=page]:font-bold aria-[current=page]:underline">{m.text}</a>

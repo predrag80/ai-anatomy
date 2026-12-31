@@ -1,23 +1,38 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LayerMap from '../components/LayerMap';
+import HomeTower from '../components/HomeTower.astro';
+import { floors } from '../journey/world';
 
-const layers = (await getCollection('layers')).filter((s) => s.data.number > 0)
-  .map(({ id, data: { number, name, color, bodyPart } }) => ({ id, number, name, color, bodyPart }));
+const color = Object.fromEntries(floors.map((f) => [f.id, f.color]));
+const layers = (await getCollection('layers')).sort((a, b) => a.data.number - b.data.number).filter((l) => l.data.number > 0);
 ---
-<BaseLayout title="Anatomija AI" description="Interaktivna referenca za učenje osnova veštačke inteligencije kroz osam slojeva.">
-  <div class="page-width grid gap-x-10 gap-y-8 pt-6 lg:grid-cols-[21rem_minmax(0,1fr)] lg:pt-12">
-    <div class="lg:sticky lg:top-12 lg:self-start">
-      <h1 class="text-5xl md:text-6xl">Od čega se sastoji AI</h1>
-      <p class="mt-5 text-xl">Osam slojeva, složenih kao providne folije u anatomskom atlasu. Najdublje su osnove, a na površini bezbednost koja obuhvata celinu.</p>
-      <p class="mt-4">Uči odozdo: svaki sloj koristi pojmove iz prethodnog.</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/layers/foundations" class="btn">Počni od sloja 1</a>
-        <a href="/projects/" class="btn quiet">Napravi projekat</a>
-      </div>
-      <p class="mt-6 text-base text-muted">Ne programiraš još? Kreni od <a href="/layers/preparation">pripreme</a>. Poređenja sa telom su samo pomoć za pamćenje.</p>
+<BaseLayout title="Anatomija AI" description="Nauči kako radi veštačka inteligencija kroz animacije: putovanje, slojevi i projekti.">
+  <div class="page-width grid items-center gap-x-14 gap-y-9 pt-6 md:grid-cols-2 lg:pt-14">
+    <div>
+      <h1 class="text-5xl md:text-7xl">Kako radi AI?</h1>
+      <p class="mt-4 max-w-md text-2xl leading-snug">Prati jedno pitanje na putu kroz AI, od sprata do sprata. Klikći i gledaj šta se dešava.</p>
+      <a href="/journey/" class="mt-7 inline-block rounded-full border-3 border-[#17203f] bg-[#ffd94a] px-8 py-3.5 text-2xl font-extrabold text-[#17203f] no-underline shadow-[0_5px_0_#17203f] active:translate-y-1 active:shadow-none">Kreni na putovanje</a>
     </div>
-    <LayerMap client:load layers={layers} />
+    <HomeTower />
+  </div>
+
+  <div id="sections" class="page-width scroll-mt-4 pt-16 lg:pt-24">
+    <h2 class="text-4xl md:text-5xl">Sekcije za učenje</h2>
+    <h3 id="layers" class="mt-8 scroll-mt-4 text-2xl">Slojevi: po jedan detaljnije</h3>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {layers.map((l) => (
+        <li>
+          <a href={`/layers/${l.id}/`} class:list={['flex h-full min-h-32 flex-col justify-between gap-3 rounded-2xl border-4 border-[#17203f] p-4 no-underline transition-transform hover:-translate-y-1', l.id === 'infrastructure' ? 'text-white' : 'text-[#17203f]']} style={`background:${color[l.id]}`}>
+            <span class="text-2xl leading-tight font-extrabold">{l.data.number}. {l.data.name}</span>
+            <span class="leading-snug">{l.data.question}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      <a href="/projects/" class="rounded-2xl border-4 border-[#17203f] bg-[#ffd94a] p-6 text-[#17203f] no-underline transition-transform hover:-translate-y-1"><span class="block text-3xl font-extrabold">Projekti</span><span class="mt-2 block text-xl leading-snug">Gledaj kako nastaje prava aplikacija uz pomoć AI-ja, na primer muzički sekvencer.</span></a>
+      <a href="/glossary/" class="rounded-2xl border-4 border-[#17203f] bg-white p-6 text-[#17203f] no-underline transition-transform hover:-translate-y-1"><span class="block text-3xl font-extrabold">Rečnik</span><span class="mt-2 block text-xl leading-snug">Naiđeš na nepoznatu reč? Ovde je objašnjena u jednoj rečenici.</span></a>
+    </div>
   </div>
 </BaseLayout>

@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { projectSchema } from './data/project-schema';
 
 const layers = defineCollection({
   loader: file('src/data/layers.json'),
@@ -81,4 +82,6 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { layers, terms, guides, lessons };
+const projects = defineCollection({ loader: glob({ pattern: '*.yaml', base: './src/content/projects' }), schema: projectSchema });
+
+export const collections = { layers, terms, guides, lessons, projects };

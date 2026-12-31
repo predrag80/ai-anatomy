@@ -1,3 +1,5 @@
+import { getCollection } from 'astro:content';
+
 export interface Project {
   id: string;
   title: string;
@@ -10,8 +12,21 @@ export interface Project {
   progress: 'number' | 'done-list';
 }
 
-/** Projects the reader can add on /projects/. */
-export const projects: Project[] = [
+/** Projects described as data in src/content/projects/ and played by ProjectSimulator. */
+export async function simulatedProjects(): Promise<Project[]> {
+  const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map(({ id, data: { title, summary, learn, color, phases } }) => ({ id, title, summary, learn, color, steps: phases.flatMap((p) => p.steps).length, storageKey: simulatorKey(id), progress: 'number' }));
+}
+export const simulatorKey = (id: string) => `ai-anatomy:sim:${id}`;
+
+/** Every project the reader can add on /projects/. */
+export async function allProjects(): Promise<Project[]> {
+  const [first, ...rest] = builtInProjects;
+  return [first, ...(await simulatedProjects()), ...rest];
+}
+
+/** Projects with their own component. */
+export const builtInProjects: Project[] = [
   {
     id: 'saas-support', title: 'Napravi SaaS sa AI pomoćnikom', color: '#1f5792', steps: 16, storageKey: 'ai-anatomy:walk:saas-support', progress: 'number',
     summary: 'Proizvod koji kupcima malih prodavnica odgovara na pitanja iz dokumenata firme.',

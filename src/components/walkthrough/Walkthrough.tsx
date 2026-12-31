@@ -14,6 +14,27 @@ export interface Step {
 }
 export interface Chapter { name: string; steps: Step[] }
 
+/** Progress through the chapters. Each segment jumps to the first step of its chapter. */
+export function ChapterBar({ chapters, at, color, partWord, onSelect }: { chapters: { name: string; steps: number }[]; at: number; color: string; partWord: string; onSelect: (step: number) => void }) {
+  let first = 0;
+  return (
+    <nav aria-label="Delovi" className="flex gap-1 p-4 pb-0 sm:px-6">
+      {chapters.map((c, i) => {
+        const start = first;
+        first += c.steps;
+        const done = Math.max(0, Math.min(1, (at - start + 1) / c.steps));
+        const current = at >= start && at < start + c.steps;
+        return (
+          <button key={c.name} onClick={() => onSelect(start)} aria-label={`${partWord} ${i + 1}: ${c.name}`} aria-current={current ? 'step' : undefined} className="min-w-0 flex-1 pt-2 pb-3 text-left">
+            <span className="block h-2 bg-rule"><span className="block h-full transition-all duration-300" style={{ width: `${done * 100}%`, background: color }} /></span>
+            <span className={`mt-1 hidden text-base leading-tight sm:block ${current ? 'font-bold' : 'text-muted'}`}>{c.name}</span>
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
 /** One idea per screen: title, visual, short explanation, next. Progress is kept in this browser. */
 export default function Walkthrough({ chapters, storageKey, color, finish, partWord = 'Deo' }: { chapters: Chapter[]; storageKey: string; color: string; finish: ReactNode; partWord?: string }) {
   const steps = chapters.flatMap((c, ci) => c.steps.map((s, si) => ({ ...s, ci, si })));
@@ -43,23 +64,9 @@ export default function Walkthrough({ chapters, storageKey, color, finish, partW
   const nextChapter = s && steps[at + 1] && steps[at + 1].ci !== s.ci ? chapters[s.ci + 1].name : null;
   const built = steps.slice(0, at).flatMap((x) => x.adds ?? []);
   const isProject = steps.some((x) => x.adds);
-  let first = 0;
   return (
     <div ref={top} className="scroll-mt-2 border-2 border-ink bg-paper">
-      <nav aria-label="Delovi" className="flex gap-1 p-4 pb-0 sm:px-6">
-        {chapters.map((c, i) => {
-          const start = first;
-          first += c.steps.length;
-          const done = Math.max(0, Math.min(1, (at - start + (at < total ? 1 : 0)) / c.steps.length));
-          const current = s?.ci === i;
-          return (
-            <button key={c.name} onClick={() => go(start)} aria-label={`${partWord} ${i + 1}: ${c.name}`} aria-current={current ? 'step' : undefined} className="min-w-0 flex-1 pt-2 pb-3 text-left">
-              <span className="block h-2 bg-rule"><span className="block h-full transition-all duration-300" style={{ width: `${done * 100}%`, background: color }} /></span>
-              <span className={`mt-1 hidden text-base leading-tight sm:block ${current ? 'font-bold' : 'text-muted'}`}>{c.name}</span>
-            </button>
-          );
-        })}
-      </nav>
+      <ChapterBar chapters={chapters.map((c) => ({ name: c.name, steps: c.steps.length }))} at={at} color={color} partWord={partWord} onSelect={go} />
       {isProject && (
         <div className="mx-4 mb-4 border-y border-rule py-2.5 sm:mx-6">
           <p className="text-base font-bold">{built.length ? 'Do sada u projektu' : 'Projekat je otvoren i još je prazan.'}</p>

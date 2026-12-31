@@ -1,5 +1,17 @@
 # Plan
 
+## How we teach
+
+Animation and interaction first, theory later. The journey sets the style for everything that follows.
+
+- One building stands for the whole AI, and every floor is a layer. The same colours are used on the home page.
+- Spark carries the reader's question from floor to floor, so the reader sees how the layers connect.
+- Every step has one or two short sentences, one thing to click and an animation that shows the essence of the process.
+- Wrong clicks are allowed and get a friendly answer.
+- No programming language on screen, except where it has a real role. Code in lessons is closed by default.
+
+To add or change a step, edit `src/journey/stations.ts`. A station is an async script: say something, wait for a click, animate, go on. `world.ts` holds the building and `questions.ts` the three questions.
+
 ## Structure of a layer
 
 Step-by-step walkthrough → key terms → projects → quiz → details → interview prep
@@ -18,8 +30,19 @@ The Infrastructure layer is the pilot for this layout. The other layers still us
 
 ## Adding a project
 
-1. Create its component. With `Walkthrough.tsx`, set `adds` on each step to name the part it adds to the product.
-2. Add it to `src/data/projects.ts` with the exact number of steps, and render it in `src/pages/projects/[project].astro`.
+A project is data, not code. `ProjectSimulator` draws it.
+
+1. Copy `src/content/projects/midi-sequencer.yaml` and describe the parts, phases and steps. The build checks it against `src/data/project-schema.ts`.
+2. Every step has the same shape: the engineer's prompt, what the AI does, the change in code, the engineer's check and, where it teaches something, a problem sent back to the AI.
+3. `preview.kind` picks the running app beside the conversation. Add a new kind in `src/components/simulator/previews.ts`.
+
+## Live AI, later
+
+The same format is what the model will return, so the site never runs code written by the model.
+
+1. A small server keeps the API key, limits requests and validates every answer against the schema.
+2. The model first proposes a plan. After the reader approves it, steps arrive one by one.
+3. Follow-up questions and changes, then an evaluation on about 20 different requests before release.
 
 ## Adding a lesson
 
@@ -43,11 +66,16 @@ Regulations and rankings change. In `src/content/guides/security.yaml`, check th
 - [x] Guides for all nine layers: topics, example, interview prep, quiz and project
 - [x] An interactive exercise in layers 1–8
 - [x] All 7 lessons of the Foundations layer
+- [x] Animated journey through all layers, and a new home page
+- [ ] Layers in the style of the journey, one floor at a time
 - [x] Key terms in every layer
 - [x] Step-by-step walkthrough for Infrastructure
 - [x] Projects section with the SaaS project
 - [ ] Step-by-step walkthroughs for the other layers
-- [ ] More projects
+- [x] Shared project format and simulator, with the MIDI app as the first example
+- [ ] Event-driven orders project
+- [ ] SaaS project moved to the shared format, with AI at the centre of every step
+- [ ] Live AI that builds a project from the reader's request
 - [ ] Python exercises in the browser (Pyodide)
 - [ ] Detailed lessons for layers 2–8, in order
 - [ ] Site-wide search (Pagefind) once there are more lessons
