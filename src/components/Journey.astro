@@ -2,11 +2,11 @@
 import '../journey/journey.css';
 
 /** Without a story, the tour is the journey through the whole building. */
-interface Props { story?: string; title?: string }
-const { story, title = 'Kako radi AI?' } = Astro.props;
+interface Props { story?: string; title?: string; exit?: string }
+const { story, title = 'Kako radi AI?', exit = '/' } = Astro.props;
 ---
 <div class="journey" data-journey data-story={story}>
-  <header class="j-top"><a href="/">Izađi</a><div class="j-track"><span data-bar></span></div></header>
+  <header class="j-top"><a href={exit}>Izađi</a><div class="j-track"><span data-bar></span></div></header>
   <div class="j-stage">
     <svg data-world role="group" aria-label="Animacija"></svg>
     <nav class="j-lift" data-lift aria-label="Delovi"></nav>
@@ -23,10 +23,12 @@ const { story, title = 'Kako radi AI?' } = Astro.props;
   import { questions } from '../journey/questions';
   import { stations } from '../journey/stations';
   import { stories } from '../journey/stories';
+  import { systemStories } from '../journey/system';
   import { building } from '../journey/world';
   document.querySelectorAll<HTMLElement>('[data-journey]').forEach((root) => {
     const start = () => {
-      const story = stories.find((x) => x.id === root.dataset.story);
+      const id = root.dataset.story;
+      const story = stories.find((x) => x.id === id) ?? systemStories.find((x) => `system-${x.id}` === id);
       if (story) startTour(root, story.world, story.stations);
       else startTour(root, building, stations, questions);
     };

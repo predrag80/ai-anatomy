@@ -1,23 +1,10 @@
 ---
-import '@fontsource/alegreya-sans/400.css';
-import '@fontsource/alegreya-sans/700.css';
-import '@fontsource/alegreya-sans/800.css';
-import '../../styles/global.css';
 import Journey from '../../components/Journey.astro';
 import { stories } from '../../journey/stories';
+import TourLayout from '../../layouts/TourLayout.astro';
 
 export const getStaticPaths = () => stories.map((x) => ({ params: { story: x.id }, props: { title: x.title } }));
 const { story } = Astro.params;
 const { title } = Astro.props;
 ---
-<!doctype html>
-<html lang="sr-Latn">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | Anatomija AI</title>
-    <meta name="description" content={`Animirana priča: ${title}`} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body><main><Journey story={story} title={title} /></main></body>
-</html>
+<TourLayout title={title} description={`Animirana priča: ${title}`}><Journey story={story} title={title} /></TourLayout>

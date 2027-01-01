@@ -1,0 +1,10 @@
+---
+import Journey from '../../components/Journey.astro';
+import { systemStories } from '../../journey/system';
+import TourLayout from '../../layouts/TourLayout.astro';
+
+export const getStaticPaths = () => systemStories.map((x) => ({ params: { part: x.id }, props: { title: x.title } }));
+const { part } = Astro.params;
+const { title } = Astro.props;
+---
+<TourLayout title={title} description={`Sistem dizajn kroz animaciju: ${title}`}><Journey story={`system-${part}`} title={title} exit="/system-design/" /></TourLayout>

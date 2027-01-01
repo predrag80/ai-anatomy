@@ -32,7 +32,8 @@ const layers = (await getCollection('layers')).sort((a, b) => a.data.number - b.
         </li>
       ))}
     </ul>
-    <div class="mt-10 grid gap-4 md:grid-cols-2">
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <a href="/system-design/" class="rounded-2xl border-4 border-[#17203f] bg-[#3fd6b0] p-6 text-[#17203f] no-underline transition-transform hover:-translate-y-1"><span class="block text-3xl font-extrabold">Sistem dizajn</span><span class="mt-2 block text-xl leading-snug">Kako se delovi spajaju u sistem koji izdrži prave korisnike. Tri animirane priče.</span></a>
       <a href="/projects/" class="rounded-2xl border-4 border-[#17203f] bg-[#ffd94a] p-6 text-[#17203f] no-underline transition-transform hover:-translate-y-1"><span class="block text-3xl font-extrabold">Projekti</span><span class="mt-2 block text-xl leading-snug">Gledaj kako nastaje prava aplikacija uz pomoć AI-ja, na primer muzički sekvencer.</span></a>
       <a href="/glossary/" class="rounded-2xl border-4 border-[#17203f] bg-white p-6 text-[#17203f] no-underline transition-transform hover:-translate-y-1"><span class="block text-3xl font-extrabold">Rečnik</span><span class="mt-2 block text-xl leading-snug">Naiđeš na nepoznatu reč? Ovde je objašnjena u jednoj rečenici.</span></a>
     </div>

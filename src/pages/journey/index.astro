@@ -1,18 +1,5 @@
 ---
-import '@fontsource/alegreya-sans/400.css';
-import '@fontsource/alegreya-sans/700.css';
-import '@fontsource/alegreya-sans/800.css';
-import '../../styles/global.css';
 import Journey from '../../components/Journey.astro';
+import TourLayout from '../../layouts/TourLayout.astro';
 ---
-<!doctype html>
-<html lang="sr-Latn">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kako radi AI? | Anatomija AI</title>
-    <meta name="description" content="Interaktivno putovanje jednog pitanja kroz sve slojeve veštačke inteligencije." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body><main><Journey /></main></body>
-</html>
+<TourLayout title="Kako radi AI?" description="Interaktivno putovanje jednog pitanja kroz sve slojeve veštačke inteligencije."><Journey /></TourLayout>

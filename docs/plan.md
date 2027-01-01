@@ -10,6 +10,7 @@ Animation and interaction first, theory later. The journey sets the style for ev
 - Wrong clicks are allowed and get a friendly answer.
 - No programming language on screen, except where it has a real role. Code in lessons is closed by default.
 - Every step ends with "Ko šta radi" (who does what: people, Python, the model, the GPU) and three or four terms.
+- System design is a separate section at `/system-design/`. Its three stories live in `src/journey/system/` and use the same rooms and engine.
 - Layer stories live in `src/journey/stories/`, one file per layer, at `/stories/<layer>/`. A story is a row of rooms on one floor.
 
 To add or change a step of the journey, edit `src/journey/stations.ts` and `info.ts`. A station is an async script: say something, wait for a click, animate, go on. `world.ts` holds the building and `questions.ts` the three questions.
@@ -70,6 +71,8 @@ Regulations and rankings change. In `src/content/guides/security.yaml`, check th
 - [x] All 7 lessons of the Foundations layer
 - [x] Animated journey through all layers, and a new home page
 - [x] Animated stories for all eight layers
+- [x] System design section with three animated stories
+- [ ] System design practice: pick the parts yourself and see speed, cost and risk change
 - [x] Key terms in every layer
 - [x] Step-by-step walkthrough for Infrastructure
 - [x] Projects section with the SaaS project

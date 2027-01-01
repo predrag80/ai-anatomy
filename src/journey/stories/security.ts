@@ -211,7 +211,7 @@ const stations: Station[] = [
       s.confetti(150, 170);
       s.say('Bravo! Prošli smo svih osam slojeva. Hvala na društvu, bilo mi je zadovoljstvo da te vodim.');
       s.finish();
-      s.link('Ispočetka', '/journey/', true);
+      s.link('Dalje: sistem dizajn', '/system-design/', true);
       s.link('Projekti', '/projects/');
     } },
 ];

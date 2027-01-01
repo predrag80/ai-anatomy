@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { INK, robot } from '../../journey/drawings';
+import { engine, pot } from '../../journey/system/drawings';
+import { systemStories } from '../../journey/system';
+
+const at = (x: number, y: number, scale: number, g: string) => `<g transform="translate(${x} ${y}) scale(${scale})">${g}</g>`;
+const stairs = [0, 1, 2, 3].map((i) => `<rect x="${70 + i * 42}" y="${104 - i * 22}" width="42" height="${36 + i * 22}" fill="${['#fff', '#ffd94a', '#6fd0ff', '#ff92c6'][i]}" stroke="${INK}" stroke-width="5"/>`).join('');
+const parts = [
+  { color: '#ffc542', text: 'Odakle stižu podaci, kako model uči i kako nastaje odgovor.', art: at(52, 78, 0.62, pot('#8fe6b4', '')) + at(150, 78, 0.62, pot('#6fd0ff', '')) + at(248, 78, 0.62, pot('#ff92c6', '')) + `<path d="M94 78H108M192 78H206" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` },
+  { color: '#6fd0ff', text: 'Šta sve mora da postoji oko modela da bi bio koristan i bezbedan.', art: at(108, 84, 0.95, engine('#ffd94a', 'model')) + at(232, 84, 0.72, robot) },
+  { color: '#3fd6b0', text: 'Kako da izabereš najjednostavnije rešenje koje radi posao.', art: stairs + at(40, 104, 0.6, robot) },
+];
+const questions = [['Koliko brzo?', '#ffd94a'], ['Koliko košta?', '#8fe6b4'], ['Šta ako stane?', '#6fd0ff'], ['Ko sme da vidi?', '#ffb27a']];
+const books = [
+  ['LLM Engineer’s Handbook', 'Paul Iusztin i Maxime Labonne', 'ceo put modela, od podataka do produkcije', 'https://www.packtpub.com/en-us/product/llm-engineers-handbook-9781836200062'],
+  ['30 Agents Every AI Engineer Must Build', 'Imran Ahmad', 'pregled vrsta agenata sa primerima', 'https://www.packtpub.com/en-us/product/30-agents-every-ai-engineer-must-build-9781806109005'],
+  ['Harness Patterns for Agentic AI', 'Ken Huang i Grace Huang', 'obrasci za program oko modela', 'https://www.packtpub.com/en-us/product/harness-patterns-for-agentic-ai-with-claude-code-and-hermes-agent-9781808822100'],
+];
+---
+<BaseLayout title="Sistem dizajn" description="Kako se delovi AI sistema spajaju u celinu, kroz tri animirane priče.">
+  <div class="page-width pt-6 lg:pt-14">
+    <h1 class="text-5xl md:text-7xl">Sistem dizajn</h1>
+    <p class="mt-4 max-w-xl text-2xl leading-snug">AI model je samo jedan deo. Ovde učiš kako se delovi spajaju u sistem koji stvarno radi.</p>
+    <ol class="mt-9 grid gap-4 md:grid-cols-3">
+      {systemStories.map((x, i) => (
+        <li>
+          <a href={`/system-design/${x.id}/`} class="flex h-full flex-col rounded-3xl border-4 border-[#17203f] p-5 text-[#17203f] no-underline transition-transform hover:-translate-y-1" style={`background:${parts[i].color}`}>
+            <svg viewBox="0 0 300 146" class="w-full" aria-hidden="true" set:html={parts[i].art} />
+            <span class="mt-3 text-3xl leading-tight font-extrabold">{i + 1}. {x.title}</span>
+            <span class="mt-2 text-xl leading-snug">{parts[i].text}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <h2 class="mt-14 text-4xl">Četiri pitanja za svaki sistem</h2>
+    <ul class="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {questions.map(([q, c]) => <li class="grid min-h-20 place-items-center rounded-2xl border-4 border-[#17203f] p-3 text-center text-xl leading-tight font-extrabold text-[#17203f]" style={`background:${c}`}>{q}</li>)}
+    </ul>
+    <h2 class="mt-14 text-4xl">Kada poželiš više</h2>
+    <p class="mt-3 max-w-xl text-xl leading-snug">Knjige na engleskom, za one koji već programiraju.</p>
+    <ul class="mt-4 max-w-2xl divide-y divide-rule">
+      {books.map(([name, who, why, url]) => <li class="py-3 text-xl leading-snug"><a href={url} rel="noopener">{name}</a><span class="block text-muted">{who}: {why}</span></li>)}
+    </ul>
+  </div>
+</BaseLayout>
